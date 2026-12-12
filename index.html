@@ -42,8 +42,14 @@
       filter: invert(1);
       cursor: pointer;
     }
+    .safe-bottom-nav {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
     .safe-bottom-fab {
-      bottom: max(1.15rem, env(safe-area-inset-bottom));
+      bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    }
+    .safe-bottom-drawer {
+      bottom: calc(8.5rem + env(safe-area-inset-bottom));
     }
     @keyframes slideUpPop {
       from { opacity: 0; transform: translateY(14px) scale(0.98); }
@@ -54,13 +60,12 @@
     }
   </style>
 </head>
-<body class="min-h-screen bg-booth-bg text-slate-100 pb-24 selection:bg-indigo-500/30">
+<body class="min-h-screen bg-booth-bg text-slate-100 pb-28 selection:bg-indigo-500/30">
 
   <!-- =========================================================
-       1. 상단 고정 헤더
+       1. 상단 고정 헤더 (컴팩트)
           - 1행: SingLog 아이콘·로고 / 우측 방문 날짜 선택기
-          - 2행: v18 순서 메뉴 탭 (빠른 기록 / 통계 분석 / 곡 추천 / 곡 DB·백업)
-          - 3행(빠른 기록 탭 전용): 컴팩트 검색창 + 우측 [필터·정렬 ▾] 드롭다운 + [+ 곡 추가]
+          - 2행(메인 탭 전용): 슬림 검색창 + 우측 [필터 ▾] 드롭다운 + [+ 곡 추가]
        ========================================================= -->
   <header class="sticky top-0 z-30 bg-booth-bg/95 backdrop-blur-md border-b border-booth-border/80 shadow-lg shadow-black/25">
     <div class="max-w-xl mx-auto px-3.5 pt-2.5 pb-2 space-y-2">
@@ -104,26 +109,10 @@
         </div>
       </div>
 
-      <!-- 2행: v18 메뉴 탭 순서 복원 (빠른 기록 / 통계 분석 / 곡 추천 / 곡 DB·백업) -->
-      <nav class="grid grid-cols-4 gap-1 bg-booth-card/90 p-1 rounded-xl border border-booth-border/80">
-        <button type="button" id="nav-record" onclick="switchTab('record')" class="py-1.5 px-1 rounded-lg text-[11px] sm:text-xs font-extrabold transition flex items-center justify-center gap-1">
-          <span>🎤</span><span>빠른 기록</span>
-        </button>
-        <button type="button" id="nav-stats" onclick="switchTab('stats')" class="py-1.5 px-1 rounded-lg text-[11px] sm:text-xs font-extrabold transition flex items-center justify-center gap-1">
-          <span>📊</span><span>통계 분석</span>
-        </button>
-        <button type="button" id="nav-recommend" onclick="switchTab('recommend')" class="py-1.5 px-1 rounded-lg text-[11px] sm:text-xs font-extrabold transition flex items-center justify-center gap-1">
-          <span>🎲</span><span>곡 추천</span>
-        </button>
-        <button type="button" id="nav-db" onclick="switchTab('db')" class="py-1.5 px-1 rounded-lg text-[11px] sm:text-xs font-extrabold transition flex items-center justify-center gap-1">
-          <span>💾</span><span>곡 DB·백업</span>
-        </button>
-      </nav>
-
-      <!-- 3행: 빠른 기록 전용 상단 고정 슬림 검색바 + 오른쪽 필터·정렬 버튼 + 곡 추가 -->
+      <!-- 2행: 메인 탭 전용 상단 고정 슬림 검색바 + 오른쪽 필터·정렬 버튼 + 곡 추가 -->
       <div id="sticky-quick-bar" class="space-y-2">
         <div class="flex items-center gap-1.5">
-          <!-- 슬림 검색 입력창 (높이 축소) -->
+          <!-- 슬림 검색 입력창 -->
           <div class="relative flex-1 min-w-0">
             <input
               type="text"
@@ -220,90 +209,32 @@
   <!-- =========================================================
        2. 메인 콘텐츠 영역 (4개 탭)
        ========================================================= -->
-  <main class="max-w-xl mx-auto px-3.5 pt-3 space-y-3.5">
+  <main class="max-w-xl mx-auto px-3.5 pt-2.5 space-y-3">
 
-    <!-- =====================================================
-         [탭 1] 빠른 기록 (v18 스타일 풍부한 요약 대시보드 + 곡 추가 + 검색 결과)
-         ===================================================== -->
-    <section id="tab-record" class="space-y-3.5">
-
-      <!-- v18 스타일 풍부한 부스 현황 대시보드 카드 -->
-      <div class="bg-gradient-to-br from-booth-card via-booth-card to-indigo-950/35 border border-booth-border rounded-2xl p-3.5 space-y-3 shadow-md">
-        <!-- 상단 3열 핵심 지표 -->
-        <div class="grid grid-cols-3 gap-2">
-          <button type="button" onclick="toggleSetlistDrawer(true)" class="text-left bg-booth-bg/80 hover:bg-booth-elevated/70 border border-indigo-500/30 rounded-xl p-2.5 transition">
-            <div class="text-[10px] font-bold text-indigo-300 flex items-center justify-between">
-              <span>선택일 세트리스트</span>
-              <span>↗</span>
-            </div>
-            <div class="mt-0.5 flex items-baseline gap-1">
-              <span id="dash-today-count" class="text-xl font-black text-white">0</span>
-              <span class="text-[11px] font-bold text-slate-400">곡</span>
-            </div>
-          </button>
-
-          <button type="button" onclick="switchTab('stats')" class="text-left bg-booth-bg/80 hover:bg-booth-elevated/70 border border-booth-border rounded-xl p-2.5 transition">
-            <div class="text-[10px] font-bold text-emerald-300">누적 가창 · 방문</div>
-            <div class="mt-0.5 flex items-baseline gap-1">
-              <span id="dash-total-logs" class="text-xl font-black text-white">0</span>
-              <span id="dash-total-days" class="text-[10px] font-bold text-slate-400">곡 · 0일</span>
-            </div>
-          </button>
-
-          <div class="bg-booth-bg/80 border border-booth-border rounded-xl p-2.5">
-            <div class="text-[10px] font-bold text-amber-300">TJ 번호 등록률</div>
-            <div class="mt-0.5 flex items-baseline gap-1">
-              <span id="dash-tj-percent" class="text-xl font-black text-white">0%</span>
-              <span id="dash-tj-ratio" class="text-[10px] font-mono text-slate-400">0/0</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- TJ 등록 진행 바 + 레퍼토리 소화율 -->
-        <div class="space-y-1">
-          <div class="flex items-center justify-between text-[10px] font-bold">
-            <span class="text-slate-400">레퍼토리 TJ 번호 채우기</span>
-            <span id="dash-repertoire-meta" class="text-sky-300 font-mono">가창 경험 0곡 · 가사 0곡</span>
-          </div>
-          <div class="h-1.5 rounded-full bg-booth-bg overflow-hidden">
-            <div id="dash-tj-progressbar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-emerald-400 to-sky-400 transition-all duration-300" style="width: 0%"></div>
-          </div>
-        </div>
-
-        <!-- 군별 퀵 카운터 칩 (탭하면 바로 해당 군 필터 적용!) -->
-        <div id="dash-tier-counters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5"></div>
-      </div>
-
-      <!-- 검색 결과 헤더 바 + 빠른 곡 추가 -->
+    <!-- [탭 1] 메인 -->
+    <section id="tab-record" class="space-y-2.5">
       <div class="flex items-center justify-between gap-2 px-0.5">
         <div class="flex items-center gap-1.5 min-w-0">
-          <span id="quick-result-count" class="text-xs font-extrabold text-slate-200">0곡</span>
+          <span id="quick-result-count" class="text-xs font-extrabold text-slate-300">0곡</span>
           <span id="quick-active-filter-summary" class="text-[11px] text-indigo-300 font-semibold truncate"></span>
         </div>
         <button
           type="button"
           onclick="openSongEditorModal(null, appState.searchQuery)"
-          class="shrink-0 px-2.5 py-1 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/35 text-[11px] font-extrabold text-indigo-300 transition"
+          class="shrink-0 px-2 py-0.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 text-[11px] font-extrabold text-indigo-300 transition"
         >
-          ➕ 새 곡 추가
+          + 새 곡
         </button>
       </div>
 
-      <!-- 검색 결과 곡 카드 리스트 -->
       <div id="quick-search-results" class="space-y-2"></div>
     </section>
 
-    <!-- =====================================================
-         [탭 2] 통계 분석 (v18 순서 2번 · 월별 추이 차트 · 월별 방문 이력)
-         ===================================================== -->
+    <!-- [탭 2] 통계 분석 -->
     <section id="tab-stats" class="hidden space-y-4">
-      <!-- 기간 필터 -->
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="stats-period-chips"></div>
-
-      <!-- 요약 KPI 4개 -->
       <div class="grid grid-cols-2 gap-2.5" id="stats-kpi-grid"></div>
 
-      <!-- 최근 6개월 월별 가창 추이 막대 그래프 -->
       <div class="bg-booth-card border border-booth-border rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-extrabold text-white">📈 최근 6개월 가창 추이</h3>
@@ -312,7 +243,6 @@
         <div id="stats-monthly-chart" class="grid grid-cols-6 gap-2 items-end h-28 pt-2"></div>
       </div>
 
-      <!-- 장르별 & 군별 분포 -->
       <div class="bg-booth-card border border-booth-border rounded-2xl p-4 space-y-4">
         <div>
           <h3 class="text-xs font-extrabold text-slate-300 mb-2.5">🎵 장르별 가창 비율</h3>
@@ -324,13 +254,11 @@
         </div>
       </div>
 
-      <!-- 애창곡 TOP 10 -->
       <div class="bg-booth-card border border-booth-border rounded-2xl p-4 space-y-2.5">
         <h3 class="text-sm font-extrabold text-white">🏆 애창곡 TOP 10</h3>
         <div id="stats-top-songs" class="space-y-2"></div>
       </div>
 
-      <!-- 월별 방문 상세 이력 아코디언 -->
       <div class="bg-booth-card border border-booth-border rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-extrabold text-white">📅 월별 방문 상세 이력</h3>
@@ -340,9 +268,7 @@
       </div>
     </section>
 
-    <!-- =====================================================
-         [탭 3] 곡 추천 (v18 순서 3번 · 군 × 장르 듀얼 필터)
-         ===================================================== -->
+    <!-- [탭 3] 곡 추천 -->
     <section id="tab-recommend" class="hidden space-y-4">
       <div class="bg-booth-card border border-booth-border rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
@@ -371,7 +297,6 @@
         <div id="rec-spotlight-box" class="hidden"></div>
       </div>
 
-      <!-- 쿨타임 TOP 6 -->
       <div class="bg-booth-card border border-booth-border rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-extrabold text-white">⏳ 쿨타임 TOP 6 (오래 안 부른 곡)</h3>
@@ -380,7 +305,6 @@
         <div id="rec-cooldown-list" class="space-y-2"></div>
       </div>
 
-      <!-- 미가창 보관곡 목록 -->
       <div class="bg-booth-card border border-booth-border rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-extrabold text-white">✨ 아직 안 부른 보관곡</h3>
@@ -390,11 +314,8 @@
       </div>
     </section>
 
-    <!-- =====================================================
-         [탭 4] 곡 DB · 백업 (songs.json 최우선 연동 + 일괄 등록 + 스마트 병합)
-         ===================================================== -->
+    <!-- [탭 4] 곡 DB · 백업 -->
     <section id="tab-db" class="hidden space-y-4">
-      <!-- 외부 DB(songs.json) 연동 & 백업/복원 카드 -->
       <div class="bg-booth-card border border-booth-border rounded-2xl p-4 space-y-3">
         <div class="flex items-start justify-between gap-2">
           <div>
@@ -402,7 +323,7 @@
             <p class="text-[11px] text-slate-400 mt-0.5">같은 경로의 <code class="text-sky-300 font-mono">songs.json</code>을 우선 불러와 내 기록을 보존하며 병합합니다.</p>
           </div>
           <span class="shrink-0 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
-            v2.1 JSON
+            v2.2.2 JSON
           </span>
         </div>
 
@@ -446,7 +367,6 @@
           </button>
         </div>
 
-        <!-- 파일 불러오기 & 스마트 병합 -->
         <div class="border-t border-booth-border/70 pt-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-bold text-slate-300">📂 파일 불러오기 (.json / .csv)</span>
@@ -481,7 +401,6 @@
           </details>
         </div>
 
-        <!-- 방문 이력 초기화 -->
         <div class="border-t border-booth-border/70 pt-3 flex items-center justify-between gap-2">
           <span class="text-[11px] text-slate-400">곡 DB·TJ번호·가사는 유지하고 기록만 비웁니다.</span>
           <button
@@ -494,7 +413,6 @@
         </div>
       </div>
 
-      <!-- 여러 곡 한 번에 일괄 등록 (v18 복원) -->
       <details class="bg-booth-card border border-booth-border rounded-2xl p-4">
         <summary class="text-sm font-extrabold text-white cursor-pointer select-none flex items-center justify-between">
           <span>📋 여러 곡 한 번에 일괄 등록</span>
@@ -536,7 +454,6 @@
         </div>
       </details>
 
-      <!-- 곡 DB 관리 목록 -->
       <div class="bg-booth-card border border-booth-border rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-sm font-extrabold text-white">📚 전체 곡 DB 관리</h3>
@@ -571,25 +488,23 @@
   </main>
 
   <!-- =========================================================
-       3. 좌측 하단 플로팅 '+' 버튼 & 오늘 세트리스트 팝업 시트
+       3. 좌측 하단 컴팩트 '+' 플로팅 버튼 & 세트리스트 팝업 시트
        ========================================================= -->
-  <!-- 세트리스트 배경 오버레이 -->
   <div
     id="setlist-drawer-backdrop"
     onclick="toggleSetlistDrawer(false)"
-    class="hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-[2px]"
+    class="hidden fixed inset-0 z-[45] bg-black/60 backdrop-blur-[2px]"
   ></div>
 
-  <!-- 오늘 세트리스트 팝업 시트 (좌측 하단 + 버튼 위에서 열림) -->
   <div
     id="setlist-drawer-panel"
-    class="hidden fixed z-50 left-3.5 right-3.5 sm:right-auto sm:w-[420px] bottom-20 bg-booth-card border border-indigo-400/45 rounded-3xl shadow-2xl shadow-black/70 flex flex-col max-h-[68vh] animate-pop-up"
+    class="hidden fixed z-50 left-3.5 right-3.5 sm:right-auto sm:w-[420px] safe-bottom-drawer bg-booth-card border border-indigo-400/45 rounded-3xl shadow-2xl shadow-black/70 flex flex-col max-h-[64vh] animate-pop-up"
   >
-    <div class="px-4 py-3.5 border-b border-booth-border flex items-center justify-between gap-2 shrink-0">
+    <div class="px-4 py-3 border-b border-booth-border flex items-center justify-between gap-2 shrink-0">
       <div class="min-w-0">
         <div class="flex items-center gap-1.5">
           <span>🎤</span>
-          <h2 id="today-setlist-title" class="text-sm font-black text-white truncate">오늘 세트리스트</h2>
+          <h2 id="today-setlist-title" class="text-sm font-black text-white truncate">세트리스트</h2>
           <span id="today-setlist-count" class="shrink-0 text-[11px] font-black px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300">0곡</span>
         </div>
       </div>
@@ -612,44 +527,81 @@
     <div id="today-setlist-container" class="p-3.5 overflow-y-auto space-y-2 flex-1"></div>
   </div>
 
-  <!-- 좌측 하단 플로팅 '+' 버튼 -->
+  <!-- 좌측 하단 컴팩트 원형 '+' 버튼 -->
   <button
     type="button"
     id="setlist-fab-btn"
     onclick="toggleSetlistDrawer()"
-    aria-label="오늘 세트리스트 열기"
-    class="fixed left-4 safe-bottom-fab z-50 h-13 px-4 py-3 rounded-full bg-gradient-to-br from-indigo-500 to-sky-500 hover:from-indigo-400 hover:to-sky-400 text-white shadow-xl shadow-indigo-500/40 border border-indigo-300/40 flex items-center gap-2 transition-all active:scale-95"
+    aria-label="세트리스트 열기"
+    class="fixed left-4 safe-bottom-fab z-50 w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-sky-500 hover:from-indigo-400 hover:to-sky-400 text-white shadow-xl shadow-indigo-500/40 border border-indigo-300/45 flex items-center justify-center transition-all active:scale-95"
   >
-    <span id="setlist-fab-plus" class="text-xl font-black leading-none transition-transform duration-200 inline-block">+</span>
-    <span class="text-xs font-black tracking-tight">오늘 세트리스트</span>
-    <span id="setlist-fab-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-booth-bg/90 text-sky-300 text-[11px] font-black flex items-center justify-center">0</span>
+    <span id="setlist-fab-plus" class="text-2xl font-black leading-none transition-transform duration-200 inline-block">+</span>
+    <span id="setlist-fab-badge" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-booth-elevated border border-booth-border text-slate-300 text-[10px] font-black flex items-center justify-center shadow">0</span>
   </button>
+
+  <!-- =========================================================
+       3-2. 하단 고정 내비게이션 바 (v18 스타일 SVG 라인 아이콘)
+       ========================================================= -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-booth-bg/95 backdrop-blur-md border-t border-booth-border/80 safe-bottom-nav">
+    <div class="max-w-xl mx-auto grid grid-cols-4 gap-1 px-2 py-1.5">
+      <button type="button" id="nav-record" onclick="switchTab('record')" class="py-1.5 px-1 rounded-xl transition flex flex-col items-center justify-center gap-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+        </svg>
+        <span class="text-[11px] font-extrabold leading-none">메인</span>
+      </button>
+
+      <button type="button" id="nav-stats" onclick="switchTab('stats')" class="py-1.5 px-1 rounded-xl transition flex flex-col items-center justify-center gap-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+        </svg>
+        <span class="text-[11px] font-extrabold leading-none">통계 분석</span>
+      </button>
+
+      <button type="button" id="nav-recommend" onclick="switchTab('recommend')" class="py-1.5 px-1 rounded-xl transition flex flex-col items-center justify-center gap-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
+        </svg>
+        <span class="text-[11px] font-extrabold leading-none">곡 추천</span>
+      </button>
+
+      <button type="button" id="nav-db" onclick="switchTab('db')" class="py-1.5 px-1 rounded-xl transition flex flex-col items-center justify-center gap-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" />
+        </svg>
+        <span class="text-[11px] font-extrabold leading-none">곡 DB</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- =========================================================
        4. 모달 1: 곡 등록 / 수정 (TJ번호 · 군 · 장르 · 기본 키)
        ========================================================= -->
-  <div id="song-editor-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-booth-card border border-booth-border w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 id="editor-modal-title" class="text-base font-black text-white">곡 정보 수정</h3>
-        <button type="button" onclick="closeSongEditorModal()" class="w-8 h-8 rounded-full bg-booth-elevated text-slate-300 font-bold">✕</button>
+  <div id="song-editor-modal" class="hidden fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-booth-card border border-booth-border w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="editor-modal-title" class="text-base font-black text-white">새 곡 등록</h3>
+        <button type="button" onclick="closeSongEditorModal()" class="w-8 h-8 rounded-full bg-booth-elevated text-slate-300 font-bold flex items-center justify-center">✕</button>
       </div>
 
-      <input type="hidden" id="edit-song-id" />
+      <input type="hidden" id="edit-song-id" value="" />
 
-      <div class="space-y-2.5 text-xs">
+      <div class="space-y-3 text-xs">
         <div>
           <label class="block text-slate-400 font-bold mb-1">곡 제목 (원제) *</label>
-          <input type="text" id="edit-song-title" class="w-full bg-booth-bg border border-booth-border rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-400" />
+          <input type="text" id="edit-song-title" placeholder="예: 잔혹한 천사의 테제" class="w-full bg-booth-bg border border-booth-border rounded-xl px-3 py-2 text-sm font-bold text-white focus:outline-none focus:border-indigo-400" />
         </div>
+
         <div>
-          <label class="block text-slate-400 font-bold mb-1">부제 / 원어 표기</label>
-          <input type="text" id="edit-song-subtitle" placeholder="예: 晩餐歌 · 일본어 원제 등" class="w-full bg-booth-bg border border-booth-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-400" />
+          <label class="block text-slate-400 font-bold mb-1">부제 / 원어 제목 (선택)</label>
+          <input type="text" id="edit-song-subtitle" placeholder="예: 残酷な天使のテーゼ" class="w-full bg-booth-bg border border-booth-border rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-400" />
         </div>
+
         <div>
-          <label class="block text-slate-400 font-bold mb-1">가수 / 아티스트 *</label>
-          <input type="text" id="edit-song-artist" class="w-full bg-booth-bg border border-booth-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-400" />
+          <label class="block text-slate-400 font-bold mb-1">아티스트 / 가수</label>
+          <input type="text" id="edit-song-artist" placeholder="예: 타카하시 요코" class="w-full bg-booth-bg border border-booth-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-400" />
         </div>
+
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-slate-400 font-bold mb-1">TJ 번호</label>
@@ -692,7 +644,7 @@
   <!-- =========================================================
        5. 모달 2: 가사 뷰어 · LRCLIB 전체 가사 불러오기 · 일본곡 3줄 편집기
        ========================================================= -->
-  <div id="lyrics-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="lyrics-modal" class="hidden fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-booth-card border border-booth-border w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl flex flex-col max-h-[92vh]">
       <div class="p-4 border-b border-booth-border flex items-start justify-between gap-2 shrink-0">
         <div class="min-w-0">
@@ -789,7 +741,7 @@
   <!-- =========================================================
        6. 모달 3: 커스텀 확인 다이얼로그 (confirm() 완전 대체)
        ========================================================= -->
-  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-booth-card border border-booth-border w-full max-w-xs rounded-2xl p-5 space-y-4 shadow-2xl">
       <div class="space-y-1.5">
         <h4 id="confirm-title" class="text-sm font-black text-white">확인</h4>
@@ -803,9 +755,9 @@
   </div>
 
   <!-- =========================================================
-       7. 토스트 알림 (좌측 하단 FAB와 겹치지 않게 상단 우측/중앙 위 배치)
+       7. 토스트 알림
        ========================================================= -->
-  <div id="toast-container" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm pointer-events-none">
+  <div id="toast-container" class="hidden fixed safe-bottom-drawer left-1/2 -translate-x-1/2 z-[70] w-[92%] max-w-sm pointer-events-none">
     <div class="pointer-events-auto bg-booth-elevated border border-indigo-400/50 rounded-2xl px-4 py-3 shadow-2xl flex items-center justify-between gap-3">
       <div class="flex items-center gap-2 min-w-0">
         <span id="toast-icon" class="text-base shrink-0">🎤</span>
@@ -820,14 +772,14 @@
   <script>
     /**
      * =========================================================
-     * SingLog v2.1
+     * SingLog v2.2.2
      * - songs.json 최우선 연동 (songs.csv 예비 지원)
-     * - v18 메뉴 순서 복원 (빠른 기록 / 통계 분석 / 곡 추천 / 곡 DB·백업)
-     * - 상단 고정 슬림 검색창 + 우측 필터·정렬 드롭다운 + 빠른 곡 추가
-     * - 빠른 기록 부스 현황 대시보드 + 좌측 하단 '+' 세트리스트 드로어
+     * - 하단 고정 탭 바: v18 스타일 라인 SVG 아이콘 적용
+     * - 컴팩트 메인 화면 (상단 고정 슬림 검색 + 우측 필터 드롭다운)
+     * - 좌측 하단 미니 '+' 원형 세트리스트 버튼
      * =========================================================
      */
-    const APP_VERSION = '2.1';
+    const APP_VERSION = '2.2.2';
     const EXTERNAL_JSON_URL = './songs.json';
     const EXTERNAL_CSV_FALLBACK_URL = './songs.csv';
 
@@ -882,7 +834,6 @@
       restoreMode: 'merge',
       selectedDate: getTodayStr(),
       activeTab: 'record',
-      // 빠른 기록 검색/필터/정렬
       searchQuery: '',
       quickFilterOpen: false,
       missingTJOnly: false,
@@ -890,22 +841,17 @@
       quickGenreFilter: 'all',
       quickSortBy: 'default',
       quickDisplayLimit: 40,
-      // 좌측 하단 세트리스트 드로어
       setlistDrawerOpen: false,
-      // 곡 추천
       recTierFilter: 'all',
       recGenreFilter: 'all',
       recSpotlightId: null,
       recUnsungLimit: 20,
-      // 통계 분석
       statsPeriod: 'all',
       openMonths: {},
-      // 곡 DB
       dbSearchQuery: '',
       dbTierFilter: 'all',
       dbGenreFilter: 'all',
       dbDisplayLimit: 60,
-      // 기타 상태
       lastAddedLogId: null,
       editModalTier: '보류군',
       editModalGenre: 'JPOP',
@@ -1017,14 +963,13 @@
     }
 
     /* =========================================================
-       JSON 안전 파서 (일부 이스케이프 오류도 자동 보정) + CSV 예비 파서
+       JSON 안전 파서 + CSV 예비 파서
        ========================================================= */
     function safeParseSongsJSON(rawText) {
       const cleaned = String(rawText || '').replace(/^\uFEFF/, '').trim();
       try {
         return JSON.parse(cleaned);
       } catch (e) {
-        // 마크다운 이스케이프나 이스케이프되지 않은 따옴표("lazy") 보정 시도
         const repaired = cleaned
           .replace(/\\\[/g, '[')
           .replace(/\\\]/g, ']')
@@ -1205,7 +1150,6 @@
         let incomingSongs = null;
         let sourceLabel = 'songs.json';
 
-        // 1순위: songs.json 조회
         try {
           const resJson = await fetch(`${EXTERNAL_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' });
           if (resJson.ok) {
@@ -1220,7 +1164,6 @@
           console.warn('songs.json fetch/parse failed:', e);
         }
 
-        // 2순위: songs.csv 예비 조회
         if (!incomingSongs) {
           try {
             const resCsv = await fetch(`${EXTERNAL_CSV_FALLBACK_URL}?t=${Date.now()}`, { cache: 'no-store' });
@@ -1332,12 +1275,11 @@
     }
 
     /* =========================================================
-       탭 전환 (v18 순서: 빠른 기록 / 통계 분석 / 곡 추천 / 곡 DB·백업)
+       탭 전환 (하단 고정 바: 메인 / 통계 분석 / 곡 추천 / 곡 DB)
        ========================================================= */
     function switchTab(tabName) {
       appState.activeTab = tabName;
 
-      // 상단 고정 슬림 검색바는 '빠른 기록' 탭에서만 노출
       document.getElementById('sticky-quick-bar').classList.toggle('hidden', tabName !== 'record');
 
       ['record', 'stats', 'recommend', 'db'].forEach(t => {
@@ -1345,11 +1287,11 @@
         const nav = document.getElementById(`nav-${t}`);
         if (t === tabName) {
           sec.classList.remove('hidden');
-          nav.classList.add('bg-indigo-500', 'text-white', 'shadow-sm', 'shadow-indigo-500/30');
+          nav.classList.add('bg-indigo-500/15', 'text-indigo-400');
           nav.classList.remove('text-slate-400', 'hover:text-slate-200');
         } else {
           sec.classList.add('hidden');
-          nav.classList.remove('bg-indigo-500', 'text-white', 'shadow-sm', 'shadow-indigo-500/30');
+          nav.classList.remove('bg-indigo-500/15', 'text-indigo-400');
           nav.classList.add('text-slate-400', 'hover:text-slate-200');
         }
       });
@@ -1435,13 +1377,11 @@
 
       return `
         <div class="bg-booth-card border border-booth-border/90 rounded-2xl p-3 space-y-2 hover:border-indigo-500/40 transition">
-          <!-- 1행: 원제 최우선 표시 -->
           <div class="flex items-baseline gap-1.5 w-full overflow-hidden">
             <span class="shrink-0 max-w-full text-[15px] font-black text-white leading-snug break-words">${escapeHTML(song.title)}</span>
             ${song.subtitle ? `<span class="min-w-0 flex-1 truncate text-xs text-slate-400 font-medium">${escapeHTML(song.subtitle)}</span>` : ''}
           </div>
 
-          <!-- 2행: 가수 + 배지 -->
           <div class="flex items-center flex-wrap gap-1.5">
             <span class="text-xs font-semibold text-slate-300 truncate max-w-[190px]">${escapeHTML(song.artist || '아티스트 미입력')}</span>
             <span class="shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border ${tierCls}">${escapeHTML(song.tier)}</span>
@@ -1451,7 +1391,6 @@
             ${highlightBadge}
           </div>
 
-          <!-- 3행: 가창 이력 + 액션 버튼 -->
           <div class="flex items-center justify-between gap-2 pt-0.5">
             <div class="min-w-0 truncate">${playMeta}</div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -1491,7 +1430,7 @@
     }
 
     /* =========================================================
-       [탭 1] 빠른 기록 · 필터 드롭다운 · 부스 대시보드 · 세트리스트
+       [탭 1] 메인 · 필터 드롭다운 · 세트리스트
        ========================================================= */
     function renderFilterChips(containerId, items, activeValue, onSelectFnName, allLabel) {
       const el = document.getElementById(containerId);
@@ -1586,45 +1525,19 @@
     }
 
     function renderQuickDashboard() {
-      const totalSongs = appState.songs.length;
-      const tjCount = appState.songs.filter(s => Boolean(s.tj)).length;
-      const tjPct = totalSongs > 0 ? Math.round((tjCount / totalSongs) * 100) : 0;
-      const todayLogs = appState.logs.filter(l => l.date === appState.selectedDate);
-      const uniqueDays = new Set(appState.logs.map(l => l.date)).size;
-      const uniqueSungSongs = new Set(appState.logs.map(l => l.songId)).size;
-      const lyricsCount = appState.songs.filter(s => hasSavedLyrics(s)).length;
+      const todayCount = appState.logs.filter(l => l.date === appState.selectedDate).length;
+      updateSetlistFabBadge(todayCount);
+    }
 
-      document.getElementById('dash-today-count').textContent = todayLogs.length;
-      document.getElementById('dash-total-logs').textContent = appState.logs.length;
-      document.getElementById('dash-total-days').textContent = `곡 · ${uniqueDays}일`;
-      document.getElementById('dash-tj-percent').textContent = `${tjPct}%`;
-      document.getElementById('dash-tj-ratio').textContent = `${tjCount}/${totalSongs}`;
-      document.getElementById('dash-tj-progressbar').style.width = `${tjPct}%`;
-      document.getElementById('dash-repertoire-meta').textContent = `가창 ${uniqueSungSongs}곡 · 가사 ${lyricsCount}곡`;
-
-      // 좌측 하단 FAB 배지 동기화
-      document.getElementById('setlist-fab-badge').textContent = todayLogs.length;
-
-      // 군별 퀵 카운터 칩
-      const tierCounts = {};
-      TIERS.forEach(t => tierCounts[t] = 0);
-      appState.songs.forEach(s => { tierCounts[s.tier] = (tierCounts[s.tier] || 0) + 1; });
-
-      const displayOrder = ['1군', '2군', '육성군', '독립리그', '보류군'];
-      document.getElementById('dash-tier-counters').innerHTML = displayOrder.map(t => {
-        const active = appState.quickTierFilter === t;
-        const baseStyle = TIER_STYLES[t] || TIER_STYLES['보류군'];
-        return `
-          <button
-            type="button"
-            onclick="setQuickTier('${t}')"
-            class="shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-extrabold border transition flex items-center gap-1 ${active ? 'ring-2 ring-white/80 ' + baseStyle : baseStyle + ' opacity-85 hover:opacity-100'}"
-          >
-            <span>${t}</span>
-            <span class="font-mono font-black">${tierCounts[t]}</span>
-          </button>
-        `;
-      }).join('');
+    function updateSetlistFabBadge(count) {
+      const badge = document.getElementById('setlist-fab-badge');
+      if (!badge) return;
+      badge.textContent = count;
+      if (count > 0) {
+        badge.className = 'absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-rose-500 border border-booth-bg text-white text-[10px] font-black flex items-center justify-center shadow';
+      } else {
+        badge.className = 'absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-booth-elevated border border-booth-border text-slate-400 text-[10px] font-black flex items-center justify-center shadow';
+      }
     }
 
     function renderQuickTab() {
@@ -1632,7 +1545,6 @@
       renderFilterChips('quick-tier-chips', TIERS, appState.quickTierFilter, 'setQuickTier', '전체 군');
       renderFilterChips('quick-genre-chips', GENRES, appState.quickGenreFilter, 'setQuickGenre', '전체 장르');
 
-      // 활성 필터 개수 배지 업데이트
       let activeFilterCount = 0;
       const summaryParts = [];
       if (appState.quickTierFilter !== 'all') { activeFilterCount++; summaryParts.push(appState.quickTierFilter); }
@@ -1692,7 +1604,6 @@
       let filtered = filterSongs(appState.searchQuery, appState.quickTierFilter, appState.quickGenreFilter, appState.missingTJOnly);
       const statsMap = buildSongPlayStatsMap();
 
-      // 정렬 적용
       if (appState.quickSortBy === 'title') {
         filtered = [...filtered].sort((a, b) => a.title.localeCompare(b.title, 'ko'));
       } else if (appState.quickSortBy === 'most_sung') {
@@ -1764,7 +1675,7 @@
       appState.lastAddedLogId = newLog.id;
       saveAppState();
       renderAllViews();
-      showToast(`'${song.title}' 기록 완료! (좌측 하단 세트리스트에 추가)`, true, '🎤');
+      showToast(`'${song.title}' 기록 완료!`, true, '🎤');
     }
 
     function undoLastLog() {
@@ -1808,7 +1719,7 @@
         .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
       countEl.textContent = `${dayLogs.length}곡`;
-      document.getElementById('setlist-fab-badge').textContent = dayLogs.length;
+      updateSetlistFabBadge(dayLogs.length);
 
       if (dayLogs.length === 0) {
         container.innerHTML = `
@@ -1854,7 +1765,7 @@
     }
 
     /* =========================================================
-       [탭 2] 통계 분석 (월별 추이 차트 · 월별 방문 상세 이력 아코디언)
+       [탭 2] 통계 분석
        ========================================================= */
     function setStatsPeriod(p) {
       appState.statsPeriod = p;
@@ -1916,7 +1827,6 @@
         </div>
       `;
 
-      // 최근 6개월 추이 차트
       const now = new Date();
       const last6Months = [];
       for (let i = 5; i >= 0; i--) {
@@ -1939,7 +1849,6 @@
         `;
       }).join('');
 
-      // 장르 / 군 분포
       const genreCounts = {};
       const tierCounts = {};
       GENRES.forEach(g => genreCounts[g] = 0);
@@ -1975,7 +1884,6 @@
       document.getElementById('stats-genre-bars').innerHTML = renderBarList(genreCounts, 'bg-gradient-to-r from-indigo-500 to-sky-400');
       document.getElementById('stats-tier-bars').innerHTML = renderBarList(tierCounts, 'bg-gradient-to-r from-emerald-500 to-teal-400');
 
-      // 애창곡 TOP 10
       const statsMap = buildSongPlayStatsMap(logs);
       const topSongs = Array.from(statsMap.entries())
         .map(([songId, st]) => ({ song: getSongById(songId), ...st }))
@@ -2010,7 +1918,6 @@
         }).join('');
       }
 
-      // 월별 방문 상세 이력 아코디언
       document.getElementById('stats-history-summary').textContent = `${uniqueDates.size}일 · ${logs.length}곡`;
       const historyEl = document.getElementById('stats-monthly-history');
 
@@ -2093,7 +2000,7 @@
     }
 
     /* =========================================================
-       [탭 3] 곡 추천 (군 × 장르 듀얼 필터 + 랜덤 + 쿨타임 + 미가창)
+       [탭 3] 곡 추천
        ========================================================= */
     function setRecTier(val) { appState.recTierFilter = val; appState.recSpotlightId = null; appState.recUnsungLimit = 20; renderRecommendTab(); }
     function setRecGenre(val) { appState.recGenreFilter = val; appState.recSpotlightId = null; appState.recUnsungLimit = 20; renderRecommendTab(); }
@@ -2399,7 +2306,6 @@
             return true;
           }
 
-          // 스마트 병합
           const currentById = new Map();
           const currentBySig = new Map();
           appState.songs.forEach(s => {
