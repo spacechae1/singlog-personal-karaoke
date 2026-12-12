@@ -1,318 +1,2985 @@
-<!doctype html>
-<html lang="ko">
+<!DOCTYPE html>
+<html lang="ko" class="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101827">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><text y=%2252%22 font-size=%2252%22>🎤</text></svg>">
-  <title>SingLog</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B0F19" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SingLog - TJ 노래방 기록</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            booth: {
+              bg: '#0B0F19',
+              card: '#131A2A',
+              elevated: '#1B253B',
+              border: '#24314D'
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root { color-scheme: dark; --bg:#0b1020; --panel:#141c2e; --soft:#1b2640; --line:#293756; --text:#edf2ff; --muted:#9ba8c2; --accent:#7377ff; --green:#39d49a; --amber:#ffc85c; --danger:#ff6b7a; }
-    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-    body { margin:0; padding-bottom:84px; background:var(--bg); color:var(--text); font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-    button,input,select { font:inherit; }
-    button { cursor:pointer; }
-    .wrap { width:min(720px,100%); margin:auto; padding:12px; }
-    header { position:sticky; z-index:20; top:0; border-bottom:1px solid var(--line); background:rgba(11,16,32,.94); backdrop-filter:blur(12px); }
-    .head { height:58px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
-    .brand { font-size:21px; font-weight:900; }
-    .datebox { display:flex; gap:6px; align-items:center; }
-    input,select { border:1px solid var(--line); border-radius:12px; background:var(--bg); color:var(--text); }
-    .datebox input { width:132px; padding:8px 7px; }
-    .today { padding:8px 10px; border:1px solid #555ec1; border-radius:10px; background:#20295a; color:#cfd3ff; }
-    .panel { border:1px solid var(--line); border-radius:18px; background:var(--panel); padding:14px; margin-bottom:12px; }
-    .searchrow { display:flex; gap:8px; }
-    .searchrow input { flex:1; min-width:0; padding:12px 13px; }
-    .chips { display:flex; gap:6px; overflow:auto; padding:10px 0 2px; scrollbar-width:none; }
-    .chip { flex:none; border:1px solid var(--line); border-radius:999px; background:var(--bg); color:var(--muted); padding:7px 10px; font-size:12px; font-weight:800; }
-    .chip.active { border-color:#777ff2; background:#323b82; color:white; }
-    .card { border:1px solid var(--line); border-radius:15px; background:var(--panel); padding:12px; margin:8px 0; }
-    .title { font-size:15px; font-weight:900; line-height:1.35; }
-    .subtitle { color:var(--muted); font-size:12px; margin-left:6px; font-weight:500; }
-    .meta { color:var(--muted); font-size:12px; margin-top:4px; }
-    .actions { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:9px; }
-    .badge { border:1px solid var(--line); border-radius:7px; background:var(--soft); color:#cbd3e7; padding:4px 7px; font-size:10px; font-weight:800; }
-    .btn { border:1px solid var(--line); border-radius:10px; background:var(--soft); color:var(--text); padding:8px 10px; font-size:12px; font-weight:800; }
-    .btn.primary { border-color:#777ff2; background:var(--accent); }
-    .btn.green { border-color:#2ca77d; background:#183e38; color:#82ecc7; }
-    .btn.danger { border-color:#8d4250; background:#46232d; color:#ffabb4; }
-    .actions .push { margin-left:auto; }
-    nav { position:fixed; z-index:30; inset:auto 0 0; border-top:1px solid var(--line); background:rgba(11,16,32,.96); backdrop-filter:blur(12px); }
-    .navwrap { width:min(720px,100%); height:72px; margin:auto; display:grid; grid-template-columns:repeat(4,1fr); }
-    .navbtn { border:0; background:none; color:var(--muted); font-size:11px; font-weight:800; }
-    .navbtn span { display:block; font-size:20px; margin-bottom:3px; }
-    .navbtn.active { color:#aeb2ff; }
-    .hidden { display:none !important; }
-    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
-    .stat { border:1px solid var(--line); border-radius:14px; background:var(--panel); padding:12px; }
-    .stat b { display:block; margin-top:5px; font-size:20px; }
-    .list { max-height:55vh; overflow:auto; }
-    .modal { position:fixed; z-index:50; inset:0; display:flex; align-items:end; justify-content:center; background:rgba(0,0,0,.72); }
-    .sheet { width:min(520px,100%); max-height:92vh; overflow:auto; border:1px solid var(--line); border-radius:24px 24px 0 0; background:var(--panel); padding:16px; }
-    .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-    .field { display:flex; flex-direction:column; gap:5px; font-size:12px; font-weight:800; color:#bbc5da; }
-    .field input,.field select { width:100%; padding:10px; }
-    .toast { position:fixed; z-index:70; left:50%; bottom:86px; transform:translateX(-50%); width:min(420px,calc(100% - 24px)); border:1px solid #555ec1; border-radius:14px; background:#111827; box-shadow:0 12px 30px #0008; padding:12px 14px; font-size:13px; font-weight:800; }
-    .empty { border:1px dashed var(--line); border-radius:14px; padding:24px 12px; text-align:center; color:var(--muted); font-size:12px; }
-    @media(min-width:700px) { .sheet { border-radius:24px; margin-bottom:20px; } .modal { align-items:center; } }
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    html, body {
+      background-color: #0B0F19;
+      color: #F1F5F9;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      overscroll-behavior-y: none;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      cursor: pointer;
+    }
+    .safe-bottom-fab {
+      bottom: max(1.15rem, env(safe-area-inset-bottom));
+    }
+    @keyframes slideUpPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop-up {
+      animation: slideUpPop 0.18s ease-out forwards;
+    }
   </style>
 </head>
-<body>
-  <header>
-    <div class="wrap head">
-      <div class="brand">🎤 SingLog</div>
-      <div class="datebox">
-        <input id="date" type="date" aria-label="방문 날짜">
-        <button class="today" type="button" onclick="setToday()">오늘</button>
+<body class="min-h-screen bg-booth-bg text-slate-100 pb-24 selection:bg-indigo-500/30">
+
+  <!-- =========================================================
+       1. 상단 고정 헤더
+          - 1행: SingLog 아이콘·로고 / 우측 방문 날짜 선택기
+          - 2행: v18 순서 메뉴 탭 (빠른 기록 / 통계 분석 / 곡 추천 / 곡 DB·백업)
+          - 3행(빠른 기록 탭 전용): 컴팩트 검색창 + 우측 [필터·정렬 ▾] 드롭다운 + [+ 곡 추가]
+       ========================================================= -->
+  <header class="sticky top-0 z-30 bg-booth-bg/95 backdrop-blur-md border-b border-booth-border/80 shadow-lg shadow-black/25">
+    <div class="max-w-xl mx-auto px-3.5 pt-2.5 pb-2 space-y-2">
+
+      <!-- 1행: SingLog 로고 + 방문 날짜 -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-400 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+            </svg>
+          </div>
+          <span class="text-lg font-black tracking-tight text-white">SingLog</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 min-w-0">
+          <input
+            type="date"
+            id="global-date-input"
+            onchange="onDateChange(this.value)"
+            class="bg-booth-card border border-booth-border rounded-xl px-2.5 py-1 text-xs font-bold text-slate-100 focus:outline-none focus:border-indigo-400"
+          />
+          <button
+            type="button"
+            onclick="setTodayDate()"
+            class="shrink-0 px-2.5 py-1 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/35 text-xs font-extrabold text-indigo-300 transition active:scale-95"
+          >
+            오늘
+          </button>
+        </div>
+      </div>
+
+      <!-- 하루 첫 실행 1초 백업 알림 배너 -->
+      <div id="daily-backup-banner" class="hidden">
+        <div class="bg-emerald-500/12 border border-emerald-500/35 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2">
+          <span class="text-[11px] text-emerald-200 font-semibold truncate">🛡️ 오늘 첫 실행 · 1초 백업해 둘까요?</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="downloadBackupJSON(true)" class="px-2 py-0.5 rounded-lg bg-emerald-500 text-booth-bg text-[11px] font-black">⬇️ 백업</button>
+            <button type="button" onclick="dismissDailyBackupBanner()" class="px-1.5 py-0.5 rounded-lg bg-booth-card text-slate-400 text-[11px] font-bold">닫기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2행: v18 메뉴 탭 순서 복원 (빠른 기록 / 통계 분석 / 곡 추천 / 곡 DB·백업) -->
+      <nav class="grid grid-cols-4 gap-1 bg-booth-card/90 p-1 rounded-xl border border-booth-border/80">
+        <button type="button" id="nav-record" onclick="switchTab('record')" class="py-1.5 px-1 rounded-lg text-[11px] sm:text-xs font-extrabold transition flex items-center justify-center gap-1">
+          <span>🎤</span><span>빠른 기록</span>
+        </button>
+        <button type="button" id="nav-stats" onclick="switchTab('stats')" class="py-1.5 px-1 rounded-lg text-[11px] sm:text-xs font-extrabold transition flex items-center justify-center gap-1">
+          <span>📊</span><span>통계 분석</span>
+        </button>
+        <button type="button" id="nav-recommend" onclick="switchTab('recommend')" class="py-1.5 px-1 rounded-lg text-[11px] sm:text-xs font-extrabold transition flex items-center justify-center gap-1">
+          <span>🎲</span><span>곡 추천</span>
+        </button>
+        <button type="button" id="nav-db" onclick="switchTab('db')" class="py-1.5 px-1 rounded-lg text-[11px] sm:text-xs font-extrabold transition flex items-center justify-center gap-1">
+          <span>💾</span><span>곡 DB·백업</span>
+        </button>
+      </nav>
+
+      <!-- 3행: 빠른 기록 전용 상단 고정 슬림 검색바 + 오른쪽 필터·정렬 버튼 + 곡 추가 -->
+      <div id="sticky-quick-bar" class="space-y-2">
+        <div class="flex items-center gap-1.5">
+          <!-- 슬림 검색 입력창 (높이 축소) -->
+          <div class="relative flex-1 min-w-0">
+            <input
+              type="text"
+              id="quick-search-input"
+              oninput="onQuickSearchInput(this.value)"
+              placeholder="곡명 · 초성 · 가수 · TJ번호..."
+              autocomplete="off"
+              class="w-full h-9 bg-booth-card border border-booth-border rounded-xl pl-8 pr-7 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400"
+            />
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <button
+              type="button"
+              id="quick-search-clear"
+              onclick="clearQuickSearch()"
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-booth-elevated text-slate-300 text-[10px] font-bold flex items-center justify-center"
+            >✕</button>
+          </div>
+
+          <!-- 검색창 오른쪽: 필터·정렬 드롭다운 토글 버튼 -->
+          <button
+            type="button"
+            id="quick-filter-toggle-btn"
+            onclick="toggleQuickFilterPanel()"
+            class="shrink-0 h-9 px-2.5 rounded-xl bg-booth-card border border-booth-border hover:border-indigo-400 text-xs font-extrabold text-slate-200 flex items-center gap-1 transition active:scale-95"
+          >
+            <svg class="w-3.5 h-3.5 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 4.5h18m-15 6h12m-9 6h6" />
+            </svg>
+            <span>필터</span>
+            <span id="quick-filter-active-badge" class="hidden w-4 h-4 rounded-full bg-indigo-500 text-[10px] font-black text-white flex items-center justify-center">0</span>
+            <span id="quick-filter-chevron" class="text-[10px] text-slate-400 transition-transform">▾</span>
+          </button>
+
+          <!-- 빠른 곡 추가 버튼 -->
+          <button
+            type="button"
+            onclick="openSongEditorModal(null, appState.searchQuery)"
+            title="새 곡 추가"
+            class="shrink-0 h-9 px-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-xs font-black text-white flex items-center gap-0.5 shadow-sm shadow-indigo-500/30 transition active:scale-95"
+          >
+            <span>+</span><span class="hidden sm:inline">곡 추가</span>
+          </button>
+        </div>
+
+        <!-- 버튼 클릭 시 아래로 내려오는 필터·정렬 드롭다운 패널 -->
+        <div id="quick-filter-dropdown" class="hidden bg-booth-card border border-indigo-500/35 rounded-2xl p-3 space-y-2.5 shadow-xl shadow-black/40">
+          <!-- 군 필터 -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold text-slate-400">⚾ 군 필터</span>
+              <button type="button" onclick="resetQuickFilters()" class="text-[10px] font-bold text-rose-300 hover:underline">필터 초기화</button>
+            </div>
+            <div id="quick-tier-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+          </div>
+
+          <!-- 장르 필터 -->
+          <div class="space-y-1">
+            <div class="text-[10px] font-extrabold text-slate-400">🎵 장르 필터</div>
+            <div id="quick-genre-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+          </div>
+
+          <!-- 정렬 기준 + TJ 미등록 토글 -->
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-booth-border/70 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-extrabold text-slate-400">정렬</span>
+              <select
+                id="quick-sort-select"
+                onchange="setQuickSort(this.value)"
+                class="bg-booth-bg border border-booth-border rounded-lg px-2 py-1 text-[11px] font-bold text-slate-200 focus:outline-none focus:border-indigo-400"
+              >
+                <option value="default">기본 DB순</option>
+                <option value="title">가나다순</option>
+                <option value="most_sung">많이 부른 순</option>
+                <option value="recent_sung">최근 부른 순</option>
+                <option value="cooldown">오래 안 부른 순</option>
+              </select>
+            </div>
+            <button
+              type="button"
+              id="missing-tj-toggle"
+              onclick="toggleMissingTJFilter()"
+              class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition"
+            >
+              🔢 TJ 미등록만
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <section id="tab-record">
-      <div class="panel">
-        <div class="searchrow">
-          <input id="search" type="search" autocomplete="off" placeholder="곡명 · 가수 · 초성 · TJ번호">
-          <button class="btn" type="button" onclick="document.getElementById('importFile').click()">📂</button>
+  <!-- =========================================================
+       2. 메인 콘텐츠 영역 (4개 탭)
+       ========================================================= -->
+  <main class="max-w-xl mx-auto px-3.5 pt-3 space-y-3.5">
+
+    <!-- =====================================================
+         [탭 1] 빠른 기록 (v18 스타일 풍부한 요약 대시보드 + 곡 추가 + 검색 결과)
+         ===================================================== -->
+    <section id="tab-record" class="space-y-3.5">
+
+      <!-- v18 스타일 풍부한 부스 현황 대시보드 카드 -->
+      <div class="bg-gradient-to-br from-booth-card via-booth-card to-indigo-950/35 border border-booth-border rounded-2xl p-3.5 space-y-3 shadow-md">
+        <!-- 상단 3열 핵심 지표 -->
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="toggleSetlistDrawer(true)" class="text-left bg-booth-bg/80 hover:bg-booth-elevated/70 border border-indigo-500/30 rounded-xl p-2.5 transition">
+            <div class="text-[10px] font-bold text-indigo-300 flex items-center justify-between">
+              <span>선택일 세트리스트</span>
+              <span>↗</span>
+            </div>
+            <div class="mt-0.5 flex items-baseline gap-1">
+              <span id="dash-today-count" class="text-xl font-black text-white">0</span>
+              <span class="text-[11px] font-bold text-slate-400">곡</span>
+            </div>
+          </button>
+
+          <button type="button" onclick="switchTab('stats')" class="text-left bg-booth-bg/80 hover:bg-booth-elevated/70 border border-booth-border rounded-xl p-2.5 transition">
+            <div class="text-[10px] font-bold text-emerald-300">누적 가창 · 방문</div>
+            <div class="mt-0.5 flex items-baseline gap-1">
+              <span id="dash-total-logs" class="text-xl font-black text-white">0</span>
+              <span id="dash-total-days" class="text-[10px] font-bold text-slate-400">곡 · 0일</span>
+            </div>
+          </button>
+
+          <div class="bg-booth-bg/80 border border-booth-border rounded-xl p-2.5">
+            <div class="text-[10px] font-bold text-amber-300">TJ 번호 등록률</div>
+            <div class="mt-0.5 flex items-baseline gap-1">
+              <span id="dash-tj-percent" class="text-xl font-black text-white">0%</span>
+              <span id="dash-tj-ratio" class="text-[10px] font-mono text-slate-400">0/0</span>
+            </div>
+          </div>
         </div>
-        <div id="tierChips" class="chips"></div>
-        <div id="genreChips" class="chips"></div>
+
+        <!-- TJ 등록 진행 바 + 레퍼토리 소화율 -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[10px] font-bold">
+            <span class="text-slate-400">레퍼토리 TJ 번호 채우기</span>
+            <span id="dash-repertoire-meta" class="text-sky-300 font-mono">가창 경험 0곡 · 가사 0곡</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-booth-bg overflow-hidden">
+            <div id="dash-tj-progressbar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-emerald-400 to-sky-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 군별 퀵 카운터 칩 (탭하면 바로 해당 군 필터 적용!) -->
+        <div id="dash-tier-counters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5"></div>
       </div>
-      <div id="songCount" class="meta"></div>
-      <div id="songList" class="list"></div>
-      <div class="panel">
-        <h3 id="setlistTitle" style="margin:0 0 8px">오늘 세트리스트</h3>
-        <div id="setlist"></div>
+
+      <!-- 검색 결과 헤더 바 + 빠른 곡 추가 -->
+      <div class="flex items-center justify-between gap-2 px-0.5">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span id="quick-result-count" class="text-xs font-extrabold text-slate-200">0곡</span>
+          <span id="quick-active-filter-summary" class="text-[11px] text-indigo-300 font-semibold truncate"></span>
+        </div>
+        <button
+          type="button"
+          onclick="openSongEditorModal(null, appState.searchQuery)"
+          class="shrink-0 px-2.5 py-1 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/35 text-[11px] font-extrabold text-indigo-300 transition"
+        >
+          ➕ 새 곡 추가
+        </button>
+      </div>
+
+      <!-- 검색 결과 곡 카드 리스트 -->
+      <div id="quick-search-results" class="space-y-2"></div>
+    </section>
+
+    <!-- =====================================================
+         [탭 2] 통계 분석 (v18 순서 2번 · 월별 추이 차트 · 월별 방문 이력)
+         ===================================================== -->
+    <section id="tab-stats" class="hidden space-y-4">
+      <!-- 기간 필터 -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="stats-period-chips"></div>
+
+      <!-- 요약 KPI 4개 -->
+      <div class="grid grid-cols-2 gap-2.5" id="stats-kpi-grid"></div>
+
+      <!-- 최근 6개월 월별 가창 추이 막대 그래프 -->
+      <div class="bg-booth-card border border-booth-border rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-white">📈 최근 6개월 가창 추이</h3>
+          <span id="stats-chart-caption" class="text-[11px] text-slate-400">월별 가창 곡 수</span>
+        </div>
+        <div id="stats-monthly-chart" class="grid grid-cols-6 gap-2 items-end h-28 pt-2"></div>
+      </div>
+
+      <!-- 장르별 & 군별 분포 -->
+      <div class="bg-booth-card border border-booth-border rounded-2xl p-4 space-y-4">
+        <div>
+          <h3 class="text-xs font-extrabold text-slate-300 mb-2.5">🎵 장르별 가창 비율</h3>
+          <div id="stats-genre-bars" class="space-y-2"></div>
+        </div>
+        <div class="border-t border-booth-border/70 pt-3.5">
+          <h3 class="text-xs font-extrabold text-slate-300 mb-2.5">⚾ 군별 가창 비율</h3>
+          <div id="stats-tier-bars" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- 애창곡 TOP 10 -->
+      <div class="bg-booth-card border border-booth-border rounded-2xl p-4 space-y-2.5">
+        <h3 class="text-sm font-extrabold text-white">🏆 애창곡 TOP 10</h3>
+        <div id="stats-top-songs" class="space-y-2"></div>
+      </div>
+
+      <!-- 월별 방문 상세 이력 아코디언 -->
+      <div class="bg-booth-card border border-booth-border rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-white">📅 월별 방문 상세 이력</h3>
+          <span id="stats-history-summary" class="text-[11px] font-bold text-slate-400">0일 · 0곡</span>
+        </div>
+        <div id="stats-monthly-history" class="space-y-2"></div>
       </div>
     </section>
 
-    <section id="tab-stats" class="hidden">
-      <div class="stats">
-        <div class="stat">방문일<b id="statDays">0일</b></div>
-        <div class="stat">총 가창<b id="statLogs">0곡</b></div>
-        <div class="stat">고유 곡<b id="statSongs">0곡</b></div>
+    <!-- =====================================================
+         [탭 3] 곡 추천 (v18 순서 3번 · 군 × 장르 듀얼 필터)
+         ===================================================== -->
+    <section id="tab-recommend" class="hidden space-y-4">
+      <div class="bg-booth-card border border-booth-border rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-extrabold text-white">🎲 오늘 뭐 부르지?</h2>
+          <span id="rec-candidate-count" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">후보 0곡</span>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-bold text-slate-400">군 선택</div>
+          <div id="rec-tier-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-bold text-slate-400">장르 선택</div>
+          <div id="rec-genre-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+        </div>
+
+        <button
+          type="button"
+          onclick="pickRandomRecommendation()"
+          class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-sky-500 hover:from-indigo-400 hover:to-sky-400 text-sm font-black text-white shadow-lg shadow-indigo-500/25 transition active:scale-[0.98]"
+        >
+          🎲 오늘의 추천곡 1곡 뽑기!
+        </button>
+
+        <div id="rec-spotlight-box" class="hidden"></div>
       </div>
-      <div class="panel" style="margin-top:12px">
-        <h3>애창곡 TOP 10</h3>
-        <div id="topSongs"></div>
+
+      <!-- 쿨타임 TOP 6 -->
+      <div class="bg-booth-card border border-booth-border rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-white">⏳ 쿨타임 TOP 6 (오래 안 부른 곡)</h3>
+          <span class="text-[11px] text-slate-400">필터 반영</span>
+        </div>
+        <div id="rec-cooldown-list" class="space-y-2"></div>
+      </div>
+
+      <!-- 미가창 보관곡 목록 -->
+      <div class="bg-booth-card border border-booth-border rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-white">✨ 아직 안 부른 보관곡</h3>
+          <span id="rec-unsung-count" class="text-[11px] font-bold text-slate-400">0곡</span>
+        </div>
+        <div id="rec-unsung-list" class="space-y-2"></div>
       </div>
     </section>
 
-    <section id="tab-db" class="hidden">
-      <div class="panel">
-        <h3 style="margin-top:0">데이터 관리</h3>
-        <div class="actions" style="margin:0 0 10px">
-          <button class="btn green" type="button" onclick="loadExternalDB(true)">🌐 외부 DB 다시 불러오기</button>
-          <button class="btn" type="button" onclick="backupJSON()">⬇️ 백업 저장</button>
-          <button class="btn" type="button" onclick="document.getElementById('importFile').click()">📂 파일 불러오기</button>
+    <!-- =====================================================
+         [탭 4] 곡 DB · 백업 (songs.json 최우선 연동 + 일괄 등록 + 스마트 병합)
+         ===================================================== -->
+    <section id="tab-db" class="hidden space-y-4">
+      <!-- 외부 DB(songs.json) 연동 & 백업/복원 카드 -->
+      <div class="bg-booth-card border border-booth-border rounded-2xl p-4 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-extrabold text-white">🔄 외부 DB(songs.json) & 백업·복원</h2>
+            <p class="text-[11px] text-slate-400 mt-0.5">같은 경로의 <code class="text-sky-300 font-mono">songs.json</code>을 우선 불러와 내 기록을 보존하며 병합합니다.</p>
+          </div>
+          <span class="shrink-0 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+            v2.1 JSON
+          </span>
         </div>
-        <div id="dbStatus" class="meta">확인 중...</div>
+
+        <div class="bg-booth-bg border border-booth-border/80 rounded-xl p-3 space-y-1.5 text-[11px]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-slate-300">📦 현재 저장 데이터</span>
+            <span id="backup-status-summary" class="font-mono font-bold text-indigo-300">0곡 · 기록 0건</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-400">외부 DB 연동 상태</span>
+            <span id="external-db-status" class="font-mono text-sky-300 font-bold">확인 중...</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-400">데이터 용량 / 마지막 백업</span>
+            <span id="backup-last-date" class="font-mono text-slate-400">0KB · 없음</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="syncExternalSongsDB(true)"
+          class="w-full py-2.5 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-xs font-extrabold text-sky-300 transition active:scale-[0.99]"
+        >
+          🌐 외부 DB (songs.json) 다시 불러오기 · 병합
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onclick="downloadBackupJSON(false)"
+            class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-booth-bg text-xs font-black transition active:scale-[0.98]"
+          >
+            ⬇️ 전체 백업 (.json)
+          </button>
+          <button
+            type="button"
+            onclick="downloadSongsOnlyJSON()"
+            class="py-2.5 px-3 rounded-xl bg-booth-elevated hover:bg-slate-700 border border-booth-border text-xs font-extrabold text-slate-200 transition active:scale-[0.98]"
+          >
+            📄 songs.json 내보내기
+          </button>
+        </div>
+
+        <!-- 파일 불러오기 & 스마트 병합 -->
+        <div class="border-t border-booth-border/70 pt-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-slate-300">📂 파일 불러오기 (.json / .csv)</span>
+            <div class="flex items-center gap-1 bg-booth-bg p-0.5 rounded-lg border border-booth-border">
+              <button type="button" id="restore-mode-merge" onclick="setRestoreMode('merge')" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold transition">🔀 스마트 병합</button>
+              <button type="button" id="restore-mode-overwrite" onclick="setRestoreMode('overwrite')" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold transition">♻️ 덮어쓰기</button>
+            </div>
+          </div>
+
+          <input type="file" id="restore-file-input" accept=".json,.csv,application/json,text/csv" class="hidden" onchange="handleRestoreFileChange(event)" />
+          <button
+            type="button"
+            onclick="triggerRestoreFilePicker()"
+            class="w-full py-2.5 px-3 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-xs font-extrabold text-indigo-200 transition active:scale-[0.99]"
+          >
+            📂 백업(.json) 또는 곡 DB(.json/.csv) 파일 열기
+          </button>
+
+          <details class="bg-booth-bg border border-booth-border/70 rounded-xl p-2.5">
+            <summary class="text-[11px] font-bold text-slate-400 cursor-pointer select-none">📋 JSON / CSV 텍스트 직접 붙여넣기 복원</summary>
+            <div class="mt-2 space-y-2">
+              <textarea
+                id="paste-restore-textarea"
+                rows="4"
+                placeholder="songs.json 또는 SingLog 백업 JSON 내용을 붙여넣으세요..."
+                class="w-full bg-booth-card border border-booth-border rounded-xl p-2.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-indigo-400"
+              ></textarea>
+              <button type="button" onclick="applyPastedRestoreData()" class="w-full py-2 rounded-xl bg-indigo-500 text-white text-xs font-extrabold">
+                붙여넣은 데이터 적용하기
+              </button>
+            </div>
+          </details>
+        </div>
+
+        <!-- 방문 이력 초기화 -->
+        <div class="border-t border-booth-border/70 pt-3 flex items-center justify-between gap-2">
+          <span class="text-[11px] text-slate-400">곡 DB·TJ번호·가사는 유지하고 기록만 비웁니다.</span>
+          <button
+            type="button"
+            onclick="requestResetVisitLogs()"
+            class="shrink-0 px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-[11px] font-extrabold text-rose-300 transition"
+          >
+            🗑️ 방문 이력 초기화
+          </button>
+        </div>
       </div>
-      <div class="panel">
-        <h3 style="margin-top:0">전체 곡 DB</h3>
-        <input id="dbSearch" type="search" placeholder="곡명 · 가수 · TJ번호" style="width:100%;padding:10px">
-        <div id="dbCount" class="meta" style="margin-top:8px"></div>
-        <div id="dbList" class="list"></div>
+
+      <!-- 여러 곡 한 번에 일괄 등록 (v18 복원) -->
+      <details class="bg-booth-card border border-booth-border rounded-2xl p-4">
+        <summary class="text-sm font-extrabold text-white cursor-pointer select-none flex items-center justify-between">
+          <span>📋 여러 곡 한 번에 일괄 등록</span>
+          <span class="text-[11px] text-indigo-300 font-bold">펼치기 ▾</span>
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            한 줄에 한 곡씩 <code class="text-sky-300 font-mono">곡명 - 가수 - TJ번호(선택)</code> 형식으로 입력하세요.
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="bulk-add-tier" class="bg-booth-bg border border-booth-border rounded-xl px-2.5 py-2 text-xs font-bold text-slate-200">
+              <option value="보류군">보류군</option>
+              <option value="1군">1군</option>
+              <option value="2군">2군</option>
+              <option value="육성군">육성군</option>
+              <option value="독립리그">독립리그</option>
+            </select>
+            <select id="bulk-add-genre" class="bg-booth-bg border border-booth-border rounded-xl px-2.5 py-2 text-xs font-bold text-slate-200">
+              <option value="JPOP">JPOP</option>
+              <option value="VOCALOID">VOCALOID</option>
+              <option value="POP">POP</option>
+              <option value="한국노래A세트">한국노래A세트</option>
+              <option value="한국노래B세트">한국노래B세트</option>
+            </select>
+          </div>
+          <textarea
+            id="bulk-add-textarea"
+            rows="4"
+            placeholder="예시:&#10;괴수의 꽃노래 - Vaundy - 68421&#10;사랑을 전하고 싶다던가 - 아이묭"
+            class="w-full bg-booth-bg border border-booth-border rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-indigo-400"
+          ></textarea>
+          <button
+            type="button"
+            onclick="submitBulkAddSongs()"
+            class="w-full py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-xs font-black text-white transition"
+          >
+            ➕ 일괄 등록하기
+          </button>
+        </div>
+      </details>
+
+      <!-- 곡 DB 관리 목록 -->
+      <div class="bg-booth-card border border-booth-border rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-white">📚 전체 곡 DB 관리</h3>
+          <button
+            type="button"
+            onclick="openSongEditorModal(null, '')"
+            class="px-3 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-xs font-extrabold text-white transition"
+          >
+            + 새 곡 등록
+          </button>
+        </div>
+
+        <input
+          type="text"
+          id="db-search-input"
+          oninput="onDbSearchInput(this.value)"
+          placeholder="DB 내 곡명 · 가수 · TJ번호 검색..."
+          class="w-full bg-booth-bg border border-booth-border rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400"
+        />
+
+        <div id="db-tier-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+        <div id="db-genre-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+
+        <div class="flex items-center justify-between text-[11px] text-slate-400">
+          <span id="db-list-count">0곡 표시 중</span>
+          <span>원제 우선 표시</span>
+        </div>
+
+        <div id="db-song-list" class="space-y-2"></div>
       </div>
     </section>
   </main>
 
-  <nav>
-    <div class="navwrap">
-      <button class="navbtn active" type="button" onclick="tab('record')"><span>🎤</span>빠른 기록</button>
-      <button class="navbtn" type="button" onclick="tab('stats')"><span>📊</span>통계</button>
-      <button class="navbtn" type="button" onclick="tab('db')"><span>📚</span>곡 DB</button>
-    </div>
-  </nav>
+  <!-- =========================================================
+       3. 좌측 하단 플로팅 '+' 버튼 & 오늘 세트리스트 팝업 시트
+       ========================================================= -->
+  <!-- 세트리스트 배경 오버레이 -->
+  <div
+    id="setlist-drawer-backdrop"
+    onclick="toggleSetlistDrawer(false)"
+    class="hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-[2px]"
+  ></div>
 
-  <div id="modal" class="modal hidden" onclick="if(event.target===this) closeModal()">
-    <div class="sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <h3 id="modalTitle" style="margin:0">곡 편집</h3>
-        <button class="btn" type="button" onclick="closeModal()">✕</button>
+  <!-- 오늘 세트리스트 팝업 시트 (좌측 하단 + 버튼 위에서 열림) -->
+  <div
+    id="setlist-drawer-panel"
+    class="hidden fixed z-50 left-3.5 right-3.5 sm:right-auto sm:w-[420px] bottom-20 bg-booth-card border border-indigo-400/45 rounded-3xl shadow-2xl shadow-black/70 flex flex-col max-h-[68vh] animate-pop-up"
+  >
+    <div class="px-4 py-3.5 border-b border-booth-border flex items-center justify-between gap-2 shrink-0">
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5">
+          <span>🎤</span>
+          <h2 id="today-setlist-title" class="text-sm font-black text-white truncate">오늘 세트리스트</h2>
+          <span id="today-setlist-count" class="shrink-0 text-[11px] font-black px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300">0곡</span>
+        </div>
       </div>
-      <div class="grid" style="margin-top:14px">
-        <label class="field">곡 제목<input id="editTitle"></label>
-        <label class="field">가수명<input id="editArtist"></label>
-        <label class="field">TJ 번호<input id="editTJ" inputmode="numeric"></label>
-        <label class="field">군<select id="editTier"></select></label>
-        <label class="field">장르<select id="editGenre"></select></label>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          type="button"
+          onclick="copyTodaySetlistText()"
+          class="px-2.5 py-1 rounded-lg bg-booth-elevated hover:bg-slate-700 text-[11px] font-bold text-slate-200 transition"
+        >
+          📋 복사
+        </button>
+        <button
+          type="button"
+          onclick="toggleSetlistDrawer(false)"
+          class="w-7 h-7 rounded-full bg-booth-elevated text-slate-300 text-xs font-bold flex items-center justify-center"
+        >✕</button>
       </div>
-      <div class="actions">
-        <button id="deleteBtn" class="btn danger" type="button">삭제</button>
-        <button class="btn primary push" type="button" onclick="saveSong()">저장</button>
+    </div>
+
+    <div id="today-setlist-container" class="p-3.5 overflow-y-auto space-y-2 flex-1"></div>
+  </div>
+
+  <!-- 좌측 하단 플로팅 '+' 버튼 -->
+  <button
+    type="button"
+    id="setlist-fab-btn"
+    onclick="toggleSetlistDrawer()"
+    aria-label="오늘 세트리스트 열기"
+    class="fixed left-4 safe-bottom-fab z-50 h-13 px-4 py-3 rounded-full bg-gradient-to-br from-indigo-500 to-sky-500 hover:from-indigo-400 hover:to-sky-400 text-white shadow-xl shadow-indigo-500/40 border border-indigo-300/40 flex items-center gap-2 transition-all active:scale-95"
+  >
+    <span id="setlist-fab-plus" class="text-xl font-black leading-none transition-transform duration-200 inline-block">+</span>
+    <span class="text-xs font-black tracking-tight">오늘 세트리스트</span>
+    <span id="setlist-fab-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-booth-bg/90 text-sky-300 text-[11px] font-black flex items-center justify-center">0</span>
+  </button>
+
+  <!-- =========================================================
+       4. 모달 1: 곡 등록 / 수정 (TJ번호 · 군 · 장르 · 기본 키)
+       ========================================================= -->
+  <div id="song-editor-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-booth-card border border-booth-border w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="editor-modal-title" class="text-base font-black text-white">곡 정보 수정</h3>
+        <button type="button" onclick="closeSongEditorModal()" class="w-8 h-8 rounded-full bg-booth-elevated text-slate-300 font-bold">✕</button>
+      </div>
+
+      <input type="hidden" id="edit-song-id" />
+
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="block text-slate-400 font-bold mb-1">곡 제목 (원제) *</label>
+          <input type="text" id="edit-song-title" class="w-full bg-booth-bg border border-booth-border rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-400" />
+        </div>
+        <div>
+          <label class="block text-slate-400 font-bold mb-1">부제 / 원어 표기</label>
+          <input type="text" id="edit-song-subtitle" placeholder="예: 晩餐歌 · 일본어 원제 등" class="w-full bg-booth-bg border border-booth-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-400" />
+        </div>
+        <div>
+          <label class="block text-slate-400 font-bold mb-1">가수 / 아티스트 *</label>
+          <input type="text" id="edit-song-artist" class="w-full bg-booth-bg border border-booth-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-400" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-slate-400 font-bold mb-1">TJ 번호</label>
+            <input type="text" id="edit-song-tj" inputmode="numeric" placeholder="예: 68894" class="w-full bg-booth-bg border border-booth-border rounded-xl px-3 py-2 text-sm font-mono font-bold text-amber-300 focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label class="block text-slate-400 font-bold mb-1">선호 키 (기본값)</label>
+            <select id="edit-song-key" class="w-full bg-booth-bg border border-booth-border rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-indigo-400"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-400 font-bold mb-1">군 분류</label>
+          <div id="edit-tier-buttons" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div>
+          <label class="block text-slate-400 font-bold mb-1">장르 분류</label>
+          <div id="edit-genre-buttons" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div>
+          <label class="block text-slate-400 font-bold mb-1">검색 별칭 (쉼표로 구분)</label>
+          <input type="text" id="edit-song-aliases" placeholder="예: 잔천테, 에반게리온" class="w-full bg-booth-bg border border-booth-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-400" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-2">
+        <button type="button" id="edit-delete-btn" onclick="requestDeleteEditingSong()" class="hidden px-3 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-xs font-extrabold text-rose-300">
+          삭제
+        </button>
+        <div class="flex-1 flex justify-end gap-2">
+          <button type="button" onclick="closeSongEditorModal()" class="px-4 py-2.5 rounded-xl bg-booth-elevated text-xs font-bold text-slate-300">취소</button>
+          <button type="button" onclick="saveSongFromEditor()" class="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-xs font-black text-white">저장하기</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <input id="importFile" type="file" accept=".json,application/json" hidden>
-  <div id="toast" class="toast hidden"></div>
+  <!-- =========================================================
+       5. 모달 2: 가사 뷰어 · LRCLIB 전체 가사 불러오기 · 일본곡 3줄 편집기
+       ========================================================= -->
+  <div id="lyrics-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-booth-card border border-booth-border w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl flex flex-col max-h-[92vh]">
+      <div class="p-4 border-b border-booth-border flex items-start justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <h3 id="lyrics-song-title" class="text-base font-black text-white leading-snug">곡 제목</h3>
+          <p id="lyrics-song-meta" class="text-xs text-slate-400 truncate mt-0.5">가수 · 장르</p>
+        </div>
+        <button type="button" onclick="closeLyricsModal()" class="shrink-0 w-8 h-8 rounded-full bg-booth-elevated text-slate-300 font-bold">✕</button>
+      </div>
+
+      <div class="px-4 py-2.5 border-b border-booth-border/70 bg-booth-bg/60 space-y-2 shrink-0">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="fetchLyricsFromLRCLIB()" id="lrclib-fetch-btn" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-[11px] font-extrabold text-sky-300 transition">
+              🌐 전체 가사 불러오기
+            </button>
+            <button type="button" onclick="toggleLyricsEditMode()" id="lyrics-edit-toggle-btn" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-[11px] font-extrabold text-indigo-300 transition">
+              ✏️ 붙여넣기·편집
+            </button>
+          </div>
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="adjustLyricsFont(-0.1)" class="px-2 py-1 rounded-lg bg-booth-elevated text-[11px] font-bold text-slate-200">가-</button>
+            <button type="button" onclick="adjustLyricsFont(0.1)" class="px-2 py-1 rounded-lg bg-booth-elevated text-[11px] font-bold text-slate-200">가+</button>
+          </div>
+        </div>
+
+        <div id="lyrics-jp-mode-bar" class="hidden flex items-center gap-1 overflow-x-auto no-scrollbar"></div>
+
+        <div id="lrclib-panel" class="hidden bg-booth-card border border-sky-500/35 rounded-xl p-2.5 space-y-2">
+          <div class="flex gap-1.5">
+            <input type="text" id="lrclib-query-input" placeholder="검색어 직접 수정..." class="flex-1 bg-booth-bg border border-booth-border rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-sky-400" />
+            <button type="button" onclick="fetchLyricsFromLRCLIB(true)" class="px-3 py-1.5 rounded-lg bg-sky-500 text-booth-bg text-xs font-black">조회</button>
+          </div>
+          <div id="lrclib-candidates" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <div class="p-4 overflow-y-auto flex-1 space-y-3" id="lyrics-body-area">
+        <div id="lyrics-viewer-pane" class="space-y-3"></div>
+
+        <div id="lyrics-editor-pane" class="hidden space-y-3">
+          <div class="flex gap-1.5 bg-booth-bg p-1 rounded-xl border border-booth-border">
+            <button type="button" id="lyrics-tab-smart" onclick="setLyricsEditorTab('smart')" class="flex-1 py-1.5 rounded-lg text-xs font-extrabold transition">⚡ 1칸 통째 붙여넣기</button>
+            <button type="button" id="lyrics-tab-manual" onclick="setLyricsEditorTab('manual')" class="flex-1 py-1.5 rounded-lg text-xs font-extrabold transition">📝 칸별 정밀 편집</button>
+          </div>
+
+          <div id="lyrics-editor-smart" class="space-y-2.5">
+            <div class="flex flex-wrap gap-1.5" id="lyrics-smart-pattern-btns"></div>
+            <textarea
+              id="lyrics-smart-input"
+              rows="9"
+              oninput="renderSmartLyricsPreview()"
+              placeholder="블로그나 가사 사이트의 가사를 그대로 복사해 붙여넣으세요.&#10;예 (3줄 패턴):&#10;君を泣かすから&#10;키미오 나카스카라&#10;너를 울릴 테니까"
+              class="w-full bg-booth-bg border border-booth-border rounded-xl p-3 text-xs text-slate-100 leading-relaxed focus:outline-none focus:border-indigo-400"
+            ></textarea>
+            <div id="lyrics-smart-preview" class="bg-booth-bg/80 border border-booth-border/70 rounded-xl p-2.5 text-[11px] text-slate-300 space-y-1 max-h-36 overflow-y-auto"></div>
+          </div>
+
+          <div id="lyrics-editor-manual" class="hidden space-y-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">원문 (한 줄씩 입력)</label>
+              <textarea id="lyrics-manual-orig" rows="5" class="w-full bg-booth-bg border border-booth-border rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-indigo-400"></textarea>
+            </div>
+            <div id="lyrics-manual-jp-fields" class="space-y-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-sky-300 mb-1">한국어 독음 (원문과 같은 줄 수)</label>
+                <textarea id="lyrics-manual-read" rows="5" class="w-full bg-booth-bg border border-booth-border rounded-xl p-2.5 text-xs text-sky-100 focus:outline-none focus:border-sky-400"></textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-amber-300 mb-1">한국어 뜻 (원문과 같은 줄 수)</label>
+                <textarea id="lyrics-manual-mean" rows="5" class="w-full bg-booth-bg border border-booth-border rounded-xl p-2.5 text-xs text-amber-100 focus:outline-none focus:border-amber-400"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center gap-2 pt-1">
+            <button type="button" onclick="clearCurrentSongLyrics()" class="px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/35 text-xs font-bold text-rose-300">가사 비우기</button>
+            <div class="flex gap-2">
+              <button type="button" onclick="toggleLyricsEditMode(false)" class="px-3.5 py-2 rounded-xl bg-booth-elevated text-xs font-bold text-slate-300">취소</button>
+              <button type="button" onclick="saveCurrentSongLyrics()" class="px-4 py-2 rounded-xl bg-emerald-500 text-booth-bg text-xs font-black">저장</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 py-3 border-t border-booth-border/80 flex items-center justify-between gap-2 shrink-0">
+        <a id="lyrics-web-search-link" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-sky-300 hover:underline">
+          🔍 웹에서 전체 가사·독음 검색 ↗
+        </a>
+        <button type="button" onclick="closeLyricsModal()" class="px-3 py-1.5 rounded-xl bg-booth-elevated text-xs font-bold text-slate-200">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       6. 모달 3: 커스텀 확인 다이얼로그 (confirm() 완전 대체)
+       ========================================================= -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-booth-card border border-booth-border w-full max-w-xs rounded-2xl p-5 space-y-4 shadow-2xl">
+      <div class="space-y-1.5">
+        <h4 id="confirm-title" class="text-sm font-black text-white">확인</h4>
+        <p id="confirm-message" class="text-xs text-slate-300 leading-relaxed"></p>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeConfirmModal()" class="px-3.5 py-2 rounded-xl bg-booth-elevated text-xs font-bold text-slate-300">취소</button>
+        <button type="button" id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-rose-500 text-xs font-black text-white">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       7. 토스트 알림 (좌측 하단 FAB와 겹치지 않게 상단 우측/중앙 위 배치)
+       ========================================================= -->
+  <div id="toast-container" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm pointer-events-none">
+    <div class="pointer-events-auto bg-booth-elevated border border-indigo-400/50 rounded-2xl px-4 py-3 shadow-2xl flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="toast-icon" class="text-base shrink-0">🎤</span>
+        <span id="toast-text" class="text-xs font-bold text-white truncate"></span>
+      </div>
+      <button type="button" id="toast-undo-btn" onclick="undoLastLog()" class="hidden shrink-0 px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-[11px] font-black text-amber-300">
+        되돌리기
+      </button>
+    </div>
+  </div>
 
   <script>
-    const TIERS=['보류군','1군','2군','육성군','독립리그'];
-    const GENRES=['POP','JPOP','VOCALOID','한국노래A세트','한국노래B세트'];
-    const DBKEY='singlog_songs_v20';
-    const LOGKEY='singlog_logs_v20';
-    let songs=[], logs=[], tierFilter='전체', genreFilter='전체', editId=null, toastTimer=null;
+    /**
+     * =========================================================
+     * SingLog v2.1
+     * - songs.json 최우선 연동 (songs.csv 예비 지원)
+     * - v18 메뉴 순서 복원 (빠른 기록 / 통계 분석 / 곡 추천 / 곡 DB·백업)
+     * - 상단 고정 슬림 검색창 + 우측 필터·정렬 드롭다운 + 빠른 곡 추가
+     * - 빠른 기록 부스 현황 대시보드 + 좌측 하단 '+' 세트리스트 드로어
+     * =========================================================
+     */
+    const APP_VERSION = '2.1';
+    const EXTERNAL_JSON_URL = './songs.json';
+    const EXTERNAL_CSV_FALLBACK_URL = './songs.csv';
 
-    const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    function today(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
-    function normTier(v){ return TIERS.includes(v)?v:'보류군'; }
-    function normGenre(v){ return GENRES.includes(v)?v:'JPOP'; }
-    function save(){ localStorage.setItem(DBKEY,JSON.stringify(songs)); localStorage.setItem(LOGKEY,JSON.stringify(logs)); }
-    function load(){
-      try { songs=JSON.parse(localStorage.getItem(DBKEY)||'[]'); logs=JSON.parse(localStorage.getItem(LOGKEY)||'[]'); } catch { songs=[]; logs=[]; }
-      if(!Array.isArray(songs)) songs=[];
-      if(!Array.isArray(logs)) logs=[];
+    const TIERS = ['보류군', '1군', '2군', '육성군', '독립리그'];
+    const GENRES = ['POP', 'JPOP', 'VOCALOID', '한국노래A세트', '한국노래B세트'];
+    const KEY_OPTIONS = ['기본값', '원키', '+1', '+2', '+3', '+4', '-1', '-2', '-3', '-4'];
+
+    const TIER_STYLES = {
+      '1군': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+      '2군': 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+      '육성군': 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+      '독립리그': 'bg-purple-500/20 text-purple-300 border-purple-500/40',
+      '보류군': 'bg-slate-600/25 text-slate-300 border-slate-500/40'
+    };
+
+    const GENRE_STYLES = {
+      'JPOP': 'bg-rose-500/15 text-rose-300 border-rose-500/35',
+      'VOCALOID': 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35',
+      'POP': 'bg-indigo-500/15 text-indigo-300 border-indigo-500/35',
+      '한국노래A세트': 'bg-amber-500/15 text-amber-300 border-amber-500/35',
+      '한국노래B세트': 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/35'
+    };
+
+    const STORAGE_KEYS = {
+      SONGS: 'singlog_permanent_songs',
+      LOGS: 'singlog_permanent_logs',
+      META: 'singlog_permanent_meta',
+      LEGACY_VERSIONS: [
+        'singlog_v20', 'singlog_v19', 'singlog_v18', 'singlog_v17', 'singlog_v16',
+        'singlog_v15', 'singlog_v14', 'singlog_v13', 'singlog_v12', 'singlog_v11',
+        'singlog_v10', 'singlog_v9', 'singlog_v8', 'singlog_v7', 'singlog_v6',
+        'singlog_v5', 'singlog_v4', 'singlog_v3'
+      ]
+    };
+
+    const CHOSEONG_LIST = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+
+    let toastTimer = null;
+    let confirmCallback = null;
+
+    let appState = {
+      songs: [],
+      logs: [],
+      meta: {
+        appVersion: APP_VERSION,
+        lastBackupAt: null,
+        lastBackupPromptDate: null,
+        lastExternalDbSyncAt: null,
+        migratedFrom: null
+      },
+      externalDbStatusText: 'songs.json 확인 중...',
+      restoreMode: 'merge',
+      selectedDate: getTodayStr(),
+      activeTab: 'record',
+      // 빠른 기록 검색/필터/정렬
+      searchQuery: '',
+      quickFilterOpen: false,
+      missingTJOnly: false,
+      quickTierFilter: 'all',
+      quickGenreFilter: 'all',
+      quickSortBy: 'default',
+      quickDisplayLimit: 40,
+      // 좌측 하단 세트리스트 드로어
+      setlistDrawerOpen: false,
+      // 곡 추천
+      recTierFilter: 'all',
+      recGenreFilter: 'all',
+      recSpotlightId: null,
+      recUnsungLimit: 20,
+      // 통계 분석
+      statsPeriod: 'all',
+      openMonths: {},
+      // 곡 DB
+      dbSearchQuery: '',
+      dbTierFilter: 'all',
+      dbGenreFilter: 'all',
+      dbDisplayLimit: 60,
+      // 기타 상태
+      lastAddedLogId: null,
+      editModalTier: '보류군',
+      editModalGenre: 'JPOP',
+      lyricsSongId: null,
+      lyricsDisplayMode: 'all',
+      lyricsFontScale: 1,
+      lyricsEditMode: false,
+      lyricsEditorTab: 'smart',
+      lyricsSmartPattern: '3line'
+    };
+
+    /* =========================================================
+       유틸리티 함수
+       ========================================================= */
+    function getTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
     }
-    function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.add('hidden'),2600); }
-    function tab(name){
-      document.querySelectorAll('main > section').forEach(s=>s.classList.add('hidden'));
-      document.getElementById('tab-'+name).classList.remove('hidden');
-      document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
-      const names=['record','stats','db'];
-      const activeIndex=names.indexOf(name);
-      if(activeIndex>=0) document.querySelectorAll('.navbtn')[activeIndex].classList.add('active');
-      if(name==='stats') renderStats();
-      if(name==='db') renderDB();
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
-    function setToday(){ document.getElementById('date').value=today(); renderSetlist(); }
-    function mergeDB(incoming){
-      const byId=new Map(songs.map(s=>[s.id,s]));
-      const bySig=new Map(songs.map(s=>[`${String(s.title).trim()}__${String(s.artist).trim()}`,s]));
-      incoming.forEach(raw=>{
-        const def={...raw,id:String(raw.id||''),title:String(raw.title||'').trim(),artist:String(raw.artist||'').trim(),subtitle:String(raw.subtitle||''),tj:String(raw.tj||''),tier:normTier(raw.tier),genre:normGenre(raw.genre),category:'repertoire',aliases:Array.isArray(raw.aliases)?raw.aliases:[]};
-        const sig=`${def.title}__${def.artist}`;
-        const match=(def.id&&byId.get(def.id))||bySig.get(sig);
-        if(match){ match.tj=match.tj||def.tj; match.tier=normTier(match.tier||def.tier); match.genre=normGenre(match.genre||def.genre); match.aliases=[...new Set([...(match.aliases||[]),...def.aliases])]; }
-        else { songs.push(def); byId.set(def.id,def); bySig.set(sig,def); }
-      });
+
+    function normalizeText(str) {
+      return String(str ?? '').toLowerCase().replace(/\s+/g, '');
     }
-    async function loadExternalDB(manual=false){
-      const status=document.getElementById('dbStatus');
-      try{
-        const r=await fetch('./songs.json?x='+Date.now(),{cache:'no-store'});
-        if(!r.ok) throw new Error('HTTP '+r.status);
-        const raw=await r.json();
-        const incoming=Array.isArray(raw)?raw:(Array.isArray(raw.songs)?raw.songs:null);
-        if(!incoming) throw new Error('잘못된 형식');
-        mergeDB(incoming); save(); renderAll();
-        if(status) status.textContent=`연동 완료 · ${incoming.length}곡`;
-        if(manual) toast(`songs.json 동기화 완료 · 총 ${songs.length}곡`);
-      }catch(e){
-        if(status) status.textContent=songs.length?`로컬 저장본 사용 중 · ${songs.length}곡`:'songs.json 미감지';
-        if(manual) toast('songs.json을 찾지 못했습니다. 파일 불러오기를 사용하세요.');
+
+    function getChoseong(str) {
+      let out = '';
+      for (const ch of String(str ?? '')) {
+        const code = ch.charCodeAt(0) - 0xAC00;
+        if (code >= 0 && code <= 11171) {
+          out += CHOSEONG_LIST[Math.floor(code / 588)];
+        } else {
+          out += ch.toLowerCase();
+        }
+      }
+      return out;
+    }
+
+    function normalizeTierName(t) {
+      return TIERS.includes(t) ? t : '보류군';
+    }
+
+    function normalizeGenreName(g) {
+      return GENRES.includes(g) ? g : '한국노래A세트';
+    }
+
+    function makeSongSignature(title, artist) {
+      return `${normalizeText(title)}__${normalizeText(artist)}`;
+    }
+
+    function isJapaneseSong(song) {
+      if (!song) return false;
+      if (song.genre === 'JPOP' || song.genre === 'VOCALOID') return true;
+      if (song.title === '최종화') return true;
+      return /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9faf]/.test(song.subtitle || '');
+    }
+
+    function hasSavedLyrics(song) {
+      return Boolean(song && song.customLyrics && Array.isArray(song.customLyrics.lines) && song.customLyrics.lines.length > 0);
+    }
+
+    function formatKoreanDateWithDay(dateStr) {
+      if (!dateStr) return '';
+      const parts = dateStr.split('-').map(Number);
+      if (parts.length !== 3) return dateStr;
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      return `${dateStr} (${days[d.getDay()]})`;
+    }
+
+    function daysBetween(dateStrA, dateStrB) {
+      const a = new Date(dateStrA + 'T00:00:00');
+      const b = new Date(dateStrB + 'T00:00:00');
+      return Math.round((b - a) / 86400000);
+    }
+
+    function normalizeSongRecord(raw) {
+      const title = String(raw.title || '').trim();
+      const artist = String(raw.artist || '').trim();
+      const aliases = Array.isArray(raw.aliases)
+        ? raw.aliases.map(a => String(a).trim()).filter(Boolean)
+        : String(raw.aliases || '').split(/[|,]/).map(a => a.trim()).filter(Boolean);
+
+      return {
+        id: String(raw.id || `custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`),
+        tier: normalizeTierName(raw.tier),
+        genre: normalizeGenreName(raw.genre),
+        category: raw.category || 'repertoire',
+        title,
+        subtitle: String(raw.subtitle || '').trim(),
+        artist,
+        tj: String(raw.tj || '').trim(),
+        preferredKey: KEY_OPTIONS.includes(raw.preferredKey) ? raw.preferredKey : '기본값',
+        aliases,
+        choseong: getChoseong(normalizeText(title)),
+        userEdited: Boolean(raw.userEdited),
+        customLyrics: raw.customLyrics || null
+      };
+    }
+
+    /* =========================================================
+       JSON 안전 파서 (일부 이스케이프 오류도 자동 보정) + CSV 예비 파서
+       ========================================================= */
+    function safeParseSongsJSON(rawText) {
+      const cleaned = String(rawText || '').replace(/^\uFEFF/, '').trim();
+      try {
+        return JSON.parse(cleaned);
+      } catch (e) {
+        // 마크다운 이스케이프나 이스케이프되지 않은 따옴표("lazy") 보정 시도
+        const repaired = cleaned
+          .replace(/\\\[/g, '[')
+          .replace(/\\\]/g, ']')
+          .replace(/\\~/g, '~')
+          .replace(/Don't say "lazy"/g, 'Don\'t say \\"lazy\\"');
+        return JSON.parse(repaired);
       }
     }
-    function qmatch(s,q){
-      q=q.trim().toLowerCase(); if(!q)return true;
-      const hay=[s.title,s.subtitle,s.artist,s.tj,...(s.aliases||[])].join(' ').toLowerCase();
-      return hay.includes(q);
-    }
-    function renderFilters(){
-      const tc=document.getElementById('tierChips'), gc=document.getElementById('genreChips');
-      tc.innerHTML=['전체',...TIERS].map(v=>`<button class="chip ${tierFilter===v?'active':''}" onclick="setTier('${v}')">${esc(v)}</button>`).join('');
-      gc.innerHTML=['전체',...GENRES].map(v=>`<button class="chip ${genreFilter===v?'active':''}" onclick="setGenre('${v}')">${esc(v)}</button>`).join('');
-    }
-    function setTier(v){ tierFilter=v; renderAll(); }
-    function setGenre(v){ genreFilter=v; renderAll(); }
-    function card(s,showRecord=true){
-      return `<div class="card">
-        <div class="title">${esc(s.title)}${s.subtitle?`<span class="subtitle">${esc(s.subtitle)}</span>`:''}</div>
-        <div class="meta">${esc(s.artist||'가수 미상')}</div>
-        <div class="actions">
-          ${s.tj?`<span class="badge" style="color:#66e4b5">TJ ${esc(s.tj)}</span>`:`<span class="badge" style="color:#ffd778">TJ 미입력</span>`}
-          <span class="badge">${esc(s.tier)}</span><span class="badge">${esc(s.genre)}</span>
-          <button class="btn" type="button" onclick="openEdit('${esc(s.id)}')">편집</button>
-          ${showRecord?`<button class="btn primary push" type="button" onclick="addLog('${esc(s.id)}')">+ 기록</button>`:''}
-        </div>
-      </div>`;
-    }
-    function renderSongs(){
-      const q=document.getElementById('search').value||'';
-      const dbq=document.getElementById('dbSearch').value||'';
-      let list=songs.filter(s=>qmatch(s,q)&&(tierFilter==='전체'||s.tier===tierFilter)&&(genreFilter==='전체'||s.genre===genreFilter));
-      document.getElementById('songCount').textContent=`표시 ${list.length}곡 / 전체 ${songs.length}곡`;
-      document.getElementById('songList').innerHTML=list.length?list.slice(0,80).map(s=>card(s)).join(''):'<div class="empty">검색 결과가 없습니다.</div>';
 
-      let db=songs.filter(s=>qmatch(s,dbq));
-      document.getElementById('dbCount').textContent=`표시 ${db.length}곡 / 전체 ${songs.length}곡`;
-      document.getElementById('dbList').innerHTML=db.length?db.slice(0,100).map(s=>card(s,true)).join(''):'<div class="empty">곡이 없습니다.</div>';
+    function parseCSVText(text) {
+      const clean = String(text || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (clean[i + 1] === '"') { field += '"'; i++; }
+            else inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ',') { row.push(field); field = ''; }
+          else if (ch === '\n') {
+            row.push(field);
+            if (row.some(cell => cell.trim() !== '')) rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += ch;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        if (row.some(cell => cell.trim() !== '')) rows.push(row);
+      }
+
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.trim().toLowerCase());
+      const idx = name => headers.indexOf(name);
+      const songs = [];
+
+      for (let r = 1; r < rows.length; r++) {
+        const cols = rows[r];
+        const get = name => {
+          const i = idx(name);
+          return i >= 0 && i < cols.length ? cols[i].trim() : '';
+        };
+        const title = get('title');
+        if (!title) continue;
+        songs.push(normalizeSongRecord({
+          id: get('id') || `csv_${r}`,
+          tier: get('tier') || '보류군',
+          genre: get('genre') || '한국노래A세트',
+          title,
+          subtitle: get('subtitle'),
+          artist: get('artist'),
+          tj: get('tj'),
+          preferredKey: get('preferredkey') || '기본값',
+          aliases: get('aliases') ? get('aliases').split('|').map(x => x.trim()).filter(Boolean) : []
+        }));
+      }
+      return songs;
     }
-    function addLog(id){
-      logs.push({id:`log_${Date.now()}_${Math.random().toString(36).slice(2,7)}`,songId:id,date:document.getElementById('date').value||today(),createdAt:new Date().toISOString()});
-      save(); renderAll(); toast('가창 기록을 추가했습니다.');
+
+    /* =========================================================
+       영구 스토리지 관리 & 외부 DB(songs.json 최우선) 스마트 병합
+       ========================================================= */
+    function smartMergeSongLists(existingSongs, incomingSongs, preserveUserMeta = true) {
+      const byId = new Map();
+      const bySig = new Map();
+
+      existingSongs.forEach(s => {
+        const norm = normalizeSongRecord(s);
+        byId.set(norm.id, norm);
+        bySig.set(makeSongSignature(norm.title, norm.artist), norm);
+      });
+
+      const merged = [];
+      const consumedIds = new Set();
+
+      incomingSongs.forEach(rawInc => {
+        const inc = normalizeSongRecord(rawInc);
+        const sig = makeSongSignature(inc.title, inc.artist);
+        const match = byId.get(inc.id) || bySig.get(sig);
+
+        if (match) {
+          const aliases = Array.from(new Set([...(match.aliases || []), ...(inc.aliases || [])]));
+          const keepEdit = preserveUserMeta && Boolean(match.userEdited);
+          merged.push(normalizeSongRecord({
+            ...match,
+            tj: match.tj || inc.tj || '',
+            tier: preserveUserMeta ? normalizeTierName(match.tier || inc.tier) : inc.tier,
+            genre: keepEdit ? normalizeGenreName(match.genre) : inc.genre,
+            preferredKey: KEY_OPTIONS.includes(match.preferredKey) ? match.preferredKey : (inc.preferredKey || '기본값'),
+            title: keepEdit ? match.title : inc.title,
+            subtitle: keepEdit ? match.subtitle : (inc.subtitle || match.subtitle || ''),
+            artist: keepEdit ? match.artist : inc.artist,
+            aliases,
+            customLyrics: match.customLyrics || inc.customLyrics || null,
+            userEdited: Boolean(match.userEdited)
+          }));
+          consumedIds.add(match.id);
+        } else {
+          merged.push(inc);
+        }
+      });
+
+      existingSongs.forEach(s => {
+        if (!consumedIds.has(s.id)) {
+          merged.push(normalizeSongRecord(s));
+        }
+      });
+
+      return merged;
     }
-    function renderSetlist(){
-      const date=document.getElementById('date').value||today();
-      const day=logs.filter(l=>l.date===date);
-      document.getElementById('setlistTitle').textContent=date===today()?`오늘 세트리스트 · ${day.length}곡`:`${date} 세트리스트 · ${day.length}곡`;
-      if(!day.length){ document.getElementById('setlist').innerHTML='<div class="empty">아직 기록이 없습니다.</div>'; return; }
-      document.getElementById('setlist').innerHTML=day.map((l,i)=>{
-        const s=songs.find(x=>x.id===l.songId); if(!s)return '';
-        return `<div class="card"><div class="title">#${i+1} ${esc(s.title)}</div><div class="actions"><span class="meta">${esc(s.artist)}</span><button class="btn danger push" onclick="deleteLog('${esc(l.id)}')">삭제</button></div></div>`;
+
+    function loadAppState() {
+      try {
+        const rawMeta = localStorage.getItem(STORAGE_KEYS.META);
+        if (rawMeta) {
+          appState.meta = { ...appState.meta, ...JSON.parse(rawMeta), appVersion: APP_VERSION };
+        }
+
+        const rawSongs = localStorage.getItem(STORAGE_KEYS.SONGS);
+        const rawLogs = localStorage.getItem(STORAGE_KEYS.LOGS);
+
+        if (rawSongs && rawLogs) {
+          appState.songs = JSON.parse(rawSongs).map(normalizeSongRecord);
+          appState.logs = JSON.parse(rawLogs).map(l => ({
+            ...l,
+            key: KEY_OPTIONS.includes(l.key) ? l.key : '기본값'
+          }));
+          return;
+        }
+
+        for (const prefix of STORAGE_KEYS.LEGACY_VERSIONS) {
+          const oldSongs = localStorage.getItem(`${prefix}_songs`);
+          if (oldSongs) {
+            const oldLogs = localStorage.getItem(`${prefix}_logs`);
+            appState.songs = JSON.parse(oldSongs).map(normalizeSongRecord);
+            appState.logs = oldLogs ? JSON.parse(oldLogs).map(l => ({
+              ...l,
+              key: KEY_OPTIONS.includes(l.key) ? l.key : '기본값'
+            })) : [];
+            appState.meta.migratedFrom = prefix;
+            saveAppState();
+            return;
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load localStorage:', err);
+      }
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SONGS, JSON.stringify(appState.songs));
+        localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(appState.logs));
+        localStorage.setItem(STORAGE_KEYS.META, JSON.stringify(appState.meta));
+      } catch (err) {
+        console.error('Failed to save localStorage:', err);
+        showToast('저장 공간이 부족합니다. 백업 후 정리해 주세요.', false, '⚠️');
+      }
+    }
+
+    async function syncExternalSongsDB(isManual = false) {
+      appState.externalDbStatusText = 'songs.json 불러오는 중...';
+      updateBackupStatusUI();
+
+      try {
+        let incomingSongs = null;
+        let sourceLabel = 'songs.json';
+
+        // 1순위: songs.json 조회
+        try {
+          const resJson = await fetch(`${EXTERNAL_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' });
+          if (resJson.ok) {
+            const txt = await resJson.text();
+            const parsed = safeParseSongsJSON(txt);
+            const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.songs) ? parsed.songs : null);
+            if (list && list.length > 0) {
+              incomingSongs = list.map(normalizeSongRecord);
+            }
+          }
+        } catch (e) {
+          console.warn('songs.json fetch/parse failed:', e);
+        }
+
+        // 2순위: songs.csv 예비 조회
+        if (!incomingSongs) {
+          try {
+            const resCsv = await fetch(`${EXTERNAL_CSV_FALLBACK_URL}?t=${Date.now()}`, { cache: 'no-store' });
+            if (resCsv.ok) {
+              const csvText = await resCsv.text();
+              const parsedCsv = parseCSVText(csvText);
+              if (parsedCsv.length > 0) {
+                incomingSongs = parsedCsv;
+                sourceLabel = 'songs.csv';
+              }
+            }
+          } catch (e) {}
+        }
+
+        if (!incomingSongs) throw new Error('External DB not found');
+
+        const beforeCount = appState.songs.length;
+        appState.songs = smartMergeSongLists(appState.songs, incomingSongs, true);
+        appState.meta.lastExternalDbSyncAt = new Date().toISOString();
+        appState.externalDbStatusText = `${sourceLabel} 연동 완료 (${incomingSongs.length}곡)`;
+        saveAppState();
+        renderAllViews();
+
+        const added = Math.max(0, appState.songs.length - beforeCount);
+        if (isManual) {
+          showToast(`${sourceLabel} 동기화 완료! (총 ${appState.songs.length}곡 · 신규 +${added}곡)`, false, '🌐');
+        } else if (added > 0) {
+          showToast(`${sourceLabel}에서 ${added}곡을 불러왔습니다!`, false, '🌐');
+        }
+      } catch (err) {
+        if (appState.songs.length > 0) {
+          appState.externalDbStatusText = `로컬 캐시 사용 중 (${appState.songs.length}곡)`;
+        } else {
+          appState.externalDbStatusText = 'songs.json 미감지 (직접 열기 가능)';
+        }
+        updateBackupStatusUI();
+        if (isManual) {
+          showToast('같은 경로에서 songs.json을 찾지 못했습니다. [📂 파일 열기]로 바로 불러올 수 있어요.', false, '⚠️');
+        }
+      }
+    }
+
+    /* =========================================================
+       하루 첫 실행 1초 백업 배너
+       ========================================================= */
+    function checkDailyBackupBanner() {
+      const today = getTodayStr();
+      const banner = document.getElementById('daily-backup-banner');
+      if (!banner) return;
+
+      const hasUserData = appState.logs.length > 0
+        || appState.songs.some(s => s.tj || hasSavedLyrics(s) || s.userEdited);
+
+      const lastBackupDay = appState.meta.lastBackupAt ? appState.meta.lastBackupAt.slice(0, 10) : '';
+      const alreadyPromptedToday = appState.meta.lastBackupPromptDate === today;
+
+      if (hasUserData && lastBackupDay !== today && !alreadyPromptedToday) {
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function dismissDailyBackupBanner() {
+      appState.meta.lastBackupPromptDate = getTodayStr();
+      saveAppState();
+      document.getElementById('daily-backup-banner').classList.add('hidden');
+    }
+
+    /* =========================================================
+       공통 헬퍼
+       ========================================================= */
+    function buildSongPlayStatsMap(logsList = appState.logs) {
+      const map = new Map();
+      logsList.forEach(log => {
+        const cur = map.get(log.songId) || { count: 0, lastDate: '' };
+        cur.count += 1;
+        if (!cur.lastDate || log.date > cur.lastDate) cur.lastDate = log.date;
+        map.set(log.songId, cur);
+      });
+      return map;
+    }
+
+    function getSongById(id) {
+      return appState.songs.find(s => s.id === id) || null;
+    }
+
+    function onDateChange(val) {
+      if (!val) return;
+      appState.selectedDate = val;
+      renderQuickDashboard();
+      renderTodaySetlist();
+    }
+
+    function setTodayDate() {
+      appState.selectedDate = getTodayStr();
+      document.getElementById('global-date-input').value = appState.selectedDate;
+      renderQuickDashboard();
+      renderTodaySetlist();
+      showToast(`방문 날짜를 오늘(${appState.selectedDate})로 맞췄습니다.`, false, '📅');
+    }
+
+    function jumpToDateAndOpenSetlist(dateStr) {
+      appState.selectedDate = dateStr;
+      document.getElementById('global-date-input').value = dateStr;
+      renderQuickDashboard();
+      renderTodaySetlist();
+      toggleSetlistDrawer(true);
+    }
+
+    /* =========================================================
+       탭 전환 (v18 순서: 빠른 기록 / 통계 분석 / 곡 추천 / 곡 DB·백업)
+       ========================================================= */
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+
+      // 상단 고정 슬림 검색바는 '빠른 기록' 탭에서만 노출
+      document.getElementById('sticky-quick-bar').classList.toggle('hidden', tabName !== 'record');
+
+      ['record', 'stats', 'recommend', 'db'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          sec.classList.remove('hidden');
+          nav.classList.add('bg-indigo-500', 'text-white', 'shadow-sm', 'shadow-indigo-500/30');
+          nav.classList.remove('text-slate-400', 'hover:text-slate-200');
+        } else {
+          sec.classList.add('hidden');
+          nav.classList.remove('bg-indigo-500', 'text-white', 'shadow-sm', 'shadow-indigo-500/30');
+          nav.classList.add('text-slate-400', 'hover:text-slate-200');
+        }
+      });
+
+      if (tabName === 'record') renderQuickTab();
+      if (tabName === 'stats') renderStatsTab();
+      if (tabName === 'recommend') renderRecommendTab();
+      if (tabName === 'db') renderDbTab();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    /* =========================================================
+       좌측 하단 '+' 플로팅 세트리스트 드로어 제어
+       ========================================================= */
+    function toggleSetlistDrawer(forceState) {
+      const next = typeof forceState === 'boolean' ? forceState : !appState.setlistDrawerOpen;
+      appState.setlistDrawerOpen = next;
+
+      document.getElementById('setlist-drawer-backdrop').classList.toggle('hidden', !next);
+      document.getElementById('setlist-drawer-panel').classList.toggle('hidden', !next);
+
+      const plusIcon = document.getElementById('setlist-fab-plus');
+      if (next) {
+        plusIcon.style.transform = 'rotate(45deg)';
+        renderTodaySetlist();
+      } else {
+        plusIcon.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    function copyTodaySetlistText() {
+      const dayLogs = appState.logs
+        .filter(l => l.date === appState.selectedDate)
+        .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+      if (dayLogs.length === 0) {
+        showToast('복사할 세트리스트가 비어 있습니다.', false, '⚠️');
+        return;
+      }
+
+      const lines = [
+        `🎤 SingLog 세트리스트 (${formatKoreanDateWithDay(appState.selectedDate)} · ${dayLogs.length}곡)`
+      ];
+      dayLogs.forEach((l, i) => {
+        const s = getSongById(l.songId);
+        if (!s) return;
+        const tj = s.tj ? ` [TJ ${s.tj}]` : '';
+        const key = l.key && l.key !== '기본값' ? ` (${l.key})` : '';
+        lines.push(`${i + 1}. ${s.title} - ${s.artist}${tj}${key}`);
+      });
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lines.join('\n'))
+          .then(() => showToast('세트리스트를 클립보드에 복사했습니다!', false, '📋'))
+          .catch(() => showToast('클립보드 복사에 실패했습니다.', false, '⚠️'));
+      } else {
+        showToast('이 브라우저에서는 자동 복사가 지원되지 않습니다.', false, '⚠️');
+      }
+    }
+
+    /* =========================================================
+       공통 곡 카드 렌더러 (무조건 원제 최우선!)
+       ========================================================= */
+    function renderSongCardHTML(song, stats, options = {}) {
+      const { showDeleteBtn = false, highlightBadge = '' } = options;
+      const playCount = stats ? stats.count : 0;
+      const lastDate = stats ? stats.lastDate : '';
+      const hasLyrics = hasSavedLyrics(song);
+      const tierCls = TIER_STYLES[song.tier] || TIER_STYLES['보류군'];
+      const genreCls = GENRE_STYLES[song.genre] || 'bg-slate-700 text-slate-300 border-slate-600';
+
+      const tjBadge = song.tj
+        ? `<button type="button" onclick="openSongEditorModal('${song.id}')" class="shrink-0 font-mono text-[11px] font-black px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/35">TJ ${escapeHTML(song.tj)}</button>`
+        : `<button type="button" onclick="openSongEditorModal('${song.id}')" class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-md bg-booth-bg text-slate-400 border border-dashed border-slate-600 hover:border-amber-400 hover:text-amber-300">+ TJ 입력</button>`;
+
+      const keyBadge = song.preferredKey && song.preferredKey !== '기본값'
+        ? `<span class="shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300">키 ${escapeHTML(song.preferredKey)}</span>`
+        : '';
+
+      const playMeta = playCount > 0
+        ? `<span class="text-[10px] text-emerald-300 font-bold">${playCount}회 · 최근 ${lastDate.slice(5)}</span>`
+        : `<span class="text-[10px] text-slate-500 font-semibold">미가창</span>`;
+
+      return `
+        <div class="bg-booth-card border border-booth-border/90 rounded-2xl p-3 space-y-2 hover:border-indigo-500/40 transition">
+          <!-- 1행: 원제 최우선 표시 -->
+          <div class="flex items-baseline gap-1.5 w-full overflow-hidden">
+            <span class="shrink-0 max-w-full text-[15px] font-black text-white leading-snug break-words">${escapeHTML(song.title)}</span>
+            ${song.subtitle ? `<span class="min-w-0 flex-1 truncate text-xs text-slate-400 font-medium">${escapeHTML(song.subtitle)}</span>` : ''}
+          </div>
+
+          <!-- 2행: 가수 + 배지 -->
+          <div class="flex items-center flex-wrap gap-1.5">
+            <span class="text-xs font-semibold text-slate-300 truncate max-w-[190px]">${escapeHTML(song.artist || '아티스트 미입력')}</span>
+            <span class="shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border ${tierCls}">${escapeHTML(song.tier)}</span>
+            <span class="shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border ${genreCls}">${escapeHTML(song.genre)}</span>
+            ${tjBadge}
+            ${keyBadge}
+            ${highlightBadge}
+          </div>
+
+          <!-- 3행: 가창 이력 + 액션 버튼 -->
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <div class="min-w-0 truncate">${playMeta}</div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onclick="openLyricsModal('${song.id}')"
+                class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border transition active:scale-95 ${hasLyrics ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-booth-bg border-booth-border text-slate-300 hover:border-sky-400'}"
+              >
+                ${hasLyrics ? '📄 가사✓' : '📄 가사'}
+              </button>
+              <button
+                type="button"
+                onclick="openSongEditorModal('${song.id}')"
+                class="px-2.5 py-1.5 rounded-xl bg-booth-bg border border-booth-border text-[11px] font-bold text-slate-300 hover:text-white transition active:scale-95"
+              >
+                수정
+              </button>
+              ${showDeleteBtn ? `
+                <button
+                  type="button"
+                  onclick="requestDeleteSongById('${song.id}')"
+                  class="px-2 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-[11px] font-bold text-rose-300"
+                >삭제</button>
+              ` : `
+                <button
+                  type="button"
+                  onclick="addSingLog('${song.id}')"
+                  class="px-3 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-[11px] font-black text-white shadow-sm shadow-indigo-500/30 transition active:scale-95"
+                >
+                  + 기록
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================
+       [탭 1] 빠른 기록 · 필터 드롭다운 · 부스 대시보드 · 세트리스트
+       ========================================================= */
+    function renderFilterChips(containerId, items, activeValue, onSelectFnName, allLabel) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const allBtn = `
+        <button type="button" onclick="${onSelectFnName}('all')" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition ${activeValue === 'all' ? 'bg-indigo-500 text-white border-indigo-400' : 'bg-booth-bg text-slate-400 border-booth-border hover:text-slate-200'}">
+          ${allLabel}
+        </button>
+      `;
+      const btns = items.map(item => `
+        <button type="button" onclick="${onSelectFnName}('${item}')" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition ${activeValue === item ? 'bg-indigo-500 text-white border-indigo-400' : 'bg-booth-bg text-slate-400 border-booth-border hover:text-slate-200'}">
+          ${item}
+        </button>
+      `).join('');
+      el.innerHTML = allBtn + btns;
+    }
+
+    function toggleQuickFilterPanel(forceState) {
+      appState.quickFilterOpen = typeof forceState === 'boolean' ? forceState : !appState.quickFilterOpen;
+      document.getElementById('quick-filter-dropdown').classList.toggle('hidden', !appState.quickFilterOpen);
+      document.getElementById('quick-filter-chevron').style.transform = appState.quickFilterOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function setQuickTier(val) {
+      appState.quickTierFilter = appState.quickTierFilter === val && val !== 'all' ? 'all' : val;
+      appState.quickDisplayLimit = 40;
+      renderQuickTab();
+    }
+
+    function setQuickGenre(val) {
+      appState.quickGenreFilter = val;
+      appState.quickDisplayLimit = 40;
+      renderQuickTab();
+    }
+
+    function setQuickSort(val) {
+      appState.quickSortBy = val;
+      appState.quickDisplayLimit = 40;
+      renderQuickTab();
+    }
+
+    function toggleMissingTJFilter() {
+      appState.missingTJOnly = !appState.missingTJOnly;
+      appState.quickDisplayLimit = 40;
+      renderQuickTab();
+    }
+
+    function resetQuickFilters() {
+      appState.quickTierFilter = 'all';
+      appState.quickGenreFilter = 'all';
+      appState.quickSortBy = 'default';
+      appState.missingTJOnly = false;
+      appState.quickDisplayLimit = 40;
+      document.getElementById('quick-sort-select').value = 'default';
+      renderQuickTab();
+    }
+
+    function onQuickSearchInput(val) {
+      appState.searchQuery = val;
+      appState.quickDisplayLimit = 40;
+      document.getElementById('quick-search-clear').classList.toggle('hidden', !val);
+      renderQuickTab();
+    }
+
+    function clearQuickSearch() {
+      appState.searchQuery = '';
+      const input = document.getElementById('quick-search-input');
+      input.value = '';
+      document.getElementById('quick-search-clear').classList.add('hidden');
+      renderQuickTab();
+      input.focus();
+    }
+
+    function filterSongs(query, tier, genre, missingTJOnly) {
+      const q = normalizeText(query);
+      const qCho = getChoseong(q);
+
+      return appState.songs.filter(song => {
+        if (tier !== 'all' && song.tier !== tier) return false;
+        if (genre !== 'all' && song.genre !== genre) return false;
+        if (missingTJOnly && song.tj) return false;
+        if (!q) return true;
+
+        if (normalizeText(song.title).includes(q)) return true;
+        if (normalizeText(song.subtitle).includes(q)) return true;
+        if (normalizeText(song.artist).includes(q)) return true;
+        if (song.tj && normalizeText(song.tj).includes(q)) return true;
+        if (song.choseong && song.choseong.includes(qCho)) return true;
+        if ((song.aliases || []).some(a => normalizeText(a).includes(q))) return true;
+        return false;
+      });
+    }
+
+    function renderQuickDashboard() {
+      const totalSongs = appState.songs.length;
+      const tjCount = appState.songs.filter(s => Boolean(s.tj)).length;
+      const tjPct = totalSongs > 0 ? Math.round((tjCount / totalSongs) * 100) : 0;
+      const todayLogs = appState.logs.filter(l => l.date === appState.selectedDate);
+      const uniqueDays = new Set(appState.logs.map(l => l.date)).size;
+      const uniqueSungSongs = new Set(appState.logs.map(l => l.songId)).size;
+      const lyricsCount = appState.songs.filter(s => hasSavedLyrics(s)).length;
+
+      document.getElementById('dash-today-count').textContent = todayLogs.length;
+      document.getElementById('dash-total-logs').textContent = appState.logs.length;
+      document.getElementById('dash-total-days').textContent = `곡 · ${uniqueDays}일`;
+      document.getElementById('dash-tj-percent').textContent = `${tjPct}%`;
+      document.getElementById('dash-tj-ratio').textContent = `${tjCount}/${totalSongs}`;
+      document.getElementById('dash-tj-progressbar').style.width = `${tjPct}%`;
+      document.getElementById('dash-repertoire-meta').textContent = `가창 ${uniqueSungSongs}곡 · 가사 ${lyricsCount}곡`;
+
+      // 좌측 하단 FAB 배지 동기화
+      document.getElementById('setlist-fab-badge').textContent = todayLogs.length;
+
+      // 군별 퀵 카운터 칩
+      const tierCounts = {};
+      TIERS.forEach(t => tierCounts[t] = 0);
+      appState.songs.forEach(s => { tierCounts[s.tier] = (tierCounts[s.tier] || 0) + 1; });
+
+      const displayOrder = ['1군', '2군', '육성군', '독립리그', '보류군'];
+      document.getElementById('dash-tier-counters').innerHTML = displayOrder.map(t => {
+        const active = appState.quickTierFilter === t;
+        const baseStyle = TIER_STYLES[t] || TIER_STYLES['보류군'];
+        return `
+          <button
+            type="button"
+            onclick="setQuickTier('${t}')"
+            class="shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-extrabold border transition flex items-center gap-1 ${active ? 'ring-2 ring-white/80 ' + baseStyle : baseStyle + ' opacity-85 hover:opacity-100'}"
+          >
+            <span>${t}</span>
+            <span class="font-mono font-black">${tierCounts[t]}</span>
+          </button>
+        `;
       }).join('');
     }
-    function deleteLog(id){ logs=logs.filter(l=>l.id!==id); save(); renderAll(); toast('가창 기록을 삭제했습니다.'); }
-    function renderStats(){
-      const dates=new Set(logs.map(l=>l.date)); const unique=new Set(logs.map(l=>l.songId));
-      document.getElementById('statDays').textContent=dates.size+'일';
-      document.getElementById('statLogs').textContent=logs.length+'곡';
-      document.getElementById('statSongs').textContent=unique.size+'곡';
-      const counts={}; logs.forEach(l=>counts[l.songId]=(counts[l.songId]||0)+1);
-      const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([id,n])=>{const s=songs.find(x=>x.id===id); return s?`<div class="card"><b>${esc(s.title)}</b><span class="meta"> · ${esc(s.artist)} · ${n}회</span></div>`:''}).join('');
-      document.getElementById('topSongs').innerHTML=top||'<div class="empty">기록이 없습니다.</div>';
+
+    function renderQuickTab() {
+      renderQuickDashboard();
+      renderFilterChips('quick-tier-chips', TIERS, appState.quickTierFilter, 'setQuickTier', '전체 군');
+      renderFilterChips('quick-genre-chips', GENRES, appState.quickGenreFilter, 'setQuickGenre', '전체 장르');
+
+      // 활성 필터 개수 배지 업데이트
+      let activeFilterCount = 0;
+      const summaryParts = [];
+      if (appState.quickTierFilter !== 'all') { activeFilterCount++; summaryParts.push(appState.quickTierFilter); }
+      if (appState.quickGenreFilter !== 'all') { activeFilterCount++; summaryParts.push(appState.quickGenreFilter); }
+      if (appState.missingTJOnly) { activeFilterCount++; summaryParts.push('TJ 미등록'); }
+      if (appState.quickSortBy !== 'default') {
+        activeFilterCount++;
+        const sortNames = { title: '가나다순', most_sung: '많이 부른 순', recent_sung: '최근 가창순', cooldown: '오래 안 부른 순' };
+        summaryParts.push(sortNames[appState.quickSortBy] || '');
+      }
+
+      const badge = document.getElementById('quick-filter-active-badge');
+      const filterBtn = document.getElementById('quick-filter-toggle-btn');
+      if (activeFilterCount > 0) {
+        badge.textContent = activeFilterCount;
+        badge.classList.remove('hidden');
+        filterBtn.classList.add('border-indigo-400', 'bg-indigo-500/15', 'text-indigo-200');
+      } else {
+        badge.classList.add('hidden');
+        filterBtn.classList.remove('border-indigo-400', 'bg-indigo-500/15', 'text-indigo-200');
+      }
+
+      document.getElementById('quick-active-filter-summary').textContent = summaryParts.length > 0 ? `· ${summaryParts.join(' · ')}` : '';
+
+      const tjBtn = document.getElementById('missing-tj-toggle');
+      if (appState.missingTJOnly) {
+        tjBtn.className = 'px-2.5 py-1 rounded-lg border text-[11px] font-extrabold bg-amber-500/20 text-amber-300 border-amber-400/50 transition';
+      } else {
+        tjBtn.className = 'px-2.5 py-1 rounded-lg border text-[11px] font-bold bg-booth-bg text-slate-400 border-booth-border transition';
+      }
+
+      const container = document.getElementById('quick-search-results');
+      const countEl = document.getElementById('quick-result-count');
+
+      if (appState.songs.length === 0) {
+        countEl.textContent = '0곡';
+        container.innerHTML = `
+          <div class="bg-booth-card border border-dashed border-sky-500/45 rounded-2xl p-5 text-center space-y-3">
+            <p class="text-sm font-extrabold text-white">📂 노래 DB(songs.json)를 불러와 주세요</p>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              같은 폴더에 <code class="text-sky-300 font-mono">index.html</code>과 <code class="text-sky-300 font-mono">songs.json</code>이 있으면 자동으로 396곡이 로드됩니다.<br/>
+              미리보기에서 바로 테스트하려면 아래 버튼으로 파일을 열어주세요.
+            </p>
+            <div class="flex justify-center gap-2 flex-wrap">
+              <button type="button" onclick="syncExternalSongsDB(true)" class="px-3.5 py-2 rounded-xl bg-sky-500/20 border border-sky-500/40 text-xs font-extrabold text-sky-300">
+                🌐 songs.json 자동 재시도
+              </button>
+              <button type="button" onclick="triggerRestoreFilePicker()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-booth-bg text-xs font-black">
+                📂 songs.json 직접 열기
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      let filtered = filterSongs(appState.searchQuery, appState.quickTierFilter, appState.quickGenreFilter, appState.missingTJOnly);
+      const statsMap = buildSongPlayStatsMap();
+
+      // 정렬 적용
+      if (appState.quickSortBy === 'title') {
+        filtered = [...filtered].sort((a, b) => a.title.localeCompare(b.title, 'ko'));
+      } else if (appState.quickSortBy === 'most_sung') {
+        filtered = [...filtered].sort((a, b) => {
+          const ca = statsMap.get(a.id)?.count || 0;
+          const cb = statsMap.get(b.id)?.count || 0;
+          return cb - ca || a.title.localeCompare(b.title, 'ko');
+        });
+      } else if (appState.quickSortBy === 'recent_sung') {
+        filtered = [...filtered].sort((a, b) => {
+          const da = statsMap.get(a.id)?.lastDate || '';
+          const db = statsMap.get(b.id)?.lastDate || '';
+          return db.localeCompare(da);
+        });
+      } else if (appState.quickSortBy === 'cooldown') {
+        filtered = [...filtered].sort((a, b) => {
+          const da = statsMap.get(a.id)?.lastDate || '0000-00-00';
+          const db = statsMap.get(b.id)?.lastDate || '0000-00-00';
+          return da.localeCompare(db);
+        });
+      }
+
+      countEl.textContent = `검색 결과 ${filtered.length}곡`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-booth-card border border-dashed border-booth-border rounded-2xl p-5 text-center space-y-2.5">
+            <p class="text-xs text-slate-400">
+              ${appState.searchQuery ? `<span class="text-white font-bold">'${escapeHTML(appState.searchQuery)}'</span>에 일치하는 곡이 없습니다.` : '선택한 조건에 해당하는 곡이 없습니다.'}
+            </p>
+            <button type="button" onclick="openSongEditorModal(null, appState.searchQuery)" class="px-3.5 py-2 rounded-xl bg-indigo-500 text-xs font-extrabold text-white">
+              ➕ 새 곡 직접 등록하기
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const visible = filtered.slice(0, appState.quickDisplayLimit);
+      let html = visible.map(s => renderSongCardHTML(s, statsMap.get(s.id))).join('');
+
+      if (filtered.length > visible.length) {
+        html += `
+          <button type="button" onclick="showMoreQuickResults()" class="w-full py-2.5 rounded-xl bg-booth-card border border-booth-border text-xs font-bold text-slate-300 hover:text-white">
+            더 보기 (${visible.length} / ${filtered.length}곡)
+          </button>
+        `;
+      }
+      container.innerHTML = html;
     }
-    function renderDB(){
-      document.getElementById('dbStatus').textContent=`로컬 저장본 · ${songs.length}곡 · 가창 ${logs.length}건`;
+
+    function showMoreQuickResults() {
+      appState.quickDisplayLimit += 50;
+      renderQuickTab();
     }
-    function openEdit(id){
-      const s=songs.find(x=>x.id===id); if(!s)return;
-      editId=id; document.getElementById('modalTitle').textContent='곡 편집';
-      document.getElementById('editTitle').value=s.title||''; document.getElementById('editArtist').value=s.artist||''; document.getElementById('editTJ').value=s.tj||'';
-      document.getElementById('editTier').innerHTML=TIERS.map(v=>`<option ${v===s.tier?'selected':''}>${v}</option>`).join('');
-      document.getElementById('editGenre').innerHTML=GENRES.map(v=>`<option ${v===s.genre?'selected':''}>${v}</option>`).join('');
-      document.getElementById('deleteBtn').onclick=()=>deleteSong(id);
-      document.getElementById('modal').classList.remove('hidden');
+
+    function addSingLog(songId) {
+      const song = getSongById(songId);
+      if (!song) return;
+
+      const newLog = {
+        id: `log_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        songId: song.id,
+        date: appState.selectedDate,
+        key: song.preferredKey || '기본값',
+        createdAt: Date.now()
+      };
+      appState.logs.push(newLog);
+      appState.lastAddedLogId = newLog.id;
+      saveAppState();
+      renderAllViews();
+      showToast(`'${song.title}' 기록 완료! (좌측 하단 세트리스트에 추가)`, true, '🎤');
     }
-    function closeModal(){ document.getElementById('modal').classList.add('hidden'); editId=null; }
-    function saveSong(){
-      const s=songs.find(x=>x.id===editId); if(!s)return;
-      s.title=document.getElementById('editTitle').value.trim(); s.artist=document.getElementById('editArtist').value.trim(); s.tj=document.getElementById('editTJ').value.replace(/\D/g,''); s.tier=document.getElementById('editTier').value; s.genre=document.getElementById('editGenre').value; s.userEdited=true;
-      save(); closeModal(); renderAll(); toast('곡 정보를 저장했습니다.');
+
+    function undoLastLog() {
+      if (!appState.lastAddedLogId) return;
+      const idx = appState.logs.findIndex(l => l.id === appState.lastAddedLogId);
+      if (idx >= 0) {
+        appState.logs.splice(idx, 1);
+        appState.lastAddedLogId = null;
+        saveAppState();
+        renderAllViews();
+        showToast('방금 추가한 기록을 취소했습니다.', false, '↩️');
+      }
     }
-    function deleteSong(id){ songs=songs.filter(s=>s.id!==id); logs=logs.filter(l=>l.songId!==id); save(); closeModal(); renderAll(); toast('곡을 삭제했습니다.'); }
-    function backupJSON(){
-      const payload={app:'SingLog',appVersion:'2.0',exportedAt:new Date().toISOString(),songs,logs};
-      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
-      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`singlog_backup_${today()}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); toast('백업 파일을 저장했습니다.');
+
+    function updateLogKey(logId, newKey) {
+      const log = appState.logs.find(l => l.id === logId);
+      if (!log) return;
+      log.key = KEY_OPTIONS.includes(newKey) ? newKey : '기본값';
+      saveAppState();
     }
-    function importJSON(text){
-      try{
-        const data=JSON.parse(text);
-        const incoming=Array.isArray(data)?data:(Array.isArray(data.songs)?data.songs:null);
-        if(!incoming)throw new Error();
-        if(Array.isArray(data.logs)){
-          mergeDB(incoming);
-          data.logs.forEach(l=>{ if(!logs.some(x=>x.id===l.id)) logs.push({...l,key:undefined}); });
-        }else mergeDB(incoming);
-        save(); renderAll(); toast(`파일 불러오기 완료 · 총 ${songs.length}곡`);
-      }catch{ toast('올바른 SingLog JSON 파일이 아닙니다.'); }
+
+    function deleteSingLog(logId) {
+      appState.logs = appState.logs.filter(l => l.id !== logId);
+      saveAppState();
+      renderAllViews();
+      showToast('세트리스트에서 삭제했습니다.', false, '🗑️');
     }
-    function renderAll(){ renderFilters(); renderSongs(); renderSetlist(); if(!document.getElementById('tab-stats').classList.contains('hidden'))renderStats(); if(!document.getElementById('tab-db').classList.contains('hidden'))renderDB(); }
-    document.getElementById('search').addEventListener('input',renderSongs);
-    document.getElementById('dbSearch').addEventListener('input',renderSongs);
-    document.getElementById('date').addEventListener('change',renderSetlist);
-    document.getElementById('importFile').addEventListener('change',e=>{
-      const f=e.target.files[0]; if(!f)return;
-      const r=new FileReader(); r.onload=()=>importJSON(String(r.result||'')); r.readAsText(f,'UTF-8'); e.target.value='';
+
+    function renderTodaySetlist() {
+      const titleEl = document.getElementById('today-setlist-title');
+      const countEl = document.getElementById('today-setlist-count');
+      const container = document.getElementById('today-setlist-container');
+
+      const isToday = appState.selectedDate === getTodayStr();
+      titleEl.textContent = isToday
+        ? `오늘 세트리스트 (${appState.selectedDate})`
+        : `${formatKoreanDateWithDay(appState.selectedDate)}`;
+
+      const dayLogs = appState.logs
+        .filter(l => l.date === appState.selectedDate)
+        .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+      countEl.textContent = `${dayLogs.length}곡`;
+      document.getElementById('setlist-fab-badge').textContent = dayLogs.length;
+
+      if (dayLogs.length === 0) {
+        container.innerHTML = `
+          <div class="py-8 text-center text-xs text-slate-400 leading-relaxed">
+            아직 <strong class="text-white">${escapeHTML(appState.selectedDate)}</strong>에 기록된 곡이 없습니다.<br/>
+            곡 카드에서 <strong class="text-indigo-300">+ 기록</strong>을 누르면 여기에 바로 쌓입니다!
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = dayLogs.map((log, i) => {
+        const song = getSongById(log.songId);
+        if (!song) return '';
+        const hasLyrics = hasSavedLyrics(song);
+        const keyOpts = KEY_OPTIONS.map(k => `<option value="${k}" ${log.key === k ? 'selected' : ''}>${k === '기본값' ? '키 기본' : '키 ' + k}</option>`).join('');
+
+        return `
+          <div class="bg-booth-bg border border-booth-border/80 rounded-xl p-2.5 space-y-1.5">
+            <div class="flex items-baseline gap-1.5 w-full overflow-hidden">
+              <span class="shrink-0 text-[11px] font-mono font-black text-indigo-400">#${i + 1}</span>
+              <span class="shrink-0 max-w-full text-sm font-black text-white break-words">${escapeHTML(song.title)}</span>
+              ${song.subtitle ? `<span class="min-w-0 flex-1 truncate text-[11px] text-slate-400">${escapeHTML(song.subtitle)}</span>` : ''}
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-[11px] text-slate-400 truncate">${escapeHTML(song.artist)}</span>
+                ${song.tj ? `<span class="shrink-0 font-mono text-[10px] font-bold text-amber-300">TJ ${escapeHTML(song.tj)}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <select onchange="updateLogKey('${log.id}', this.value)" class="bg-booth-card border border-booth-border rounded-lg px-1.5 py-1 text-[10px] font-bold text-slate-200 focus:outline-none">
+                  ${keyOpts}
+                </select>
+                <button type="button" onclick="openLyricsModal('${song.id}')" class="px-2 py-1 rounded-lg border text-[10px] font-extrabold ${hasLyrics ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-booth-card border-booth-border text-slate-300'}">
+                  ${hasLyrics ? '가사✓' : '가사'}
+                </button>
+                <button type="button" onclick="deleteSingLog('${log.id}')" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-[10px] font-bold">✕</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================
+       [탭 2] 통계 분석 (월별 추이 차트 · 월별 방문 상세 이력 아코디언)
+       ========================================================= */
+    function setStatsPeriod(p) {
+      appState.statsPeriod = p;
+      renderStatsTab();
+    }
+
+    function getFilteredStatsLogs() {
+      const today = getTodayStr();
+      return appState.logs.filter(l => {
+        if (appState.statsPeriod === 'all') return true;
+        if (appState.statsPeriod === 'year') return l.date.startsWith(today.slice(0, 4));
+        const diff = daysBetween(l.date, today);
+        if (appState.statsPeriod === '30d') return diff >= 0 && diff <= 30;
+        if (appState.statsPeriod === '90d') return diff >= 0 && diff <= 90;
+        return true;
+      });
+    }
+
+    function toggleMonthAccordion(ym) {
+      appState.openMonths[ym] = !appState.openMonths[ym];
+      renderStatsTab();
+    }
+
+    function renderStatsTab() {
+      const periods = [
+        { id: 'all', label: '전체 기간' },
+        { id: '30d', label: '최근 30일' },
+        { id: '90d', label: '최근 90일' },
+        { id: 'year', label: '올해' }
+      ];
+      document.getElementById('stats-period-chips').innerHTML = periods.map(p => `
+        <button type="button" onclick="setStatsPeriod('${p.id}')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${appState.statsPeriod === p.id ? 'bg-indigo-500 text-white border-indigo-400' : 'bg-booth-card text-slate-400 border-booth-border'}">
+          ${p.label}
+        </button>
+      `).join('');
+
+      const logs = getFilteredStatsLogs();
+      const uniqueDates = new Set(logs.map(l => l.date));
+      const uniqueSongs = new Set(logs.map(l => l.songId));
+      const avgPerVisit = uniqueDates.size > 0 ? (logs.length / uniqueDates.size).toFixed(1) : '0.0';
+      const coveragePct = appState.songs.length > 0 ? Math.round((uniqueSongs.size / appState.songs.length) * 100) : 0;
+
+      document.getElementById('stats-kpi-grid').innerHTML = `
+        <div class="bg-booth-card border border-booth-border rounded-2xl p-3.5">
+          <div class="text-[11px] text-slate-400 font-bold">총 방문일</div>
+          <div class="text-2xl font-black text-white mt-0.5">${uniqueDates.size}<span class="text-xs font-bold text-slate-400 ml-1">일</span></div>
+        </div>
+        <div class="bg-booth-card border border-booth-border rounded-2xl p-3.5">
+          <div class="text-[11px] text-slate-400 font-bold">총 가창 곡 수</div>
+          <div class="text-2xl font-black text-indigo-300 mt-0.5">${logs.length}<span class="text-xs font-bold text-slate-400 ml-1">곡</span></div>
+        </div>
+        <div class="bg-booth-card border border-booth-border rounded-2xl p-3.5">
+          <div class="text-[11px] text-slate-400 font-bold">고유 레퍼토리 (${coveragePct}%)</div>
+          <div class="text-2xl font-black text-emerald-300 mt-0.5">${uniqueSongs.size}<span class="text-xs font-bold text-slate-400 ml-1">곡</span></div>
+        </div>
+        <div class="bg-booth-card border border-booth-border rounded-2xl p-3.5">
+          <div class="text-[11px] text-slate-400 font-bold">방문당 평균</div>
+          <div class="text-2xl font-black text-amber-300 mt-0.5">${avgPerVisit}<span class="text-xs font-bold text-slate-400 ml-1">곡</span></div>
+        </div>
+      `;
+
+      // 최근 6개월 추이 차트
+      const now = new Date();
+      const last6Months = [];
+      for (let i = 5; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        const cnt = appState.logs.filter(l => l.date.startsWith(ym)).length;
+        last6Months.push({ ym, label: `${d.getMonth() + 1}월`, cnt });
+      }
+      const maxMonthCnt = Math.max(1, ...last6Months.map(x => x.cnt));
+      document.getElementById('stats-monthly-chart').innerHTML = last6Months.map(item => {
+        const hPct = item.cnt > 0 ? Math.max(14, Math.round((item.cnt / maxMonthCnt) * 100)) : 4;
+        return `
+          <div class="flex flex-col items-center justify-end h-full gap-1">
+            <span class="text-[10px] font-mono font-bold ${item.cnt > 0 ? 'text-indigo-300' : 'text-slate-600'}">${item.cnt}</span>
+            <div class="w-full max-w-[30px] flex-1 flex items-end">
+              <div class="w-full rounded-t-lg transition-all ${item.cnt > 0 ? 'bg-gradient-to-t from-indigo-600 to-sky-400' : 'bg-booth-bg border border-booth-border/60'}" style="height:${hPct}%"></div>
+            </div>
+            <span class="text-[10px] font-bold text-slate-400">${item.label}</span>
+          </div>
+        `;
+      }).join('');
+
+      // 장르 / 군 분포
+      const genreCounts = {};
+      const tierCounts = {};
+      GENRES.forEach(g => genreCounts[g] = 0);
+      TIERS.forEach(t => tierCounts[t] = 0);
+
+      logs.forEach(l => {
+        const s = getSongById(l.songId);
+        if (!s) return;
+        genreCounts[s.genre] = (genreCounts[s.genre] || 0) + 1;
+        tierCounts[s.tier] = (tierCounts[s.tier] || 0) + 1;
+      });
+
+      const renderBarList = (countsObj, barColor) => {
+        const total = logs.length || 1;
+        return Object.entries(countsObj)
+          .sort((a, b) => b[1] - a[1])
+          .map(([label, cnt]) => {
+            const pct = logs.length ? Math.round((cnt / total) * 100) : 0;
+            return `
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px]">
+                  <span class="font-bold text-slate-200">${label}</span>
+                  <span class="font-mono text-slate-400">${cnt}곡 (${pct}%)</span>
+                </div>
+                <div class="h-2 rounded-full bg-booth-bg overflow-hidden">
+                  <div class="h-full rounded-full ${barColor}" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+      };
+
+      document.getElementById('stats-genre-bars').innerHTML = renderBarList(genreCounts, 'bg-gradient-to-r from-indigo-500 to-sky-400');
+      document.getElementById('stats-tier-bars').innerHTML = renderBarList(tierCounts, 'bg-gradient-to-r from-emerald-500 to-teal-400');
+
+      // 애창곡 TOP 10
+      const statsMap = buildSongPlayStatsMap(logs);
+      const topSongs = Array.from(statsMap.entries())
+        .map(([songId, st]) => ({ song: getSongById(songId), ...st }))
+        .filter(x => x.song)
+        .sort((a, b) => b.count - a.count || b.lastDate.localeCompare(a.lastDate))
+        .slice(0, 10);
+
+      const topEl = document.getElementById('stats-top-songs');
+      if (topSongs.length === 0) {
+        topEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">아직 가창 기록이 없습니다.</p>`;
+      } else {
+        const maxTop = topSongs[0].count || 1;
+        topEl.innerHTML = topSongs.map((item, idx) => {
+          const w = Math.round((item.count / maxTop) * 100);
+          return `
+            <div class="bg-booth-bg border border-booth-border/80 rounded-xl px-3 py-2 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="shrink-0 w-5 text-center font-mono text-xs font-black ${idx < 3 ? 'text-amber-300' : 'text-slate-500'}">${idx + 1}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-black text-white truncate">${escapeHTML(item.song.title)}</div>
+                    <div class="text-[10px] text-slate-400 truncate">${escapeHTML(item.song.artist)}</div>
+                  </div>
+                </div>
+                <span class="shrink-0 text-xs font-black text-indigo-300">${item.count}회</span>
+              </div>
+              <div class="h-1 rounded-full bg-booth-card overflow-hidden">
+                <div class="h-full rounded-full bg-indigo-500/75" style="width:${w}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 월별 방문 상세 이력 아코디언
+      document.getElementById('stats-history-summary').textContent = `${uniqueDates.size}일 · ${logs.length}곡`;
+      const historyEl = document.getElementById('stats-monthly-history');
+
+      if (logs.length === 0) {
+        historyEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">기록된 방문 이력이 없습니다.</p>`;
+        return;
+      }
+
+      const monthMap = new Map();
+      logs.forEach(log => {
+        const ym = log.date.slice(0, 7);
+        if (!monthMap.has(ym)) monthMap.set(ym, new Map());
+        const dayMap = monthMap.get(ym);
+        if (!dayMap.has(log.date)) dayMap.set(log.date, []);
+        dayMap.get(log.date).push(log);
+      });
+
+      const sortedMonths = Array.from(monthMap.keys()).sort((a, b) => b.localeCompare(a));
+      if (Object.keys(appState.openMonths).length === 0 && sortedMonths.length > 0) {
+        appState.openMonths[sortedMonths[0]] = true;
+      }
+
+      historyEl.innerHTML = sortedMonths.map(ym => {
+        const dayMap = monthMap.get(ym);
+        const days = Array.from(dayMap.keys()).sort((a, b) => b.localeCompare(a));
+        const totalInMonth = days.reduce((acc, d) => acc + dayMap.get(d).length, 0);
+        const [y, m] = ym.split('-');
+        const isOpen = Boolean(appState.openMonths[ym]);
+
+        const daysHTML = isOpen ? `
+          <div class="px-3 pb-3 space-y-2.5 border-t border-booth-border/70 pt-2.5">
+            ${days.map(d => {
+              const dLogs = dayMap.get(d).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+              return `
+                <div class="bg-booth-card border border-booth-border/80 rounded-xl p-2.5 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <button type="button" onclick="jumpToDateAndOpenSetlist('${d}')" class="text-xs font-extrabold text-sky-300 hover:underline">
+                      ${formatKoreanDateWithDay(d)} ↗
+                    </button>
+                    <span class="text-[11px] font-bold text-slate-400">${dLogs.length}곡</span>
+                  </div>
+                  <div class="space-y-1">
+                    ${dLogs.map((l, idx) => {
+                      const s = getSongById(l.songId);
+                      if (!s) return '';
+                      return `
+                        <div class="flex items-center justify-between gap-2 text-xs py-0.5">
+                          <div class="flex items-baseline gap-1.5 min-w-0">
+                            <span class="text-[10px] font-mono text-slate-500">${idx + 1}.</span>
+                            <span class="font-bold text-slate-100 truncate">${escapeHTML(s.title)}</span>
+                            <span class="text-[10px] text-slate-400 truncate">${escapeHTML(s.artist)}</span>
+                          </div>
+                          <div class="flex items-center gap-1 shrink-0">
+                            ${l.key && l.key !== '기본값' ? `<span class="text-[10px] font-bold text-indigo-300">${escapeHTML(l.key)}</span>` : ''}
+                            ${s.tj ? `<span class="font-mono text-[10px] text-amber-300">${escapeHTML(s.tj)}</span>` : ''}
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : '';
+
+        return `
+          <div class="bg-booth-bg border border-booth-border rounded-xl overflow-hidden">
+            <button type="button" onclick="toggleMonthAccordion('${ym}')" class="w-full px-3.5 py-3 flex items-center justify-between text-left hover:bg-booth-elevated/40 transition">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-black text-white">${y}년 ${Number(m)}월</span>
+                <span class="text-[11px] font-bold text-indigo-300">${days.length}일 방문 · ${totalInMonth}곡</span>
+              </div>
+              <span class="text-xs text-slate-400">${isOpen ? '▲' : '▼'}</span>
+            </button>
+            ${daysHTML}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================
+       [탭 3] 곡 추천 (군 × 장르 듀얼 필터 + 랜덤 + 쿨타임 + 미가창)
+       ========================================================= */
+    function setRecTier(val) { appState.recTierFilter = val; appState.recSpotlightId = null; appState.recUnsungLimit = 20; renderRecommendTab(); }
+    function setRecGenre(val) { appState.recGenreFilter = val; appState.recSpotlightId = null; appState.recUnsungLimit = 20; renderRecommendTab(); }
+
+    function getRecCandidates() {
+      return appState.songs.filter(s => {
+        if (appState.recTierFilter !== 'all' && s.tier !== appState.recTierFilter) return false;
+        if (appState.recGenreFilter !== 'all' && s.genre !== appState.recGenreFilter) return false;
+        return true;
+      });
+    }
+
+    function pickRandomRecommendation() {
+      const candidates = getRecCandidates();
+      if (candidates.length === 0) {
+        showToast('선택한 군·장르 조건에 해당하는 곡이 없습니다.', false, '⚠️');
+        return;
+      }
+      const todayLogs = new Set(appState.logs.filter(l => l.date === appState.selectedDate).map(l => l.songId));
+      const pool = candidates.filter(s => !todayLogs.has(s.id));
+      const finalPool = pool.length > 0 ? pool : candidates;
+      const picked = finalPool[Math.floor(Math.random() * finalPool.length)];
+      appState.recSpotlightId = picked.id;
+      renderRecommendTab();
+    }
+
+    function renderRecommendTab() {
+      renderFilterChips('rec-tier-chips', TIERS, appState.recTierFilter, 'setRecTier', '전체 군');
+      renderFilterChips('rec-genre-chips', GENRES, appState.recGenreFilter, 'setRecGenre', '전체 장르');
+
+      const candidates = getRecCandidates();
+      document.getElementById('rec-candidate-count').textContent = `후보 ${candidates.length}곡`;
+
+      const statsMap = buildSongPlayStatsMap();
+      const today = getTodayStr();
+
+      const spotBox = document.getElementById('rec-spotlight-box');
+      const spotSong = appState.recSpotlightId ? getSongById(appState.recSpotlightId) : null;
+      if (spotSong) {
+        spotBox.classList.remove('hidden');
+        spotBox.innerHTML = `
+          <div class="pt-1">
+            <div class="text-[11px] font-black text-amber-300 mb-1.5">✨ 오늘의 추천 픽!</div>
+            ${renderSongCardHTML(spotSong, statsMap.get(spotSong.id))}
+          </div>
+        `;
+      } else {
+        spotBox.classList.add('hidden');
+      }
+
+      const sungCandidates = candidates
+        .filter(s => statsMap.has(s.id))
+        .sort((a, b) => statsMap.get(a.id).lastDate.localeCompare(statsMap.get(b.id).lastDate))
+        .slice(0, 6);
+
+      const cooldownEl = document.getElementById('rec-cooldown-list');
+      if (sungCandidates.length === 0) {
+        cooldownEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">가창 이력이 쌓이면 오래 안 부른 곡 TOP 6가 자동으로 표시됩니다.</p>`;
+      } else {
+        cooldownEl.innerHTML = sungCandidates.map(s => {
+          const st = statsMap.get(s.id);
+          const d = daysBetween(st.lastDate, today);
+          const badge = `<span class="shrink-0 text-[10px] font-black px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300">${d <= 0 ? '오늘' : d + '일 전'}</span>`;
+          return renderSongCardHTML(s, st, { highlightBadge: badge });
+        }).join('');
+      }
+
+      const unsungCandidates = candidates.filter(s => !statsMap.has(s.id));
+      document.getElementById('rec-unsung-count').textContent = `${unsungCandidates.length}곡`;
+      const unsungEl = document.getElementById('rec-unsung-list');
+
+      if (unsungCandidates.length === 0) {
+        unsungEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">조건에 해당하는 미가창 보관곡이 없습니다.</p>`;
+      } else {
+        const visible = unsungCandidates.slice(0, appState.recUnsungLimit);
+        let html = visible.map(s => renderSongCardHTML(s, null)).join('');
+        if (unsungCandidates.length > visible.length) {
+          html += `
+            <button type="button" onclick="appState.recUnsungLimit += 30; renderRecommendTab();" class="w-full py-2.5 rounded-xl bg-booth-bg border border-booth-border text-xs font-bold text-slate-300">
+              미가창곡 더 보기 (${visible.length} / ${unsungCandidates.length}곡)
+            </button>
+          `;
+        }
+        unsungEl.innerHTML = html;
+      }
+    }
+
+    /* =========================================================
+       [탭 4] 곡 DB 관리 · 일괄 등록 · 백업/복원
+       ========================================================= */
+    function setDbTier(v) { appState.dbTierFilter = v; appState.dbDisplayLimit = 60; renderDbTab(); }
+    function setDbGenre(v) { appState.dbGenreFilter = v; appState.dbDisplayLimit = 60; renderDbTab(); }
+    function onDbSearchInput(v) { appState.dbSearchQuery = v; appState.dbDisplayLimit = 60; renderDbTab(); }
+
+    function setRestoreMode(mode) {
+      appState.restoreMode = mode;
+      const mBtn = document.getElementById('restore-mode-merge');
+      const oBtn = document.getElementById('restore-mode-overwrite');
+      if (mode === 'merge') {
+        mBtn.className = 'px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-500 text-booth-bg';
+        oBtn.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-400';
+      } else {
+        mBtn.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-400';
+        oBtn.className = 'px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-500 text-white';
+      }
+    }
+
+    function updateBackupStatusUI() {
+      const sumEl = document.getElementById('backup-status-summary');
+      const extEl = document.getElementById('external-db-status');
+      const lastEl = document.getElementById('backup-last-date');
+
+      if (sumEl) {
+        const tjCount = appState.songs.filter(s => Boolean(s.tj)).length;
+        const lyrCount = appState.songs.filter(s => hasSavedLyrics(s)).length;
+        sumEl.textContent = `${appState.songs.length}곡 (TJ ${tjCount}) · 기록 ${appState.logs.length}건 · 가사 ${lyrCount}곡`;
+      }
+      if (extEl) extEl.textContent = appState.externalDbStatusText;
+      if (lastEl) {
+        const bytes = (localStorage.getItem(STORAGE_KEYS.SONGS) || '').length + (localStorage.getItem(STORAGE_KEYS.LOGS) || '').length;
+        const kb = Math.max(1, Math.round((bytes * 2) / 1024));
+        const bDate = appState.meta.lastBackupAt ? appState.meta.lastBackupAt.slice(0, 16).replace('T', ' ') : '이력 없음';
+        lastEl.textContent = `약 ${kb}KB · ${bDate}`;
+      }
+    }
+
+    function renderDbTab() {
+      updateBackupStatusUI();
+      setRestoreMode(appState.restoreMode);
+      renderFilterChips('db-tier-chips', TIERS, appState.dbTierFilter, 'setDbTier', '전체 군');
+      renderFilterChips('db-genre-chips', GENRES, appState.dbGenreFilter, 'setDbGenre', '전체 장르');
+
+      const filtered = filterSongs(appState.dbSearchQuery, appState.dbTierFilter, appState.dbGenreFilter, false);
+      document.getElementById('db-list-count').textContent = `${filtered.length}곡 표시 중 (전체 ${appState.songs.length}곡)`;
+
+      const statsMap = buildSongPlayStatsMap();
+      const visible = filtered.slice(0, appState.dbDisplayLimit);
+      const listEl = document.getElementById('db-song-list');
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">표시할 곡이 없습니다.</p>`;
+        return;
+      }
+
+      let html = visible.map(s => renderSongCardHTML(s, statsMap.get(s.id), { showDeleteBtn: true })).join('');
+      if (filtered.length > visible.length) {
+        html += `
+          <button type="button" onclick="appState.dbDisplayLimit += 80; renderDbTab();" class="w-full py-2.5 rounded-xl bg-booth-bg border border-booth-border text-xs font-bold text-slate-300">
+            곡 목록 더 보기 (${visible.length} / ${filtered.length}곡)
+          </button>
+        `;
+      }
+      listEl.innerHTML = html;
+    }
+
+    function submitBulkAddSongs() {
+      const ta = document.getElementById('bulk-add-textarea');
+      const tier = document.getElementById('bulk-add-tier').value;
+      const genre = document.getElementById('bulk-add-genre').value;
+      const lines = ta.value.replace(/\r\n/g, '\n').split('\n').map(x => x.trim()).filter(Boolean);
+
+      if (lines.length === 0) {
+        showToast('등록할 곡 목록을 입력해 주세요.', false, '⚠️');
+        return;
+      }
+
+      const existingSigs = new Set(appState.songs.map(s => makeSongSignature(s.title, s.artist)));
+      let added = 0;
+
+      lines.forEach((line, idx) => {
+        const parts = line.split(/\s*-\s*/).map(p => p.trim()).filter(Boolean);
+        const title = parts[0] || '';
+        if (!title) return;
+        const artist = parts[1] || '미상';
+        const tj = parts[2] && /^\d+$/.test(parts[2]) ? parts[2] : '';
+        const sig = makeSongSignature(title, artist);
+        if (existingSigs.has(sig)) return;
+
+        appState.songs.unshift(normalizeSongRecord({
+          id: `bulk_${Date.now()}_${idx}`,
+          tier,
+          genre,
+          title,
+          artist,
+          tj,
+          userEdited: true
+        }));
+        existingSigs.add(sig);
+        added++;
+      });
+
+      ta.value = '';
+      saveAppState();
+      renderAllViews();
+      showToast(`${added}곡을 일괄 등록했습니다!`, false, '📋');
+    }
+
+    function triggerDownloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadBackupJSON() {
+      const payload = {
+        app: 'SingLog',
+        version: APP_VERSION,
+        exportedAt: new Date().toISOString(),
+        songs: appState.songs,
+        logs: appState.logs
+      };
+      const filename = `singlog_backup_${getTodayStr()}.json`;
+      triggerDownloadFile(filename, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+
+      appState.meta.lastBackupAt = new Date().toISOString();
+      appState.meta.lastBackupPromptDate = getTodayStr();
+      saveAppState();
+      updateBackupStatusUI();
+      checkDailyBackupBanner();
+      showToast(`${filename} 저장 완료!`, false, '💾');
+    }
+
+    function downloadSongsOnlyJSON() {
+      const payload = {
+        app: 'SingLog',
+        dbVersion: getTodayStr(),
+        description: `SingLog TJ 레퍼토리 DB (총 ${appState.songs.length}곡)`,
+        songs: appState.songs.map(s => ({
+          id: s.id,
+          tier: s.tier,
+          genre: s.genre,
+          category: s.category || 'repertoire',
+          title: s.title,
+          subtitle: s.subtitle || '',
+          artist: s.artist || '',
+          tj: s.tj || '',
+          aliases: s.aliases || []
+        }))
+      };
+      triggerDownloadFile('songs.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+      showToast(`songs.json (${appState.songs.length}곡) 내보내기 완료!`, false, '📄');
+    }
+
+    function triggerRestoreFilePicker() {
+      const input = document.getElementById('restore-file-input');
+      input.value = '';
+      input.click();
+    }
+
+    function handleRestoreFileChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => applyRestoreContent(String(e.target.result || ''));
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function applyPastedRestoreData() {
+      const ta = document.getElementById('paste-restore-textarea');
+      const txt = ta.value.trim();
+      if (!txt) {
+        showToast('붙여넣은 내용이 비어 있습니다.', false, '⚠️');
+        return;
+      }
+      if (applyRestoreContent(txt)) ta.value = '';
+    }
+
+    function applyRestoreContent(rawText) {
+      const trimmed = String(rawText || '').replace(/^\uFEFF/, '').trim();
+      if (!trimmed) return false;
+
+      if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+        try {
+          const parsed = safeParseSongsJSON(trimmed);
+          const incomingSongs = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.songs) ? parsed.songs : null);
+          const incomingLogs = Array.isArray(parsed.logs) ? parsed.logs : null;
+          if (!incomingSongs) throw new Error('No songs array');
+
+          if (!incomingLogs) {
+            const before = appState.songs.length;
+            appState.songs = appState.restoreMode === 'overwrite'
+              ? incomingSongs.map(normalizeSongRecord)
+              : smartMergeSongLists(appState.songs, incomingSongs, true);
+            appState.externalDbStatusText = `수동 JSON 로드 (${incomingSongs.length}곡)`;
+            saveAppState();
+            renderAllViews();
+            showToast(`songs.json 불러오기 완료! (총 ${appState.songs.length}곡 · 신규 +${Math.max(0, appState.songs.length - before)}곡)`, false, '📂');
+            return true;
+          }
+
+          if (appState.restoreMode === 'overwrite') {
+            appState.songs = incomingSongs.map(normalizeSongRecord);
+            appState.logs = incomingLogs.map(l => ({ ...l, key: KEY_OPTIONS.includes(l.key) ? l.key : '기본값' }));
+            saveAppState();
+            renderAllViews();
+            showToast(`전체 덮어쓰기 완료! (${appState.songs.length}곡 · 기록 ${appState.logs.length}건)`, false, '♻️');
+            return true;
+          }
+
+          // 스마트 병합
+          const currentById = new Map();
+          const currentBySig = new Map();
+          appState.songs.forEach(s => {
+            currentById.set(s.id, s);
+            currentBySig.set(makeSongSignature(s.title, s.artist), s);
+          });
+
+          const idRemap = new Map();
+          let addedSongs = 0;
+
+          incomingSongs.forEach(inRaw => {
+            const inSong = normalizeSongRecord(inRaw);
+            const sig = makeSongSignature(inSong.title, inSong.artist);
+            const match = currentById.get(inSong.id) || currentBySig.get(sig);
+            if (match) {
+              if (inSong.id !== match.id) idRemap.set(inSong.id, match.id);
+              if (inSong.tj) match.tj = inSong.tj;
+              if (inSong.tier) match.tier = inSong.tier;
+              if (inSong.genre) match.genre = inSong.genre;
+              if (inSong.preferredKey && inSong.preferredKey !== '기본값') match.preferredKey = inSong.preferredKey;
+              if (hasSavedLyrics(inSong)) match.customLyrics = inSong.customLyrics;
+              if (inSong.userEdited) {
+                match.title = inSong.title;
+                match.subtitle = inSong.subtitle;
+                match.artist = inSong.artist;
+                match.userEdited = true;
+              }
+              match.aliases = Array.from(new Set([...(match.aliases || []), ...(inSong.aliases || [])]));
+              match.choseong = getChoseong(normalizeText(match.title));
+            } else {
+              appState.songs.push(inSong);
+              currentById.set(inSong.id, inSong);
+              currentBySig.set(sig, inSong);
+              addedSongs++;
+            }
+          });
+
+          const existLogIds = new Set(appState.logs.map(l => l.id));
+          const existFp = new Set(appState.logs.map(l => `${l.songId}|${l.date}|${l.createdAt}`));
+          let addedLogs = 0;
+
+          incomingLogs.forEach(l => {
+            const mappedSongId = idRemap.get(l.songId) || l.songId;
+            const fp = `${mappedSongId}|${l.date}|${l.createdAt}`;
+            if (existLogIds.has(l.id) || existFp.has(fp)) return;
+            appState.logs.push({ ...l, songId: mappedSongId, key: KEY_OPTIONS.includes(l.key) ? l.key : '기본값' });
+            existLogIds.add(l.id);
+            existFp.add(fp);
+            addedLogs++;
+          });
+
+          saveAppState();
+          renderAllViews();
+          showToast(`스마트 병합 완료! (곡 +${addedSongs}, 기록 +${addedLogs}건)`, false, '🔀');
+          return true;
+        } catch (err) {
+          showToast('JSON 형식이 올바르지 않습니다.', false, '❌');
+          return false;
+        }
+      }
+
+      try {
+        const csvSongs = parseCSVText(trimmed);
+        if (csvSongs.length === 0) throw new Error('Empty CSV');
+
+        const before = appState.songs.length;
+        appState.songs = appState.restoreMode === 'overwrite'
+          ? csvSongs
+          : smartMergeSongLists(appState.songs, csvSongs, true);
+        appState.externalDbStatusText = `CSV 로드 완료 (${csvSongs.length}곡)`;
+        saveAppState();
+        renderAllViews();
+        showToast(`CSV 불러오기 완료! (총 ${appState.songs.length}곡 · 신규 +${Math.max(0, appState.songs.length - before)}곡)`, false, '📄');
+        return true;
+      } catch (err) {
+        showToast('올바른 JSON 또는 CSV 파일이 아닙니다.', false, '❌');
+        return false;
+      }
+    }
+
+    function requestResetVisitLogs() {
+      openConfirmModal(
+        '방문 이력 초기화',
+        '모든 노래방 방문 기록(세트리스트)을 비웁니다. 등록된 곡 DB·TJ 번호·가사는 그대로 유지됩니다.',
+        () => {
+          appState.logs = [];
+          appState.lastAddedLogId = null;
+          saveAppState();
+          renderAllViews();
+          showToast('방문 이력이 초기화되었습니다.', false, '🗑️');
+        }
+      );
+    }
+
+    /* =========================================================
+       모달 1: 곡 등록 / 수정
+       ========================================================= */
+    function openSongEditorModal(songId = null, prefillTitle = '') {
+      const song = songId ? getSongById(songId) : null;
+      document.getElementById('editor-modal-title').textContent = song ? '곡 정보 · TJ 번호 수정' : '새 곡 등록';
+      document.getElementById('edit-song-id').value = song ? song.id : '';
+      document.getElementById('edit-song-title').value = song ? song.title : (prefillTitle || '');
+      document.getElementById('edit-song-subtitle').value = song ? (song.subtitle || '') : '';
+      document.getElementById('edit-song-artist').value = song ? (song.artist || '') : '';
+      document.getElementById('edit-song-tj').value = song ? (song.tj || '') : '';
+      document.getElementById('edit-song-aliases').value = song ? (song.aliases || []).join(', ') : '';
+
+      const keySelect = document.getElementById('edit-song-key');
+      keySelect.innerHTML = KEY_OPTIONS.map(k => `<option value="${k}" ${(song ? song.preferredKey : '기본값') === k ? 'selected' : ''}>${k}</option>`).join('');
+
+      appState.editModalTier = song ? song.tier : '보류군';
+      appState.editModalGenre = song ? song.genre : 'JPOP';
+      renderEditorPickers();
+
+      document.getElementById('edit-delete-btn').classList.toggle('hidden', !song);
+      document.getElementById('song-editor-modal').classList.remove('hidden');
+    }
+
+    function renderEditorPickers() {
+      document.getElementById('edit-tier-buttons').innerHTML = TIERS.map(t => `
+        <button type="button" onclick="appState.editModalTier='${t}'; renderEditorPickers();" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition ${appState.editModalTier === t ? 'bg-indigo-500 text-white border-indigo-400' : 'bg-booth-bg text-slate-400 border-booth-border'}">
+          ${t}
+        </button>
+      `).join('');
+
+      document.getElementById('edit-genre-buttons').innerHTML = GENRES.map(g => `
+        <button type="button" onclick="appState.editModalGenre='${g}'; renderEditorPickers();" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition ${appState.editModalGenre === g ? 'bg-sky-500 text-booth-bg border-sky-400' : 'bg-booth-bg text-slate-400 border-booth-border'}">
+          ${g}
+        </button>
+      `).join('');
+    }
+
+    function closeSongEditorModal() {
+      document.getElementById('song-editor-modal').classList.add('hidden');
+    }
+
+    function saveSongFromEditor() {
+      const id = document.getElementById('edit-song-id').value;
+      const title = document.getElementById('edit-song-title').value.trim();
+      const subtitle = document.getElementById('edit-song-subtitle').value.trim();
+      const artist = document.getElementById('edit-song-artist').value.trim();
+      const tj = document.getElementById('edit-song-tj').value.trim();
+      const preferredKey = document.getElementById('edit-song-key').value;
+      const aliases = document.getElementById('edit-song-aliases').value
+        .split(',').map(a => a.trim()).filter(Boolean);
+
+      if (!title) {
+        showToast('곡 제목을 입력해 주세요.', false, '⚠️');
+        return;
+      }
+
+      if (id) {
+        const target = getSongById(id);
+        if (target) {
+          target.title = title;
+          target.subtitle = subtitle;
+          target.artist = artist || '미상';
+          target.tj = tj;
+          target.tier = appState.editModalTier;
+          target.genre = appState.editModalGenre;
+          target.preferredKey = preferredKey;
+          target.aliases = aliases;
+          target.choseong = getChoseong(normalizeText(title));
+          target.userEdited = true;
+        }
+        showToast(`'${title}' 수정 완료!`, false, '✅');
+      } else {
+        const newSong = normalizeSongRecord({
+          id: `user_${Date.now()}`,
+          title,
+          subtitle,
+          artist: artist || '미상',
+          tj,
+          tier: appState.editModalTier,
+          genre: appState.editModalGenre,
+          preferredKey,
+          aliases,
+          userEdited: true
+        });
+        appState.songs.unshift(newSong);
+        showToast(`'${title}' 새 곡 등록 완료!`, false, '➕');
+      }
+
+      saveAppState();
+      closeSongEditorModal();
+      renderAllViews();
+    }
+
+    function requestDeleteEditingSong() {
+      const id = document.getElementById('edit-song-id').value;
+      if (id) requestDeleteSongById(id);
+    }
+
+    function requestDeleteSongById(songId) {
+      const song = getSongById(songId);
+      if (!song) return;
+      openConfirmModal(
+        '곡 삭제 확인',
+        `'${song.title}' 곡을 DB에서 삭제할까요? (관련된 가창 기록도 함께 삭제됩니다.)`,
+        () => {
+          appState.songs = appState.songs.filter(s => s.id !== songId);
+          appState.logs = appState.logs.filter(l => l.songId !== songId);
+          saveAppState();
+          closeSongEditorModal();
+          renderAllViews();
+          showToast(`'${song.title}' 삭제 완료`, false, '🗑️');
+        }
+      );
+    }
+
+    /* =========================================================
+       모달 2: 가사 뷰어 · LRCLIB 불러오기 · 일본곡 3줄 편집기
+       ========================================================= */
+    function openLyricsModal(songId) {
+      const song = getSongById(songId);
+      if (!song) return;
+      appState.lyricsSongId = song.id;
+      appState.lyricsEditMode = false;
+      appState.lyricsDisplayMode = 'all';
+
+      document.getElementById('lyrics-song-title').textContent = song.title;
+      document.getElementById('lyrics-song-meta').textContent = `${song.artist}${song.subtitle ? ' · ' + song.subtitle : ''}`;
+
+      const isJp = isJapaneseSong(song);
+      const webQ = isJp ? `${song.title} ${song.artist} 가사 발음 독음 해석` : `${song.title} ${song.artist} 가사`;
+      document.getElementById('lyrics-web-search-link').href = `https://www.google.com/search?q=${encodeURIComponent(webQ)}`;
+
+      document.getElementById('lrclib-panel').classList.add('hidden');
+      document.getElementById('lrclib-candidates').innerHTML = '';
+
+      renderLyricsModalContent();
+      document.getElementById('lyrics-modal').classList.remove('hidden');
+    }
+
+    function closeLyricsModal() {
+      document.getElementById('lyrics-modal').classList.add('hidden');
+    }
+
+    function adjustLyricsFont(delta) {
+      appState.lyricsFontScale = Math.min(1.5, Math.max(0.8, +(appState.lyricsFontScale + delta).toFixed(1)));
+      renderLyricsModalContent();
+    }
+
+    function setLyricsDisplayMode(mode) {
+      appState.lyricsDisplayMode = mode;
+      renderLyricsModalContent();
+    }
+
+    function toggleLyricsEditMode(forceState) {
+      appState.lyricsEditMode = typeof forceState === 'boolean' ? forceState : !appState.lyricsEditMode;
+      const song = getSongById(appState.lyricsSongId);
+
+      if (appState.lyricsEditMode && song) {
+        const lines = (song.customLyrics && song.customLyrics.lines) ? song.customLyrics.lines : [];
+        document.getElementById('lyrics-manual-orig').value = lines.map(l => l.orig || '').join('\n');
+        document.getElementById('lyrics-manual-read').value = lines.map(l => l.read || '').join('\n');
+        document.getElementById('lyrics-manual-mean').value = lines.map(l => l.mean || '').join('\n');
+        document.getElementById('lyrics-smart-input').value = '';
+        appState.lyricsSmartPattern = isJapaneseSong(song) ? '3line' : '1line';
+        setLyricsEditorTab(lines.length > 0 ? 'manual' : 'smart');
+      }
+
+      renderLyricsModalContent();
+    }
+
+    function setLyricsEditorTab(tab) {
+      appState.lyricsEditorTab = tab;
+      const smartBtn = document.getElementById('lyrics-tab-smart');
+      const manualBtn = document.getElementById('lyrics-tab-manual');
+      const smartPane = document.getElementById('lyrics-editor-smart');
+      const manualPane = document.getElementById('lyrics-editor-manual');
+
+      if (tab === 'smart') {
+        smartBtn.className = 'flex-1 py-1.5 rounded-lg text-xs font-extrabold bg-indigo-500 text-white';
+        manualBtn.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold text-slate-400';
+        smartPane.classList.remove('hidden');
+        manualPane.classList.add('hidden');
+        renderSmartPatternButtons();
+        renderSmartLyricsPreview();
+      } else {
+        smartBtn.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold text-slate-400';
+        manualBtn.className = 'flex-1 py-1.5 rounded-lg text-xs font-extrabold bg-indigo-500 text-white';
+        smartPane.classList.add('hidden');
+        manualPane.classList.remove('hidden');
+        const song = getSongById(appState.lyricsSongId);
+        document.getElementById('lyrics-manual-jp-fields').classList.toggle('hidden', !isJapaneseSong(song));
+      }
+    }
+
+    function renderSmartPatternButtons() {
+      const patterns = [
+        { id: '3line', label: '원문→독음→뜻 (3줄)' },
+        { id: '2line_read', label: '원문→독음 (2줄)' },
+        { id: '2line_mean', label: '원문→뜻 (2줄)' },
+        { id: '1line', label: '원문만 (1줄)' }
+      ];
+      document.getElementById('lyrics-smart-pattern-btns').innerHTML = patterns.map(p => `
+        <button type="button" onclick="appState.lyricsSmartPattern='${p.id}'; renderSmartPatternButtons(); renderSmartLyricsPreview();" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border ${appState.lyricsSmartPattern === p.id ? 'bg-sky-500 text-booth-bg border-sky-400' : 'bg-booth-bg text-slate-400 border-booth-border'}">
+          ${p.label}
+        </button>
+      `).join('');
+    }
+
+    function parseSmartLyricsText(rawText, pattern) {
+      const cleanLines = String(rawText || '')
+        .replace(/\r\n/g, '\n')
+        .split('\n')
+        .map(l => l.trim())
+        .filter(l => l.length > 0);
+
+      const result = [];
+      if (pattern === '3line') {
+        for (let i = 0; i < cleanLines.length; i += 3) {
+          result.push({ orig: cleanLines[i] || '', read: cleanLines[i + 1] || '', mean: cleanLines[i + 2] || '' });
+        }
+      } else if (pattern === '2line_read') {
+        for (let i = 0; i < cleanLines.length; i += 2) {
+          result.push({ orig: cleanLines[i] || '', read: cleanLines[i + 1] || '', mean: '' });
+        }
+      } else if (pattern === '2line_mean') {
+        for (let i = 0; i < cleanLines.length; i += 2) {
+          result.push({ orig: cleanLines[i] || '', read: '', mean: cleanLines[i + 1] || '' });
+        }
+      } else {
+        cleanLines.forEach(line => result.push({ orig: line, read: '', mean: '' }));
+      }
+      return result;
+    }
+
+    function renderSmartLyricsPreview() {
+      const text = document.getElementById('lyrics-smart-input').value;
+      const parsed = parseSmartLyricsText(text, appState.lyricsSmartPattern);
+      const box = document.getElementById('lyrics-smart-preview');
+
+      if (parsed.length === 0) {
+        box.innerHTML = `<span class="text-slate-500">텍스트를 붙여넣으면 자동 분리 미리보기가 여기에 표시됩니다.</span>`;
+        return;
+      }
+
+      const sample = parsed.slice(0, 4);
+      box.innerHTML = `<div class="text-emerald-300 font-bold mb-1">✅ 총 ${parsed.length}줄 세트로 분리됨 (상단 미리보기)</div>` +
+        sample.map(item => `
+          <div class="border-l-2 border-indigo-400 pl-2 py-0.5 space-y-0.5">
+            <div class="text-white font-bold">${escapeHTML(item.orig)}</div>
+            ${item.read ? `<div class="text-sky-300">${escapeHTML(item.read)}</div>` : ''}
+            ${item.mean ? `<div class="text-amber-200/90">${escapeHTML(item.mean)}</div>` : ''}
+          </div>
+        `).join('');
+    }
+
+    function saveCurrentSongLyrics() {
+      const song = getSongById(appState.lyricsSongId);
+      if (!song) return;
+
+      let lines = [];
+      if (appState.lyricsEditorTab === 'smart') {
+        lines = parseSmartLyricsText(document.getElementById('lyrics-smart-input').value, appState.lyricsSmartPattern);
+      } else {
+        const origArr = document.getElementById('lyrics-manual-orig').value.replace(/\r\n/g, '\n').split('\n');
+        const readArr = document.getElementById('lyrics-manual-read').value.replace(/\r\n/g, '\n').split('\n');
+        const meanArr = document.getElementById('lyrics-manual-mean').value.replace(/\r\n/g, '\n').split('\n');
+        const maxLen = Math.max(origArr.length, readArr.length, meanArr.length);
+        for (let i = 0; i < maxLen; i++) {
+          const orig = (origArr[i] || '').trim();
+          const read = (readArr[i] || '').trim();
+          const mean = (meanArr[i] || '').trim();
+          if (orig || read || mean) lines.push({ orig, read, mean });
+        }
+      }
+
+      song.customLyrics = lines.length > 0 ? { updatedAt: new Date().toISOString(), lines } : null;
+      saveAppState();
+      appState.lyricsEditMode = false;
+      renderLyricsModalContent();
+      renderAllViews();
+      showToast(`'${song.title}' 가사 ${lines.length}줄 저장 완료!`, false, '📄');
+    }
+
+    function clearCurrentSongLyrics() {
+      const song = getSongById(appState.lyricsSongId);
+      if (!song) return;
+      song.customLyrics = null;
+      saveAppState();
+      appState.lyricsEditMode = false;
+      renderLyricsModalContent();
+      renderAllViews();
+      showToast('저장된 가사를 비웠습니다.', false, '🗑️');
+    }
+
+    function buildDefaultLrclibQuery(song) {
+      if (isJapaneseSong(song) && song.subtitle) {
+        const jpPart = song.subtitle.split(/[·/]/)[0].trim();
+        if (/[\u3040-\u30ff\u4e00-\u9faf]/.test(jpPart)) return jpPart;
+      }
+      return `${song.title} ${song.artist.split('(')[0].trim()}`;
+    }
+
+    async function fetchLyricsFromLRCLIB(useCustomInput = false) {
+      const song = getSongById(appState.lyricsSongId);
+      if (!song) return;
+
+      const panel = document.getElementById('lrclib-panel');
+      const input = document.getElementById('lrclib-query-input');
+      const candBox = document.getElementById('lrclib-candidates');
+
+      panel.classList.remove('hidden');
+      const query = useCustomInput && input.value.trim() ? input.value.trim() : buildDefaultLrclibQuery(song);
+      input.value = query;
+      candBox.innerHTML = `<div class="text-xs text-sky-300 py-2 text-center">🌐 LRCLIB에서 전체 가사 조회 중...</div>`;
+
+      try {
+        const res = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(query)}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const list = await res.json();
+        const valid = (Array.isArray(list) ? list : []).filter(item => item.plainLyrics && item.plainLyrics.trim().length > 20).slice(0, 8);
+
+        if (valid.length === 0) {
+          candBox.innerHTML = `<div class="text-xs text-slate-400 py-2 text-center">일치하는 가사가 없습니다. 검색어를 원제나 영어 제목으로 바꿔 재조회해 보세요.</div>`;
+          return;
+        }
+
+        window.__lrclibResults = valid;
+        candBox.innerHTML = valid.map((item, idx) => {
+          const lineCnt = item.plainLyrics.split('\n').filter(x => x.trim()).length;
+          const dur = item.duration ? `${Math.floor(item.duration / 60)}:${String(Math.round(item.duration % 60)).padStart(2, '0')}` : '';
+          return `
+            <button type="button" onclick="applyLrclibCandidate(${idx})" class="w-full text-left bg-booth-bg hover:bg-booth-elevated border border-booth-border rounded-lg px-2.5 py-2 transition">
+              <div class="text-xs font-bold text-white truncate">${escapeHTML(item.trackName || item.name)}</div>
+              <div class="text-[10px] text-slate-400 flex justify-between mt-0.5">
+                <span class="truncate">${escapeHTML(item.artistName || '')}</span>
+                <span class="shrink-0 font-mono text-sky-300">${lineCnt}줄 ${dur ? '· ' + dur : ''}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+      } catch (err) {
+        candBox.innerHTML = `<div class="text-xs text-rose-300 py-2 text-center">네트워크 연결을 확인해 주세요.</div>`;
+      }
+    }
+
+    function applyLrclibCandidate(idx) {
+      const song = getSongById(appState.lyricsSongId);
+      const item = window.__lrclibResults && window.__lrclibResults[idx];
+      if (!song || !item) return;
+
+      const lines = item.plainLyrics
+        .replace(/\r\n/g, '\n')
+        .split('\n')
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(orig => ({ orig, read: '', mean: '' }));
+
+      song.customLyrics = { updatedAt: new Date().toISOString(), source: 'LRCLIB', lines };
+      saveAppState();
+      document.getElementById('lrclib-panel').classList.add('hidden');
+      appState.lyricsEditMode = false;
+      renderLyricsModalContent();
+      renderAllViews();
+      showToast(`전체 가사 ${lines.length}줄을 저장했습니다!`, false, '🌐');
+    }
+
+    function renderLyricsModalContent() {
+      const song = getSongById(appState.lyricsSongId);
+      if (!song) return;
+
+      const isJp = isJapaneseSong(song);
+      const jpBar = document.getElementById('lyrics-jp-mode-bar');
+      const viewerPane = document.getElementById('lyrics-viewer-pane');
+      const editorPane = document.getElementById('lyrics-editor-pane');
+
+      if (appState.lyricsEditMode) {
+        jpBar.classList.add('hidden');
+        viewerPane.classList.add('hidden');
+        editorPane.classList.remove('hidden');
+        return;
+      }
+
+      editorPane.classList.add('hidden');
+      viewerPane.classList.remove('hidden');
+
+      if (isJp) {
+        jpBar.classList.remove('hidden');
+        const modes = [
+          { id: 'all', label: '원문·독음·뜻' },
+          { id: 'orig_read', label: '원문+독음' },
+          { id: 'read', label: '독음만' },
+          { id: 'orig', label: '원문만' }
+        ];
+        jpBar.innerHTML = modes.map(m => `
+          <button type="button" onclick="setLyricsDisplayMode('${m.id}')" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-extrabold border ${appState.lyricsDisplayMode === m.id ? 'bg-indigo-500 text-white border-indigo-400' : 'bg-booth-card text-slate-400 border-booth-border'}">
+            ${m.label}
+          </button>
+        `).join('');
+      } else {
+        jpBar.classList.add('hidden');
+      }
+
+      if (!hasSavedLyrics(song)) {
+        viewerPane.innerHTML = `
+          <div class="py-8 text-center space-y-3">
+            <div class="text-3xl">📄</div>
+            <p class="text-sm font-bold text-slate-200">아직 저장된 가사가 없습니다</p>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              상단의 <strong class="text-sky-300">🌐 전체 가사 불러오기</strong>를 누르거나,<br/>
+              <strong class="text-indigo-300">✏️ 붙여넣기·편집</strong>에서 원문·독음·뜻을 한 번에 저장해 보세요!
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const scale = appState.lyricsFontScale;
+      const mode = isJp ? appState.lyricsDisplayMode : 'orig';
+
+      viewerPane.innerHTML = song.customLyrics.lines.map(line => {
+        const showOrig = mode === 'all' || mode === 'orig_read' || mode === 'orig';
+        const showRead = (mode === 'all' || mode === 'orig_read' || mode === 'read') && line.read;
+        const showMean = mode === 'all' && line.mean;
+
+        return `
+          <div class="space-y-0.5 pb-2 border-b border-booth-border/40 last:border-b-0">
+            ${showOrig && line.orig ? `<div style="font-size:${(15 * scale).toFixed(1)}px" class="font-bold text-white leading-relaxed">${escapeHTML(line.orig)}</div>` : ''}
+            ${showRead ? `<div style="font-size:${(13.5 * scale).toFixed(1)}px" class="font-semibold text-sky-300 leading-relaxed">${escapeHTML(line.read)}</div>` : ''}
+            ${showMean ? `<div style="font-size:${(12.5 * scale).toFixed(1)}px" class="text-amber-200/85 leading-relaxed">${escapeHTML(line.mean)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================
+       모달 3: 커스텀 확인 다이얼로그 & 토스트
+       ========================================================= */
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      confirmCallback = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      const fn = confirmCallback;
+      closeConfirmModal();
+      if (typeof fn === 'function') fn();
     });
-    load();
-    document.getElementById('date').value=today();
-    renderAll();
-    loadExternalDB(false);
+
+    function showToast(text, showUndo = false, icon = '🎤') {
+      const box = document.getElementById('toast-container');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-text').textContent = text;
+      document.getElementById('toast-undo-btn').classList.toggle('hidden', !showUndo);
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), showUndo ? 4500 : 2800);
+    }
+
+    /* =========================================================
+       전체 화면 동기화 및 부트스트랩
+       ========================================================= */
+    function renderAllViews() {
+      document.getElementById('global-date-input').value = appState.selectedDate;
+      checkDailyBackupBanner();
+      renderTodaySetlist();
+
+      if (appState.activeTab === 'record') renderQuickTab();
+      else if (appState.activeTab === 'stats') renderStatsTab();
+      else if (appState.activeTab === 'recommend') renderRecommendTab();
+      else if (appState.activeTab === 'db') renderDbTab();
+      else renderQuickTab();
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      loadAppState();
+      switchTab('record');
+      await syncExternalSongsDB(false);
+    });
   </script>
 </body>
 </html>
