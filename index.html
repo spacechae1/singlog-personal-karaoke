@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><text y=%2252%22 font-size=%2252%22>🎤</text></svg>">
+  <title>SingLog</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1020; --panel:#141c2e; --soft:#1b2640; --line:#293756; --text:#edf2ff; --muted:#9ba8c2; --accent:#7377ff; --green:#39d49a; --amber:#ffc85c; --danger:#ff6b7a; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    body { margin:0; padding-bottom:84px; background:var(--bg); color:var(--text); font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    button,input,select { font:inherit; }
+    button { cursor:pointer; }
+    .wrap { width:min(720px,100%); margin:auto; padding:12px; }
+    header { position:sticky; z-index:20; top:0; border-bottom:1px solid var(--line); background:rgba(11,16,32,.94); backdrop-filter:blur(12px); }
+    .head { height:58px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .brand { font-size:21px; font-weight:900; }
+    .datebox { display:flex; gap:6px; align-items:center; }
+    input,select { border:1px solid var(--line); border-radius:12px; background:var(--bg); color:var(--text); }
+    .datebox input { width:132px; padding:8px 7px; }
+    .today { padding:8px 10px; border:1px solid #555ec1; border-radius:10px; background:#20295a; color:#cfd3ff; }
+    .panel { border:1px solid var(--line); border-radius:18px; background:var(--panel); padding:14px; margin-bottom:12px; }
+    .searchrow { display:flex; gap:8px; }
+    .searchrow input { flex:1; min-width:0; padding:12px 13px; }
+    .chips { display:flex; gap:6px; overflow:auto; padding:10px 0 2px; scrollbar-width:none; }
+    .chip { flex:none; border:1px solid var(--line); border-radius:999px; background:var(--bg); color:var(--muted); padding:7px 10px; font-size:12px; font-weight:800; }
+    .chip.active { border-color:#777ff2; background:#323b82; color:white; }
+    .card { border:1px solid var(--line); border-radius:15px; background:var(--panel); padding:12px; margin:8px 0; }
+    .title { font-size:15px; font-weight:900; line-height:1.35; }
+    .subtitle { color:var(--muted); font-size:12px; margin-left:6px; font-weight:500; }
+    .meta { color:var(--muted); font-size:12px; margin-top:4px; }
+    .actions { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:9px; }
+    .badge { border:1px solid var(--line); border-radius:7px; background:var(--soft); color:#cbd3e7; padding:4px 7px; font-size:10px; font-weight:800; }
+    .btn { border:1px solid var(--line); border-radius:10px; background:var(--soft); color:var(--text); padding:8px 10px; font-size:12px; font-weight:800; }
+    .btn.primary { border-color:#777ff2; background:var(--accent); }
+    .btn.green { border-color:#2ca77d; background:#183e38; color:#82ecc7; }
+    .btn.danger { border-color:#8d4250; background:#46232d; color:#ffabb4; }
+    .actions .push { margin-left:auto; }
+    nav { position:fixed; z-index:30; inset:auto 0 0; border-top:1px solid var(--line); background:rgba(11,16,32,.96); backdrop-filter:blur(12px); }
+    .navwrap { width:min(720px,100%); height:72px; margin:auto; display:grid; grid-template-columns:repeat(4,1fr); }
+    .navbtn { border:0; background:none; color:var(--muted); font-size:11px; font-weight:800; }
+    .navbtn span { display:block; font-size:20px; margin-bottom:3px; }
+    .navbtn.active { color:#aeb2ff; }
+    .hidden { display:none !important; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .stat { border:1px solid var(--line); border-radius:14px; background:var(--panel); padding:12px; }
+    .stat b { display:block; margin-top:5px; font-size:20px; }
+    .list { max-height:55vh; overflow:auto; }
+    .modal { position:fixed; z-index:50; inset:0; display:flex; align-items:end; justify-content:center; background:rgba(0,0,0,.72); }
+    .sheet { width:min(520px,100%); max-height:92vh; overflow:auto; border:1px solid var(--line); border-radius:24px 24px 0 0; background:var(--panel); padding:16px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .field { display:flex; flex-direction:column; gap:5px; font-size:12px; font-weight:800; color:#bbc5da; }
+    .field input,.field select { width:100%; padding:10px; }
+    .toast { position:fixed; z-index:70; left:50%; bottom:86px; transform:translateX(-50%); width:min(420px,calc(100% - 24px)); border:1px solid #555ec1; border-radius:14px; background:#111827; box-shadow:0 12px 30px #0008; padding:12px 14px; font-size:13px; font-weight:800; }
+    .empty { border:1px dashed var(--line); border-radius:14px; padding:24px 12px; text-align:center; color:var(--muted); font-size:12px; }
+    @media(min-width:700px) { .sheet { border-radius:24px; margin-bottom:20px; } .modal { align-items:center; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <div class="brand">🎤 SingLog</div>
+      <div class="datebox">
+        <input id="date" type="date" aria-label="방문 날짜">
+        <button class="today" type="button" onclick="setToday()">오늘</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="tab-record">
+      <div class="panel">
+        <div class="searchrow">
+          <input id="search" type="search" autocomplete="off" placeholder="곡명 · 가수 · 초성 · TJ번호">
+          <button class="btn" type="button" onclick="document.getElementById('importFile').click()">📂</button>
+        </div>
+        <div id="tierChips" class="chips"></div>
+        <div id="genreChips" class="chips"></div>
+      </div>
+      <div id="songCount" class="meta"></div>
+      <div id="songList" class="list"></div>
+      <div class="panel">
+        <h3 id="setlistTitle" style="margin:0 0 8px">오늘 세트리스트</h3>
+        <div id="setlist"></div>
+      </div>
+    </section>
+
+    <section id="tab-stats" class="hidden">
+      <div class="stats">
+        <div class="stat">방문일<b id="statDays">0일</b></div>
+        <div class="stat">총 가창<b id="statLogs">0곡</b></div>
+        <div class="stat">고유 곡<b id="statSongs">0곡</b></div>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <h3>애창곡 TOP 10</h3>
+        <div id="topSongs"></div>
+      </div>
+    </section>
+
+    <section id="tab-db" class="hidden">
+      <div class="panel">
+        <h3 style="margin-top:0">데이터 관리</h3>
+        <div class="actions" style="margin:0 0 10px">
+          <button class="btn green" type="button" onclick="loadExternalDB(true)">🌐 외부 DB 다시 불러오기</button>
+          <button class="btn" type="button" onclick="backupJSON()">⬇️ 백업 저장</button>
+          <button class="btn" type="button" onclick="document.getElementById('importFile').click()">📂 파일 불러오기</button>
+        </div>
+        <div id="dbStatus" class="meta">확인 중...</div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">전체 곡 DB</h3>
+        <input id="dbSearch" type="search" placeholder="곡명 · 가수 · TJ번호" style="width:100%;padding:10px">
+        <div id="dbCount" class="meta" style="margin-top:8px"></div>
+        <div id="dbList" class="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <div class="navwrap">
+      <button class="navbtn active" type="button" onclick="tab('record')"><span>🎤</span>빠른 기록</button>
+      <button class="navbtn" type="button" onclick="tab('stats')"><span>📊</span>통계</button>
+      <button class="navbtn" type="button" onclick="tab('db')"><span>📚</span>곡 DB</button>
+    </div>
+  </nav>
+
+  <div id="modal" class="modal hidden" onclick="if(event.target===this) closeModal()">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 id="modalTitle" style="margin:0">곡 편집</h3>
+        <button class="btn" type="button" onclick="closeModal()">✕</button>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <label class="field">곡 제목<input id="editTitle"></label>
+        <label class="field">가수명<input id="editArtist"></label>
+        <label class="field">TJ 번호<input id="editTJ" inputmode="numeric"></label>
+        <label class="field">군<select id="editTier"></select></label>
+        <label class="field">장르<select id="editGenre"></select></label>
+      </div>
+      <div class="actions">
+        <button id="deleteBtn" class="btn danger" type="button">삭제</button>
+        <button class="btn primary push" type="button" onclick="saveSong()">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <input id="importFile" type="file" accept=".json,application/json" hidden>
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const TIERS=['보류군','1군','2군','육성군','독립리그'];
+    const GENRES=['POP','JPOP','VOCALOID','한국노래A세트','한국노래B세트'];
+    const DBKEY='singlog_songs_v20';
+    const LOGKEY='singlog_logs_v20';
+    let songs=[], logs=[], tierFilter='전체', genreFilter='전체', editId=null, toastTimer=null;
+
+    const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function today(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+    function normTier(v){ return TIERS.includes(v)?v:'보류군'; }
+    function normGenre(v){ return GENRES.includes(v)?v:'JPOP'; }
+    function save(){ localStorage.setItem(DBKEY,JSON.stringify(songs)); localStorage.setItem(LOGKEY,JSON.stringify(logs)); }
+    function load(){
+      try { songs=JSON.parse(localStorage.getItem(DBKEY)||'[]'); logs=JSON.parse(localStorage.getItem(LOGKEY)||'[]'); } catch { songs=[]; logs=[]; }
+      if(!Array.isArray(songs)) songs=[];
+      if(!Array.isArray(logs)) logs=[];
+    }
+    function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.add('hidden'),2600); }
+    function tab(name){
+      document.querySelectorAll('main > section').forEach(s=>s.classList.add('hidden'));
+      document.getElementById('tab-'+name).classList.remove('hidden');
+      document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
+      const names=['record','stats','db'];
+      const activeIndex=names.indexOf(name);
+      if(activeIndex>=0) document.querySelectorAll('.navbtn')[activeIndex].classList.add('active');
+      if(name==='stats') renderStats();
+      if(name==='db') renderDB();
+    }
+    function setToday(){ document.getElementById('date').value=today(); renderSetlist(); }
+    function mergeDB(incoming){
+      const byId=new Map(songs.map(s=>[s.id,s]));
+      const bySig=new Map(songs.map(s=>[`${String(s.title).trim()}__${String(s.artist).trim()}`,s]));
+      incoming.forEach(raw=>{
+        const def={...raw,id:String(raw.id||''),title:String(raw.title||'').trim(),artist:String(raw.artist||'').trim(),subtitle:String(raw.subtitle||''),tj:String(raw.tj||''),tier:normTier(raw.tier),genre:normGenre(raw.genre),category:'repertoire',aliases:Array.isArray(raw.aliases)?raw.aliases:[]};
+        const sig=`${def.title}__${def.artist}`;
+        const match=(def.id&&byId.get(def.id))||bySig.get(sig);
+        if(match){ match.tj=match.tj||def.tj; match.tier=normTier(match.tier||def.tier); match.genre=normGenre(match.genre||def.genre); match.aliases=[...new Set([...(match.aliases||[]),...def.aliases])]; }
+        else { songs.push(def); byId.set(def.id,def); bySig.set(sig,def); }
+      });
+    }
+    async function loadExternalDB(manual=false){
+      const status=document.getElementById('dbStatus');
+      try{
+        const r=await fetch('./songs.json?x='+Date.now(),{cache:'no-store'});
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        const raw=await r.json();
+        const incoming=Array.isArray(raw)?raw:(Array.isArray(raw.songs)?raw.songs:null);
+        if(!incoming) throw new Error('잘못된 형식');
+        mergeDB(incoming); save(); renderAll();
+        if(status) status.textContent=`연동 완료 · ${incoming.length}곡`;
+        if(manual) toast(`songs.json 동기화 완료 · 총 ${songs.length}곡`);
+      }catch(e){
+        if(status) status.textContent=songs.length?`로컬 저장본 사용 중 · ${songs.length}곡`:'songs.json 미감지';
+        if(manual) toast('songs.json을 찾지 못했습니다. 파일 불러오기를 사용하세요.');
+      }
+    }
+    function qmatch(s,q){
+      q=q.trim().toLowerCase(); if(!q)return true;
+      const hay=[s.title,s.subtitle,s.artist,s.tj,...(s.aliases||[])].join(' ').toLowerCase();
+      return hay.includes(q);
+    }
+    function renderFilters(){
+      const tc=document.getElementById('tierChips'), gc=document.getElementById('genreChips');
+      tc.innerHTML=['전체',...TIERS].map(v=>`<button class="chip ${tierFilter===v?'active':''}" onclick="setTier('${v}')">${esc(v)}</button>`).join('');
+      gc.innerHTML=['전체',...GENRES].map(v=>`<button class="chip ${genreFilter===v?'active':''}" onclick="setGenre('${v}')">${esc(v)}</button>`).join('');
+    }
+    function setTier(v){ tierFilter=v; renderAll(); }
+    function setGenre(v){ genreFilter=v; renderAll(); }
+    function card(s,showRecord=true){
+      return `<div class="card">
+        <div class="title">${esc(s.title)}${s.subtitle?`<span class="subtitle">${esc(s.subtitle)}</span>`:''}</div>
+        <div class="meta">${esc(s.artist||'가수 미상')}</div>
+        <div class="actions">
+          ${s.tj?`<span class="badge" style="color:#66e4b5">TJ ${esc(s.tj)}</span>`:`<span class="badge" style="color:#ffd778">TJ 미입력</span>`}
+          <span class="badge">${esc(s.tier)}</span><span class="badge">${esc(s.genre)}</span>
+          <button class="btn" type="button" onclick="openEdit('${esc(s.id)}')">편집</button>
+          ${showRecord?`<button class="btn primary push" type="button" onclick="addLog('${esc(s.id)}')">+ 기록</button>`:''}
+        </div>
+      </div>`;
+    }
+    function renderSongs(){
+      const q=document.getElementById('search').value||'';
+      const dbq=document.getElementById('dbSearch').value||'';
+      let list=songs.filter(s=>qmatch(s,q)&&(tierFilter==='전체'||s.tier===tierFilter)&&(genreFilter==='전체'||s.genre===genreFilter));
+      document.getElementById('songCount').textContent=`표시 ${list.length}곡 / 전체 ${songs.length}곡`;
+      document.getElementById('songList').innerHTML=list.length?list.slice(0,80).map(s=>card(s)).join(''):'<div class="empty">검색 결과가 없습니다.</div>';
+
+      let db=songs.filter(s=>qmatch(s,dbq));
+      document.getElementById('dbCount').textContent=`표시 ${db.length}곡 / 전체 ${songs.length}곡`;
+      document.getElementById('dbList').innerHTML=db.length?db.slice(0,100).map(s=>card(s,true)).join(''):'<div class="empty">곡이 없습니다.</div>';
+    }
+    function addLog(id){
+      logs.push({id:`log_${Date.now()}_${Math.random().toString(36).slice(2,7)}`,songId:id,date:document.getElementById('date').value||today(),createdAt:new Date().toISOString()});
+      save(); renderAll(); toast('가창 기록을 추가했습니다.');
+    }
+    function renderSetlist(){
+      const date=document.getElementById('date').value||today();
+      const day=logs.filter(l=>l.date===date);
+      document.getElementById('setlistTitle').textContent=date===today()?`오늘 세트리스트 · ${day.length}곡`:`${date} 세트리스트 · ${day.length}곡`;
+      if(!day.length){ document.getElementById('setlist').innerHTML='<div class="empty">아직 기록이 없습니다.</div>'; return; }
+      document.getElementById('setlist').innerHTML=day.map((l,i)=>{
+        const s=songs.find(x=>x.id===l.songId); if(!s)return '';
+        return `<div class="card"><div class="title">#${i+1} ${esc(s.title)}</div><div class="actions"><span class="meta">${esc(s.artist)}</span><button class="btn danger push" onclick="deleteLog('${esc(l.id)}')">삭제</button></div></div>`;
+      }).join('');
+    }
+    function deleteLog(id){ logs=logs.filter(l=>l.id!==id); save(); renderAll(); toast('가창 기록을 삭제했습니다.'); }
+    function renderStats(){
+      const dates=new Set(logs.map(l=>l.date)); const unique=new Set(logs.map(l=>l.songId));
+      document.getElementById('statDays').textContent=dates.size+'일';
+      document.getElementById('statLogs').textContent=logs.length+'곡';
+      document.getElementById('statSongs').textContent=unique.size+'곡';
+      const counts={}; logs.forEach(l=>counts[l.songId]=(counts[l.songId]||0)+1);
+      const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([id,n])=>{const s=songs.find(x=>x.id===id); return s?`<div class="card"><b>${esc(s.title)}</b><span class="meta"> · ${esc(s.artist)} · ${n}회</span></div>`:''}).join('');
+      document.getElementById('topSongs').innerHTML=top||'<div class="empty">기록이 없습니다.</div>';
+    }
+    function renderDB(){
+      document.getElementById('dbStatus').textContent=`로컬 저장본 · ${songs.length}곡 · 가창 ${logs.length}건`;
+    }
+    function openEdit(id){
+      const s=songs.find(x=>x.id===id); if(!s)return;
+      editId=id; document.getElementById('modalTitle').textContent='곡 편집';
+      document.getElementById('editTitle').value=s.title||''; document.getElementById('editArtist').value=s.artist||''; document.getElementById('editTJ').value=s.tj||'';
+      document.getElementById('editTier').innerHTML=TIERS.map(v=>`<option ${v===s.tier?'selected':''}>${v}</option>`).join('');
+      document.getElementById('editGenre').innerHTML=GENRES.map(v=>`<option ${v===s.genre?'selected':''}>${v}</option>`).join('');
+      document.getElementById('deleteBtn').onclick=()=>deleteSong(id);
+      document.getElementById('modal').classList.remove('hidden');
+    }
+    function closeModal(){ document.getElementById('modal').classList.add('hidden'); editId=null; }
+    function saveSong(){
+      const s=songs.find(x=>x.id===editId); if(!s)return;
+      s.title=document.getElementById('editTitle').value.trim(); s.artist=document.getElementById('editArtist').value.trim(); s.tj=document.getElementById('editTJ').value.replace(/\D/g,''); s.tier=document.getElementById('editTier').value; s.genre=document.getElementById('editGenre').value; s.userEdited=true;
+      save(); closeModal(); renderAll(); toast('곡 정보를 저장했습니다.');
+    }
+    function deleteSong(id){ songs=songs.filter(s=>s.id!==id); logs=logs.filter(l=>l.songId!==id); save(); closeModal(); renderAll(); toast('곡을 삭제했습니다.'); }
+    function backupJSON(){
+      const payload={app:'SingLog',appVersion:'2.0',exportedAt:new Date().toISOString(),songs,logs};
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`singlog_backup_${today()}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); toast('백업 파일을 저장했습니다.');
+    }
+    function importJSON(text){
+      try{
+        const data=JSON.parse(text);
+        const incoming=Array.isArray(data)?data:(Array.isArray(data.songs)?data.songs:null);
+        if(!incoming)throw new Error();
+        if(Array.isArray(data.logs)){
+          mergeDB(incoming);
+          data.logs.forEach(l=>{ if(!logs.some(x=>x.id===l.id)) logs.push({...l,key:undefined}); });
+        }else mergeDB(incoming);
+        save(); renderAll(); toast(`파일 불러오기 완료 · 총 ${songs.length}곡`);
+      }catch{ toast('올바른 SingLog JSON 파일이 아닙니다.'); }
+    }
+    function renderAll(){ renderFilters(); renderSongs(); renderSetlist(); if(!document.getElementById('tab-stats').classList.contains('hidden'))renderStats(); if(!document.getElementById('tab-db').classList.contains('hidden'))renderDB(); }
+    document.getElementById('search').addEventListener('input',renderSongs);
+    document.getElementById('dbSearch').addEventListener('input',renderSongs);
+    document.getElementById('date').addEventListener('change',renderSetlist);
+    document.getElementById('importFile').addEventListener('change',e=>{
+      const f=e.target.files[0]; if(!f)return;
+      const r=new FileReader(); r.onload=()=>importJSON(String(r.result||'')); r.readAsText(f,'UTF-8'); e.target.value='';
+    });
+    load();
+    document.getElementById('date').value=today();
+    renderAll();
+    loadExternalDB(false);
+  </script>
+</body>
+</html>

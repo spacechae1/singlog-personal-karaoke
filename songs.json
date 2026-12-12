@@ -1,0 +1,6121 @@
+{
+  "app": "SingLog",
+  "dbVersion": "2026-12-12",
+  "description": "SingLog TJ 전용 레퍼토리 외부 데이터베이스 (총 396곡)",
+  "songs": [
+    {
+      "id": "u01",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "만찬가",
+      "subtitle": "晩餐歌",
+      "artist": "tuki.",
+      "tj": "",
+      "aliases": [
+        "만찬가",
+        "반산카",
+        "tuki",
+        "츠키"
+      ]
+    },
+    {
+      "id": "u02",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "Lemon",
+      "subtitle": "레몬",
+      "artist": "요네즈 켄시 (Kenshi Yonezu)",
+      "tj": "",
+      "aliases": [
+        "레몬",
+        "lemon",
+        "요네즈켄시"
+      ]
+    },
+    {
+      "id": "u03",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "잔혹한 천사의 테제",
+      "subtitle": "残酷な天使のテーゼ",
+      "artist": "타카하시 요코",
+      "tj": "",
+      "aliases": [
+        "잔혹한천사의테제",
+        "잔천테",
+        "에반게리온"
+      ]
+    },
+    {
+      "id": "u04",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "사무라이 하트 (Some Like It Hot!!)",
+      "subtitle": "サムライハート",
+      "artist": "SPYAIR",
+      "tj": "",
+      "aliases": [
+        "사무라이하트",
+        "스파이에어",
+        "은혼"
+      ]
+    },
+    {
+      "id": "u05",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "역광",
+      "subtitle": "逆光",
+      "artist": "Ado",
+      "tj": "",
+      "aliases": [
+        "역광",
+        "아도",
+        "원피스필름레드",
+        "우타"
+      ]
+    },
+    {
+      "id": "u06",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "사랑을 전하고 싶다던가",
+      "subtitle": "愛を伝えたいだとか",
+      "artist": "아이묭 (Aimyon)",
+      "tj": "",
+      "aliases": [
+        "사랑을전하고싶다던가",
+        "아이묭",
+        "아이오츠타에타이다토카"
+      ]
+    },
+    {
+      "id": "u07",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "내가 죽으려고 생각한 것은",
+      "subtitle": "僕が死のうと思ったのは",
+      "artist": "아마자라시 (amazarashi)",
+      "tj": "",
+      "aliases": [
+        "내가죽으려고생각한것은",
+        "아마자라시",
+        "내죽생"
+      ]
+    },
+    {
+      "id": "u08",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "아무것도 아니야",
+      "subtitle": "なんでもないや / 난데모나이야",
+      "artist": "RADWIMPS",
+      "tj": "",
+      "aliases": [
+        "난데모나이야",
+        "아무것도아니야",
+        "너의이름은",
+        "래드윔프스"
+      ]
+    },
+    {
+      "id": "u09",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "인페르노",
+      "subtitle": "インフェルノ",
+      "artist": "Mrs. GREEN APPLE",
+      "tj": "",
+      "aliases": [
+        "인페르노",
+        "미세스그린애플",
+        "불꽃소방대"
+      ]
+    },
+    {
+      "id": "u10",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "unravel",
+      "subtitle": "언레이블",
+      "artist": "TK from 린토시테시구레",
+      "tj": "",
+      "aliases": [
+        "언레이블",
+        "unravel",
+        "도쿄구울"
+      ]
+    },
+    {
+      "id": "u11",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "전전전세",
+      "subtitle": "前前前世",
+      "artist": "RADWIMPS",
+      "tj": "",
+      "aliases": [
+        "전전전세",
+        "젠젠젠세",
+        "너의이름은",
+        "래드윔프스"
+      ]
+    },
+    {
+      "id": "u12",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "God knows...",
+      "subtitle": "갓 노우즈",
+      "artist": "스즈미야 하루히 (히라노 아야)",
+      "tj": "",
+      "aliases": [
+        "갓노우즈",
+        "godknows",
+        "스즈미야하루히"
+      ]
+    },
+    {
+      "id": "u13",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "시끄러워",
+      "subtitle": "うっせぇわ / 웃세와",
+      "artist": "Ado",
+      "tj": "",
+      "aliases": [
+        "웃세와",
+        "시끄러워",
+        "아도"
+      ]
+    },
+    {
+      "id": "u14",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "케세라세라",
+      "subtitle": "ケセラセラ",
+      "artist": "Mrs. GREEN APPLE",
+      "tj": "",
+      "aliases": [
+        "케세라세라",
+        "미세스그린애플"
+      ]
+    },
+    {
+      "id": "u15",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "그저 네게 맑아라",
+      "subtitle": "ただ君に晴れ",
+      "artist": "요루시카 (Yorushika)",
+      "tj": "",
+      "aliases": [
+        "그저네게맑아라",
+        "요루시카",
+        "타다키미니하레"
+      ]
+    },
+    {
+      "id": "u16",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "변하지 않는 것",
+      "subtitle": "変わらないもの",
+      "artist": "오쿠 하나코",
+      "tj": "",
+      "aliases": [
+        "변하지않는것",
+        "시간을달리는소녀",
+        "오쿠하나코"
+      ]
+    },
+    {
+      "id": "u17",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "기타와 고독과 푸른 행성",
+      "subtitle": "ギターと孤独と蒼い惑星",
+      "artist": "결속밴드",
+      "tj": "",
+      "aliases": [
+        "기타와고독과푸른행성",
+        "봇치더록",
+        "결속밴드"
+      ]
+    },
+    {
+      "id": "u18",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "기라기라",
+      "subtitle": "ギラギラ",
+      "artist": "Ado",
+      "tj": "",
+      "aliases": [
+        "기라기라",
+        "아도"
+      ]
+    },
+    {
+      "id": "u19",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "secret base ~네가 준 것~",
+      "subtitle": "시크릿 베이스",
+      "artist": "ZONE",
+      "tj": "",
+      "aliases": [
+        "시크릿베이스",
+        "secretbase",
+        "아노하나"
+      ]
+    },
+    {
+      "id": "u20",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "그래서 나는 음악을 그만두었다",
+      "subtitle": "だから僕は音楽を辞めた",
+      "artist": "요루시카 (Yorushika)",
+      "tj": "",
+      "aliases": [
+        "그래서나는음악을그만두었다",
+        "요루시카",
+        "그나음"
+      ]
+    },
+    {
+      "id": "u21",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "드라마트루기",
+      "subtitle": "ドラマツルギー",
+      "artist": "Eve",
+      "tj": "",
+      "aliases": [
+        "드라마트루기",
+        "이브",
+        "eve"
+      ]
+    },
+    {
+      "id": "hw02",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "팬서비스",
+      "subtitle": "ファンサ / 환사",
+      "artist": "HoneyWorks (mona)",
+      "tj": "",
+      "aliases": [
+        "팬서비스",
+        "환사",
+        "판사",
+        "허니웍스",
+        "모나"
+      ]
+    },
+    {
+      "id": "u22",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "루루",
+      "subtitle": "ルル",
+      "artist": "Ado",
+      "tj": "",
+      "aliases": [
+        "루루",
+        "아도"
+      ]
+    },
+    {
+      "id": "u23",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "토트 무지카",
+      "subtitle": "Tot Musica",
+      "artist": "Ado",
+      "tj": "",
+      "aliases": [
+        "토트무지카",
+        "totmusica",
+        "아도",
+        "우타"
+      ]
+    },
+    {
+      "id": "u24",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "Returns",
+      "subtitle": "리턴즈",
+      "artist": "Poppin'Party (BanG Dream!)",
+      "tj": "",
+      "aliases": [
+        "리턴즈",
+        "returns",
+        "뱅드림",
+        "밴드림",
+        "포핀파티"
+      ]
+    },
+    {
+      "id": "u25",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "R·I·O·T",
+      "subtitle": "라이엇",
+      "artist": "RAISE A SUILEN (BanG Dream!)",
+      "tj": "",
+      "aliases": [
+        "라이엇",
+        "riot",
+        "뱅드림",
+        "밴드림",
+        "라스"
+      ]
+    },
+    {
+      "id": "u26",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "제로 감각",
+      "subtitle": "第ゼロ感 / 다이제로칸",
+      "artist": "10-FEET",
+      "tj": "",
+      "aliases": [
+        "다이제로칸",
+        "제로감각",
+        "슬램덩크",
+        "10feet"
+      ]
+    },
+    {
+      "id": "u27",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "마리골드",
+      "subtitle": "マリーゴールド",
+      "artist": "아이묭 (Aimyon)",
+      "tj": "",
+      "aliases": [
+        "마리골드",
+        "아이묭"
+      ]
+    },
+    {
+      "id": "u28",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "스파클",
+      "subtitle": "スパークル",
+      "artist": "RADWIMPS",
+      "tj": "",
+      "aliases": [
+        "스파클",
+        "너의이름은",
+        "래드윔프스"
+      ]
+    },
+    {
+      "id": "u29",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "스즈메",
+      "subtitle": "すずめ",
+      "artist": "RADWIMPS feat. 토아카",
+      "tj": "",
+      "aliases": [
+        "스즈메",
+        "스즈메의문단속",
+        "래드윔프스"
+      ]
+    },
+    {
+      "id": "u30",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "세계는 사랑에 빠져있어",
+      "subtitle": "世界は恋に落ちている",
+      "artist": "CHiCO with HoneyWorks",
+      "tj": "",
+      "aliases": [
+        "세계는사랑에빠져있어",
+        "허니웍스",
+        "치코"
+      ]
+    },
+    {
+      "id": "u31",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "No.1",
+      "subtitle": "넘버원",
+      "artist": "CHiCO with HoneyWorks",
+      "tj": "",
+      "aliases": [
+        "no1",
+        "넘버원",
+        "허니웍스"
+      ]
+    },
+    {
+      "id": "u32",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "월요일의 우울",
+      "subtitle": "月曜日の憂鬱",
+      "artist": "HoneyWorks",
+      "tj": "",
+      "aliases": [
+        "월요일의우울",
+        "허니웍스"
+      ]
+    },
+    {
+      "id": "u33",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "STAR BEAT! ~별의 고동~",
+      "subtitle": "호시노 코도우",
+      "artist": "Poppin'Party (BanG Dream!)",
+      "tj": "",
+      "aliases": [
+        "스타비트호시노코도우",
+        "스타비트",
+        "뱅드림",
+        "포핀파티"
+      ]
+    },
+    {
+      "id": "u34",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "Time Lapse",
+      "subtitle": "타임 랩스",
+      "artist": "Poppin'Party (BanG Dream!)",
+      "tj": "",
+      "aliases": [
+        "타임랩스",
+        "timelapse",
+        "뱅드림",
+        "포핀파티"
+      ]
+    },
+    {
+      "id": "u35",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "창성의 아쿠에리온",
+      "subtitle": "創聖のアクエリオン",
+      "artist": "AKINO",
+      "tj": "",
+      "aliases": [
+        "창성의아쿠에리온",
+        "아쿠에리온"
+      ]
+    },
+    {
+      "id": "u36",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "R",
+      "subtitle": "알",
+      "artist": "Roselia (BanG Dream!)",
+      "tj": "",
+      "aliases": [
+        "r",
+        "로젤리아",
+        "뱅드림"
+      ]
+    },
+    {
+      "id": "u37",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "FIRE BIRD",
+      "subtitle": "파이어 버드",
+      "artist": "Roselia (BanG Dream!)",
+      "tj": "",
+      "aliases": [
+        "firebird",
+        "파이어버드",
+        "로젤리아",
+        "뱅드림"
+      ]
+    },
+    {
+      "id": "u38",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "BLACK SHOUT",
+      "subtitle": "블랙 샤우트",
+      "artist": "Roselia (BanG Dream!)",
+      "tj": "",
+      "aliases": [
+        "blackshout",
+        "블랙샤우트",
+        "로젤리아",
+        "뱅드림"
+      ]
+    },
+    {
+      "id": "u39",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "로미오",
+      "subtitle": "ロメオ",
+      "artist": "LIP×LIP (HoneyWorks)",
+      "tj": "",
+      "aliases": [
+        "로미오",
+        "립립",
+        "허니웍스"
+      ]
+    },
+    {
+      "id": "u40",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "생명의 이름",
+      "subtitle": "いのちの名前",
+      "artist": "키무라 유미",
+      "tj": "",
+      "aliases": [
+        "생명의이름",
+        "센과치히로"
+      ]
+    },
+    {
+      "id": "u41",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "m@sterpiece",
+      "subtitle": "마스터피스 · 아이돌마스터 극장판",
+      "artist": "765PRO ALLSTARS (아이돌마스터)",
+      "tj": "",
+      "aliases": [
+        "마스터피스",
+        "m@sterpiece",
+        "masterpiece",
+        "아이돌마스터",
+        "아이마스",
+        "765"
+      ]
+    },
+    {
+      "id": "u42",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "언제나 몇 번이라도",
+      "subtitle": "いつも何度でも",
+      "artist": "키무라 유미",
+      "tj": "",
+      "aliases": [
+        "언제나몇번이라도",
+        "센과치히로"
+      ]
+    },
+    {
+      "id": "u43",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "IRIS OUT",
+      "subtitle": "아이리스 아웃",
+      "artist": "요네즈 켄시 (Kenshi Yonezu)",
+      "tj": "",
+      "aliases": [
+        "아이리스아웃",
+        "irisout",
+        "요네즈켄시"
+      ]
+    },
+    {
+      "id": "u44",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "테루의 노래",
+      "subtitle": "テルーの唄",
+      "artist": "테시마 아오이",
+      "tj": "",
+      "aliases": [
+        "테루의노래",
+        "게드전기"
+      ]
+    },
+    {
+      "id": "u45",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "Don't say \"lazy\"",
+      "subtitle": "돈 세이 레이지",
+      "artist": "방과 후 티타임 (케이온!)",
+      "tj": "",
+      "aliases": [
+        "돈세이레이지",
+        "dontsaylazy",
+        "케이온"
+      ]
+    },
+    {
+      "id": "u46",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "아수라짱",
+      "subtitle": "阿修羅ちゃん",
+      "artist": "Ado",
+      "tj": "",
+      "aliases": [
+        "아슈라짱",
+        "아수라짱",
+        "아도"
+      ]
+    },
+    {
+      "id": "u47",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "레디메이드",
+      "subtitle": "レディメイド",
+      "artist": "Ado",
+      "tj": "",
+      "aliases": [
+        "레디메이드",
+        "아도"
+      ]
+    },
+    {
+      "id": "hw12",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "나의 천사",
+      "subtitle": "私の天使 / 와타시노 텐시",
+      "artist": "HoneyWorks",
+      "tj": "",
+      "aliases": [
+        "와타시노텐시",
+        "나의천사",
+        "허니웍스",
+        "나천"
+      ]
+    },
+    {
+      "id": "u48",
+      "tier": "보류군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "튜링 러브",
+      "subtitle": "チューリングラブ",
+      "artist": "나나오아카리 feat. Sou",
+      "tj": "",
+      "aliases": [
+        "튜링러브",
+        "나나오아카리"
+      ]
+    },
+    {
+      "id": "v5_01",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "샤를",
+      "subtitle": "シャルル · TJ등록: v flower (작곡: 벌룬)",
+      "artist": "v flower (벌룬 / balloon)",
+      "tj": "",
+      "aliases": [
+        "샤를",
+        "charles",
+        "벌룬",
+        "vflower",
+        "플라워",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_02",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "내일의 밤하늘 초계반",
+      "subtitle": "アスノヨゾラ哨戒班 · TJ등록: IA",
+      "artist": "IA (Orangestar)",
+      "tj": "",
+      "aliases": [
+        "내일의밤하늘초계반",
+        "아스노요조라",
+        "내밤초",
+        "오렌지스타",
+        "ia"
+      ]
+    },
+    {
+      "id": "v5_03",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "마음짓기",
+      "subtitle": "心做し · TJ등록명: 마음탓 (GUMI / 하나땅)",
+      "artist": "GUMI · 하나땅 (작곡: 쵸쵸P)",
+      "tj": "",
+      "aliases": [
+        "마음짓기",
+        "마음탓",
+        "코코로나시",
+        "gumi",
+        "하나땅",
+        "쵸쵸p",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_04",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "천성의 약함",
+      "subtitle": "天ノ弱 · TJ등록: GUMI",
+      "artist": "GUMI (작곡: 164)",
+      "tj": "",
+      "aliases": [
+        "천성의약함",
+        "아마노쟈쿠",
+        "gumi",
+        "164",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_05",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "로스트원의 호곡",
+      "subtitle": "ロストワンの号哭 · TJ등록: 카가미네 린",
+      "artist": "카가미네 린 (작곡: Neru)",
+      "tj": "",
+      "aliases": [
+        "로스트원의호곡",
+        "로호곡",
+        "카가미네린",
+        "neru",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_06",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "연애재판",
+      "subtitle": "恋愛裁判 · TJ등록: 하츠네 미쿠",
+      "artist": "하츠네 미쿠 (작곡: 40mP)",
+      "tj": "",
+      "aliases": [
+        "연애재판",
+        "하츠네미쿠",
+        "40mp",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_07",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "로키",
+      "subtitle": "ロキ · TJ등록: 카가미네 린",
+      "artist": "카가미네 린 (작곡: 미키토P)",
+      "tj": "",
+      "aliases": [
+        "로키",
+        "roki",
+        "카가미네린",
+        "미키토p",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_08",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "히바나",
+      "subtitle": "ヒバナ · TJ등록: 하츠네 미쿠",
+      "artist": "하츠네 미쿠 (작곡: DECO27)",
+      "tj": "",
+      "aliases": [
+        "히바나",
+        "하츠네미쿠",
+        "데코니나",
+        "deco27",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_09",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "자상무색",
+      "subtitle": "自傷無色 · TJ등록: 하츠네 미쿠",
+      "artist": "하츠네 미쿠 (작곡: 네코볼로)",
+      "tj": "",
+      "aliases": [
+        "자상무색",
+        "하츠네미쿠",
+        "네코보로",
+        "네코볼로",
+        "사사노마리",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_10",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "생명에게 미움받고 있어",
+      "subtitle": "命に嫌われている。 · TJ등록: 하츠네 미쿠",
+      "artist": "하츠네 미쿠 (작곡: 칸자키 이오리)",
+      "tj": "",
+      "aliases": [
+        "생명에게미움받고있어",
+        "생미움",
+        "하츠네미쿠",
+        "칸자키이오리",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_11",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "육조년과 하룻밤 이야기",
+      "subtitle": "六兆年と一夜物語 · TJ등록: IA",
+      "artist": "IA (작곡: kemu)",
+      "tj": "",
+      "aliases": [
+        "육조년과하룻밤이야기",
+        "육조년",
+        "ia",
+        "kemu",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_12",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "베놈",
+      "subtitle": "ベノム · TJ등록: v flower",
+      "artist": "v flower (작곡: 카이리키 베어)",
+      "tj": "",
+      "aliases": [
+        "베놈",
+        "vflower",
+        "카이리키베어",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_13",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "진흙 위에 피다",
+      "subtitle": "泥中に咲く · TJ등록명: 진흙 속에 피다 (월피스 카터)",
+      "artist": "월피스 카터 (작곡: HarryP)",
+      "tj": "",
+      "aliases": [
+        "진흙위에피다",
+        "진흙속에피다",
+        "데이츄니사쿠",
+        "월피스카터",
+        "harryp",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "vc11",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "그것이 당신의 행복이라 할지라도",
+      "subtitle": "それがあなたの幸せとしても · TJ등록: 메구리네 루카",
+      "artist": "메구리네 루카 (작곡: Heavenz)",
+      "tj": "",
+      "aliases": [
+        "그것이당신이행복이라할지라도",
+        "그것이당신의행복이라할지라도",
+        "그당행",
+        "메구리네루카",
+        "루카",
+        "heavenz"
+      ]
+    },
+    {
+      "id": "v5_15",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "악의 하인",
+      "subtitle": "悪ノ召使 · TJ등록: 카가미네 렌",
+      "artist": "카가미네 렌 (작곡: mothy / 악의P)",
+      "tj": "",
+      "aliases": [
+        "악의하인",
+        "카가미네렌",
+        "악의p",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_16",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "로미오와 신데렐라",
+      "subtitle": "ロミオとシンデレラ · TJ등록: 하츠네 미쿠",
+      "artist": "하츠네 미쿠 (작곡: doriko)",
+      "tj": "",
+      "aliases": [
+        "로미오와신데렐라",
+        "로미신데",
+        "하츠네미쿠",
+        "doriko",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_17",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "심해소녀",
+      "subtitle": "深海少女 · TJ등록: 하츠네 미쿠",
+      "artist": "하츠네 미쿠 (작곡: 유우유P)",
+      "tj": "",
+      "aliases": [
+        "심해소녀",
+        "하츠네미쿠",
+        "유우유p",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_18",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "루카루카★나이트 피버",
+      "subtitle": "ルカルカ★ナイトフィーバー · TJ등록: 메구리네 루카",
+      "artist": "메구리네 루카 (작곡: samfree)",
+      "tj": "",
+      "aliases": [
+        "루카루카나이트휘바",
+        "루카루카나이트피버",
+        "루카루카",
+        "메구리네루카",
+        "루카",
+        "samfree"
+      ]
+    },
+    {
+      "id": "v5_19",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "시간의 비·최종전쟁",
+      "subtitle": "時ノ雨、最終戦争 · TJ등록: IA",
+      "artist": "IA (작곡: Orangestar)",
+      "tj": "",
+      "aliases": [
+        "시간의비최종전쟁",
+        "ia",
+        "오렌지스타",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_20",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "너도 나쁜 사람이라 다행이야",
+      "subtitle": "君も悪い人でよかった · TJ등록: 하츠네 미쿠",
+      "artist": "하츠네 미쿠 (작곡: 피노키오피)",
+      "tj": "",
+      "aliases": [
+        "너도나쁜사람이라다행이야",
+        "하츠네미쿠",
+        "피노키오피",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_21",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "에일리언 에일리언",
+      "subtitle": "エイリアンエイリアン · TJ등록: 하츠네 미쿠",
+      "artist": "하츠네 미쿠 (작곡: 나유탄 성인)",
+      "tj": "",
+      "aliases": [
+        "에일리언에일리언",
+        "하츠네미쿠",
+        "나유탄성인",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_22",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "망상세",
+      "subtitle": "妄想税 · TJ등록: 하츠네 미쿠",
+      "artist": "하츠네 미쿠 (작곡: DECO27)",
+      "tj": "",
+      "aliases": [
+        "망상세",
+        "하츠네미쿠",
+        "데코니나",
+        "deco27",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_23",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "모니터링",
+      "subtitle": "モニタリング · TJ등록: 하츠네 미쿠",
+      "artist": "하츠네 미쿠 (작곡: DECO27)",
+      "tj": "",
+      "aliases": [
+        "모니터링",
+        "하츠네미쿠",
+        "데코니나",
+        "deco27",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_24",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "열등상등",
+      "subtitle": "劣等上等 · TJ등록: 카가미네 린·렌",
+      "artist": "카가미네 린·렌 (작곡: Giga)",
+      "tj": "",
+      "aliases": [
+        "열등상등",
+        "기가",
+        "린렌",
+        "카가미네린",
+        "카가미네렌",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_25",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "Henceforth",
+      "subtitle": "헨스포스 · TJ등록: Orangestar (feat. IA)",
+      "artist": "Orangestar (feat. IA)",
+      "tj": "",
+      "aliases": [
+        "헨스포스",
+        "henceforth",
+        "ia",
+        "오렌지스타",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_26",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "텔레캐스터 비보이",
+      "subtitle": "テレキャスタービーボーイ · TJ등록: 카가미네 렌",
+      "artist": "카가미네 렌 (작곡: 스리이 / Three)",
+      "tj": "",
+      "aliases": [
+        "텔레캐스터비보이",
+        "카가미네렌",
+        "스리이",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "v5_27",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "DAYBREAK FRONTLINE",
+      "subtitle": "데이브레이크 프론트라인 · TJ등록: IA",
+      "artist": "IA (작곡: Orangestar)",
+      "tj": "",
+      "aliases": [
+        "데이브레이크프론트라인",
+        "데프론",
+        "daybreakfrontline",
+        "ia",
+        "오렌지스타"
+      ]
+    },
+    {
+      "id": "v5_28",
+      "tier": "보류군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "사랑해줘 사랑해줘 사랑해줘",
+      "subtitle": "愛して愛して愛して · TJ등록: 하츠네 미쿠 / 아이리 칸나",
+      "artist": "하츠네 미쿠 (작곡: 키쿠오 / Kikuo)",
+      "tj": "",
+      "aliases": [
+        "아이시테아이시테아이시테",
+        "아이시테",
+        "사랑해줘사랑해줘사랑해줘",
+        "하츠네미쿠",
+        "키쿠오",
+        "아이리칸나"
+      ]
+    },
+    {
+      "id": "v6_01",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "좋니",
+      "subtitle": "",
+      "artist": "윤종신",
+      "tj": "",
+      "aliases": [
+        "좋니",
+        "윤종신"
+      ]
+    },
+    {
+      "id": "v6_02",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "흰수염고래",
+      "subtitle": "",
+      "artist": "YB (윤도현밴드)",
+      "tj": "",
+      "aliases": [
+        "흰수염고래",
+        "윤도현밴드",
+        "yb"
+      ]
+    },
+    {
+      "id": "v6_03",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "TOMBOY",
+      "subtitle": "톰보이",
+      "artist": "혁오 (HYUKOH)",
+      "tj": "",
+      "aliases": [
+        "톰보이",
+        "tomboy",
+        "혁오"
+      ]
+    },
+    {
+      "id": "v6_04",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "TOMBOY",
+      "subtitle": "톰보이",
+      "artist": "(여자)아이들",
+      "tj": "",
+      "aliases": [
+        "톰보이",
+        "tomboy",
+        "여자아이들",
+        "아이들"
+      ]
+    },
+    {
+      "id": "kp05",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "주저하는 연인들을 위해",
+      "subtitle": "",
+      "artist": "잔나비",
+      "tj": "",
+      "aliases": [
+        "주연위",
+        "주저하는연인들을위해",
+        "잔나비"
+      ]
+    },
+    {
+      "id": "kp15",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "사랑했나봐",
+      "subtitle": "",
+      "artist": "윤도현",
+      "tj": "",
+      "aliases": [
+        "사랑했나봐",
+        "윤도현"
+      ]
+    },
+    {
+      "id": "v6_05",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "나는 나비",
+      "subtitle": "",
+      "artist": "YB (윤도현밴드)",
+      "tj": "",
+      "aliases": [
+        "나는나비",
+        "윤도현밴드",
+        "yb"
+      ]
+    },
+    {
+      "id": "v6_06",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "네모의 꿈",
+      "subtitle": "",
+      "artist": "화이트 (유영석)",
+      "tj": "",
+      "aliases": [
+        "네모의꿈",
+        "화이트",
+        "유영석"
+      ]
+    },
+    {
+      "id": "v6_07",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "그대에게",
+      "subtitle": "",
+      "artist": "무한궤도 (신해철)",
+      "tj": "",
+      "aliases": [
+        "그대에게",
+        "무한궤도",
+        "신해철"
+      ]
+    },
+    {
+      "id": "v6_08",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "걱정말아요 그대",
+      "subtitle": "",
+      "artist": "이적 (들국화)",
+      "tj": "",
+      "aliases": [
+        "걱정말아요그대",
+        "이적",
+        "들국화"
+      ]
+    },
+    {
+      "id": "v6_09",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "사랑하긴 했었나요 스쳐가는 인연이었나요~",
+      "subtitle": "사했스인",
+      "artist": "잔나비",
+      "tj": "",
+      "aliases": [
+        "사랑하긴했었나요스쳐가는어쩌구",
+        "사랑하긴했었나요",
+        "사했스인",
+        "잔나비"
+      ]
+    },
+    {
+      "id": "v6_10",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "꿈과 책과 힘과 벽",
+      "subtitle": "",
+      "artist": "잔나비",
+      "tj": "",
+      "aliases": [
+        "꿈과책과힘과벽",
+        "꿈책힘벽",
+        "잔나비"
+      ]
+    },
+    {
+      "id": "v6_11",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "전설",
+      "subtitle": "",
+      "artist": "잔나비",
+      "tj": "",
+      "aliases": [
+        "전설",
+        "잔나비"
+      ]
+    },
+    {
+      "id": "v6_12",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "박하사탕",
+      "subtitle": "",
+      "artist": "YB (윤도현밴드)",
+      "tj": "",
+      "aliases": [
+        "박하사탕",
+        "윤도현밴드",
+        "yb"
+      ]
+    },
+    {
+      "id": "v6_13",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "붉은 노을",
+      "subtitle": "",
+      "artist": "이문세",
+      "tj": "",
+      "aliases": [
+        "붉은노을",
+        "이문세"
+      ]
+    },
+    {
+      "id": "v6_14",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "붉은 노을",
+      "subtitle": "",
+      "artist": "BIGBANG (빅뱅)",
+      "tj": "",
+      "aliases": [
+        "붉은노을",
+        "빅뱅"
+      ]
+    },
+    {
+      "id": "v6_15",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "슈퍼스타",
+      "subtitle": "",
+      "artist": "이한철",
+      "tj": "",
+      "aliases": [
+        "슈퍼스타",
+        "이한철"
+      ]
+    },
+    {
+      "id": "v6_16",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "풍문으로 들었소",
+      "subtitle": "",
+      "artist": "장기하와 얼굴들",
+      "tj": "",
+      "aliases": [
+        "풍문으로들었소",
+        "장기하와얼굴들",
+        "범죄와의전쟁"
+      ]
+    },
+    {
+      "id": "v6_17",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "그건 니 생각이고",
+      "subtitle": "",
+      "artist": "장기하와 얼굴들",
+      "tj": "",
+      "aliases": [
+        "그건니생각이고",
+        "장기하와얼굴들"
+      ]
+    },
+    {
+      "id": "v6_18",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "카레",
+      "subtitle": "",
+      "artist": "노라조",
+      "tj": "",
+      "aliases": [
+        "카레",
+        "노라조"
+      ]
+    },
+    {
+      "id": "v6_19",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "토요일 밤이 좋아",
+      "subtitle": "",
+      "artist": "김종찬",
+      "tj": "",
+      "aliases": [
+        "토요일밤이좋아",
+        "김종찬"
+      ]
+    },
+    {
+      "id": "v6_20",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "나의 사춘기에게",
+      "subtitle": "",
+      "artist": "볼빨간사춘기",
+      "tj": "",
+      "aliases": [
+        "나의사춘기에게",
+        "볼빨간사춘기",
+        "볼사"
+      ]
+    },
+    {
+      "id": "v6_21",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "봄날",
+      "subtitle": "",
+      "artist": "방탄소년단 (BTS)",
+      "tj": "",
+      "aliases": [
+        "봄날",
+        "방탄소년단",
+        "bts"
+      ]
+    },
+    {
+      "id": "v6_22",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "전하지 못한 진심",
+      "subtitle": "",
+      "artist": "방탄소년단 (BTS)",
+      "tj": "",
+      "aliases": [
+        "전하지못한진심",
+        "전못진",
+        "방탄소년단",
+        "bts"
+      ]
+    },
+    {
+      "id": "v6_23",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "하늘을 달리다",
+      "subtitle": "",
+      "artist": "이적",
+      "tj": "",
+      "aliases": [
+        "하늘을달리다",
+        "이적"
+      ]
+    },
+    {
+      "id": "v6_25",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "비가 오는 날엔",
+      "subtitle": "",
+      "artist": "비스트 (BEAST)",
+      "tj": "",
+      "aliases": [
+        "비가오는날엔",
+        "비스트"
+      ]
+    },
+    {
+      "id": "v6_26",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "축배",
+      "subtitle": "",
+      "artist": "달빛요정역전만루홈런",
+      "tj": "",
+      "aliases": [
+        "축배",
+        "달빛요정역전만루홈런",
+        "달빛요정"
+      ]
+    },
+    {
+      "id": "v6_27",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "슈퍼맨",
+      "subtitle": "",
+      "artist": "노라조",
+      "tj": "",
+      "aliases": [
+        "슈퍼맨",
+        "노라조"
+      ]
+    },
+    {
+      "id": "v6_28",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "Drowning",
+      "subtitle": "드라우닝",
+      "artist": "WOODZ (조승연)",
+      "tj": "",
+      "aliases": [
+        "드라우닝",
+        "drowning",
+        "우즈",
+        "조승연"
+      ]
+    },
+    {
+      "id": "kp29",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "첫눈처럼 너에게 가겠다",
+      "subtitle": "",
+      "artist": "에일리",
+      "tj": "",
+      "aliases": [
+        "첫너가",
+        "첫눈처럼너에게가겠다",
+        "도깨비",
+        "에일리"
+      ]
+    },
+    {
+      "id": "v6_29",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "아로하",
+      "subtitle": "",
+      "artist": "조정석 (쿨)",
+      "tj": "",
+      "aliases": [
+        "아로하",
+        "조정석",
+        "쿨",
+        "슬의생"
+      ]
+    },
+    {
+      "id": "v6_30",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "형",
+      "subtitle": "",
+      "artist": "노라조",
+      "tj": "",
+      "aliases": [
+        "형",
+        "노라조"
+      ]
+    },
+    {
+      "id": "v6_31",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "Butterfly",
+      "subtitle": "버터플라이",
+      "artist": "러브홀릭스",
+      "tj": "",
+      "aliases": [
+        "버터플라이",
+        "butterfly",
+        "러브홀릭스",
+        "국가대표"
+      ]
+    },
+    {
+      "id": "v6_33",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "꿈나라 별나라",
+      "subtitle": "",
+      "artist": "잔나비",
+      "tj": "",
+      "aliases": [
+        "꿈나라별나라",
+        "잔나비"
+      ]
+    },
+    {
+      "id": "v6_34",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "무인도",
+      "subtitle": "",
+      "artist": "김추자",
+      "tj": "",
+      "aliases": [
+        "무인도",
+        "김추자"
+      ]
+    },
+    {
+      "id": "v6_35",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "젊은 그대",
+      "subtitle": "",
+      "artist": "김수철",
+      "tj": "",
+      "aliases": [
+        "젊은그대",
+        "김수철"
+      ]
+    },
+    {
+      "id": "v6_37",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "부럽지가 않어",
+      "subtitle": "",
+      "artist": "장기하",
+      "tj": "",
+      "aliases": [
+        "부럽지가않어",
+        "장기하"
+      ]
+    },
+    {
+      "id": "v6_38",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "그렇고 그런 사이",
+      "subtitle": "",
+      "artist": "장기하와 얼굴들",
+      "tj": "",
+      "aliases": [
+        "그렇고그런사이",
+        "장기하와얼굴들"
+      ]
+    },
+    {
+      "id": "v6_39",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "촛불하나",
+      "subtitle": "",
+      "artist": "god (지오디)",
+      "tj": "",
+      "aliases": [
+        "촛불하나",
+        "지오디",
+        "god"
+      ]
+    },
+    {
+      "id": "v6_40",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "승리를 위하여",
+      "subtitle": "",
+      "artist": "트랜스픽션",
+      "tj": "",
+      "aliases": [
+        "승리를위하여",
+        "트랜스픽션",
+        "월드컵"
+      ]
+    },
+    {
+      "id": "v6_42",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "여행",
+      "subtitle": "",
+      "artist": "볼빨간사춘기",
+      "tj": "",
+      "aliases": [
+        "여행",
+        "볼빨간사춘기",
+        "볼사"
+      ]
+    },
+    {
+      "id": "v6_43",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "우주를 줄게",
+      "subtitle": "",
+      "artist": "볼빨간사춘기",
+      "tj": "",
+      "aliases": [
+        "우주를줄게",
+        "볼빨간사춘기",
+        "볼사"
+      ]
+    },
+    {
+      "id": "v6_44",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "나만, 봄",
+      "subtitle": "",
+      "artist": "볼빨간사춘기",
+      "tj": "",
+      "aliases": [
+        "나만봄",
+        "볼빨간사춘기",
+        "볼사"
+      ]
+    },
+    {
+      "id": "v6_45",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "상사화",
+      "subtitle": "",
+      "artist": "안예은",
+      "tj": "",
+      "aliases": [
+        "상사화",
+        "안예은"
+      ]
+    },
+    {
+      "id": "v6_46",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "홍연",
+      "subtitle": "",
+      "artist": "안예은",
+      "tj": "",
+      "aliases": [
+        "홍연",
+        "안예은"
+      ]
+    },
+    {
+      "id": "v6_47",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "빌런 (Villain)",
+      "subtitle": "빌런",
+      "artist": "스텔라장",
+      "tj": "",
+      "aliases": [
+        "빌런",
+        "villain",
+        "스텔라장"
+      ]
+    },
+    {
+      "id": "v6_49",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "비도 오고 그래서",
+      "subtitle": "",
+      "artist": "헤이즈 (feat. 신용재)",
+      "tj": "",
+      "aliases": [
+        "비도오고그래서",
+        "헤이즈",
+        "신용재"
+      ]
+    },
+    {
+      "id": "v6_50",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "U R Man",
+      "subtitle": "유얼맨",
+      "artist": "SS501",
+      "tj": "",
+      "aliases": [
+        "유얼맨",
+        "urman",
+        "암욜맨",
+        "ss501"
+      ]
+    },
+    {
+      "id": "v6_51",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "사랑은 은하수 다방에서",
+      "subtitle": "",
+      "artist": "10CM",
+      "tj": "",
+      "aliases": [
+        "사랑은은하수다방에서",
+        "십센치",
+        "10cm"
+      ]
+    },
+    {
+      "id": "v6_52",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "고래사냥",
+      "subtitle": "",
+      "artist": "송창식",
+      "tj": "",
+      "aliases": [
+        "고래사냥",
+        "송창식"
+      ]
+    },
+    {
+      "id": "v6_54",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "흔들리는 꽃들 속에서 네 샴푸향이 느껴진거야",
+      "subtitle": "흔꽃샴",
+      "artist": "장범준",
+      "tj": "",
+      "aliases": [
+        "흔들리는꽃들속에서어쩌구",
+        "흔꽃샴",
+        "장범준",
+        "멜로가체질"
+      ]
+    },
+    {
+      "id": "v6_55",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "아름다운 나라",
+      "subtitle": "",
+      "artist": "신문희",
+      "tj": "",
+      "aliases": [
+        "아름다운나라",
+        "신문희"
+      ]
+    },
+    {
+      "id": "v6_56",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "가을 아침",
+      "subtitle": "",
+      "artist": "아이유 (IU)",
+      "tj": "",
+      "aliases": [
+        "가을아침",
+        "아이유",
+        "iu"
+      ]
+    },
+    {
+      "id": "v6_57",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "풍선",
+      "subtitle": "",
+      "artist": "다섯손가락 (동방신기)",
+      "tj": "",
+      "aliases": [
+        "풍선",
+        "다섯손가락",
+        "동방신기"
+      ]
+    },
+    {
+      "id": "v6_58",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "나에게로 떠나는 여행",
+      "subtitle": "",
+      "artist": "버즈",
+      "tj": "",
+      "aliases": [
+        "나에게로떠나는여행",
+        "나떠여",
+        "버즈"
+      ]
+    },
+    {
+      "id": "v6_59",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "I Don't Care",
+      "subtitle": "아이 돈 케어",
+      "artist": "2NE1",
+      "tj": "",
+      "aliases": [
+        "i돈care",
+        "아이돈케어",
+        "idontcare",
+        "투애니원"
+      ]
+    },
+    {
+      "id": "v6_60",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "길",
+      "subtitle": "",
+      "artist": "god (지오디)",
+      "tj": "",
+      "aliases": [
+        "길",
+        "지오디",
+        "god"
+      ]
+    },
+    {
+      "id": "v6_61",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "중화반점",
+      "subtitle": "",
+      "artist": "루이스",
+      "tj": "",
+      "aliases": [
+        "중화반점",
+        "루이스"
+      ]
+    },
+    {
+      "id": "v6_62",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "첫사랑",
+      "subtitle": "",
+      "artist": "백아",
+      "tj": "",
+      "aliases": [
+        "첫사랑백아",
+        "첫사랑",
+        "백아"
+      ]
+    },
+    {
+      "id": "kp16",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "질풍가도",
+      "subtitle": "쾌걸 근육맨 2세 OST",
+      "artist": "유정석",
+      "tj": "",
+      "aliases": [
+        "질풍가도",
+        "유정석",
+        "쾌걸근육맨"
+      ]
+    },
+    {
+      "id": "v6_32",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "Butterfly",
+      "subtitle": "디지몬 어드벤처 OST",
+      "artist": "전영호",
+      "tj": "",
+      "aliases": [
+        "버터플라이",
+        "butterfly",
+        "디지몬",
+        "전영호"
+      ]
+    },
+    {
+      "id": "v6_36",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "너에게 가는 길 1",
+      "subtitle": "슬램덩크 OST",
+      "artist": "박상민",
+      "tj": "",
+      "aliases": [
+        "너에게가는길1",
+        "너에게가는길",
+        "슬램덩크",
+        "박상민"
+      ]
+    },
+    {
+      "id": "v6_53",
+      "tier": "보류군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "별이 되지 않아도 돼",
+      "subtitle": "",
+      "artist": "109 (열에아홉)",
+      "tj": "",
+      "aliases": [
+        "별이되지않아도돼",
+        "109",
+        "열에아홉"
+      ]
+    },
+    {
+      "id": "v5_14",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "장산범",
+      "subtitle": "보컬: 서량",
+      "artist": "시드사운드 (SID-Sound)",
+      "tj": "",
+      "aliases": [
+        "장산범",
+        "시드사운드",
+        "서량"
+      ]
+    },
+    {
+      "id": "v6_24",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "호랑수월가",
+      "subtitle": "나와 호랑이님 OST",
+      "artist": "나래 (작곡: 상록수)",
+      "tj": "",
+      "aliases": [
+        "호랑수월가나래",
+        "호랑수월가",
+        "나래",
+        "상록수"
+      ]
+    },
+    {
+      "id": "v6_48",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "호랑풍류가",
+      "subtitle": "나와 호랑이님 OST · TJ등록: 나래",
+      "artist": "나래 (작곡: 상록수)",
+      "tj": "",
+      "aliases": [
+        "호랑풍류가",
+        "나래",
+        "상록수"
+      ]
+    },
+    {
+      "id": "wk01",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "프리터 댄스",
+      "subtitle": "Freeter Dance · 왁타버스 작곡캠프",
+      "artist": "프리터 (Feat. 여르미)",
+      "tj": "",
+      "aliases": [
+        "프리터댄스",
+        "freeterdance",
+        "프리터",
+        "여르미",
+        "왁타버스"
+      ]
+    },
+    {
+      "id": "wk02",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "마지막 재회",
+      "subtitle": "던전앤파이터 OST",
+      "artist": "요아리, 김민호",
+      "tj": "",
+      "aliases": [
+        "마지막재회",
+        "마지막재히",
+        "요아리",
+        "김민호",
+        "던파"
+      ]
+    },
+    {
+      "id": "wk03",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "그냥 살아!",
+      "subtitle": "왁타버스 고멤가요제",
+      "artist": "김피탕앤짬뽕 (Feat. 비챤)",
+      "tj": "",
+      "aliases": [
+        "그냥살아",
+        "김피탕앤짬뽕",
+        "비챤",
+        "이세돌",
+        "왁타버스"
+      ]
+    },
+    {
+      "id": "wk04",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "TRUE LOVER",
+      "subtitle": "트루 러버 · 왁타버스 고멤가요제",
+      "artist": "이세계오빠들 (Feat. 행주)",
+      "tj": "",
+      "aliases": [
+        "트루러버",
+        "truelover",
+        "이세계오빠들",
+        "행주",
+        "왁타버스"
+      ]
+    },
+    {
+      "id": "wk05",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "맘가는대로",
+      "subtitle": "왁타버스 고멤가요제",
+      "artist": "세새한캘리퍼스 (Feat. 고세구)",
+      "tj": "",
+      "aliases": [
+        "맘가는대로",
+        "세새한캘리퍼스",
+        "고세구",
+        "이세돌",
+        "왁타버스"
+      ]
+    },
+    {
+      "id": "wk06",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "Not For Long",
+      "subtitle": "낫 포 롱 · 왁타버스 고멤가요제",
+      "artist": "고정 멤버 (왁타버스)",
+      "tj": "",
+      "aliases": [
+        "notforlong",
+        "낫포롱",
+        "고정멤버",
+        "고멤",
+        "왁타버스"
+      ]
+    },
+    {
+      "id": "wk07",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "How To Love",
+      "subtitle": "하우 투 러브 · 왁타버스 고멤가요제",
+      "artist": "OYT (Feat. 징버거)",
+      "tj": "",
+      "aliases": [
+        "howtolove",
+        "하우투러브",
+        "oyt",
+        "징버거",
+        "이세돌",
+        "왁타버스"
+      ]
+    },
+    {
+      "id": "wk08",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "최종화",
+      "subtitle": "最終花 (The Last Flower) · 일본어 가사",
+      "artist": "아이리 칸나 (스텔라이브)",
+      "tj": "",
+      "aliases": [
+        "최종화",
+        "아이리칸나",
+        "칸나",
+        "스텔라이브"
+      ]
+    },
+    {
+      "id": "wk09",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "ShowDown",
+      "subtitle": "쇼다운 · 왁타버스 고멤가요제",
+      "artist": "밴틀니 (Feat. 아이네)",
+      "tj": "",
+      "aliases": [
+        "showdown",
+        "쇼다운",
+        "밴틀니",
+        "아이네",
+        "이세돌",
+        "왁타버스"
+      ]
+    },
+    {
+      "id": "wk10",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "STARLIGHT",
+      "subtitle": "스타라이트 · 왁타버스 작곡캠프",
+      "artist": "하와유 (Feat. 주르르)",
+      "tj": "",
+      "aliases": [
+        "starlight",
+        "스타라이트",
+        "하와유",
+        "주르르",
+        "이세돌",
+        "왁타버스"
+      ]
+    },
+    {
+      "id": "wk11",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "피날레",
+      "subtitle": "Finale · 왁타버스 고멤가요제",
+      "artist": "레이디버그 (Feat. 릴파)",
+      "tj": "",
+      "aliases": [
+        "피날레",
+        "finale",
+        "레이디버그",
+        "릴파",
+        "이세돌",
+        "왁타버스"
+      ]
+    },
+    {
+      "id": "wk12",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "RE : WIND",
+      "subtitle": "리와인드",
+      "artist": "이세계아이돌",
+      "tj": "",
+      "aliases": [
+        "rewind",
+        "리와인드",
+        "이세돌",
+        "이세계아이돌"
+      ]
+    },
+    {
+      "id": "wk13",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "LOCKDOWN",
+      "subtitle": "락다운",
+      "artist": "이세계아이돌",
+      "tj": "",
+      "aliases": [
+        "lockdown",
+        "락다운",
+        "이세돌",
+        "이세계아이돌"
+      ]
+    },
+    {
+      "id": "wk14",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "겨울봄",
+      "subtitle": "",
+      "artist": "이세계아이돌",
+      "tj": "",
+      "aliases": [
+        "겨울봄",
+        "이세돌",
+        "이세계아이돌"
+      ]
+    },
+    {
+      "id": "wk15",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "이세돌 싸이퍼",
+      "subtitle": "ISEGYE IDOL CYPHER",
+      "artist": "이세계아이돌",
+      "tj": "",
+      "aliases": [
+        "이세돌싸이퍼",
+        "이세돌",
+        "이세계아이돌"
+      ]
+    },
+    {
+      "id": "wk16",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "But You Want More",
+      "subtitle": "",
+      "artist": "이세계아이돌",
+      "tj": "",
+      "aliases": [
+        "butyouwantmore",
+        "벗유원트모어",
+        "이세돌",
+        "이세계아이돌"
+      ]
+    },
+    {
+      "id": "wk17",
+      "tier": "보류군",
+      "genre": "한국노래B세트",
+      "category": "repertoire",
+      "title": "융터르",
+      "subtitle": "",
+      "artist": "융터르",
+      "tj": "",
+      "aliases": [
+        "융터르",
+        "카르나르융터르",
+        "왁타버스"
+      ]
+    },
+    {
+      "id": "v6_41",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Dreamers",
+      "subtitle": "드리머스",
+      "artist": "정국 (BTS)",
+      "tj": "",
+      "aliases": [
+        "드리머스",
+        "dreamers",
+        "정국",
+        "월드컵"
+      ]
+    },
+    {
+      "id": "pop001",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "We Will Rock You",
+      "subtitle": "위 윌 록 유",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "위윌락유",
+        "wewillrockyou",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop002",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Birds",
+      "subtitle": "버즈",
+      "artist": "Imagine Dragons",
+      "tj": "",
+      "aliases": [
+        "버즈",
+        "birds",
+        "이매진드래곤스"
+      ]
+    },
+    {
+      "id": "pop003",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Happy Ending",
+      "subtitle": "해피 엔딩",
+      "artist": "MIKA (미카)",
+      "tj": "",
+      "aliases": [
+        "해피엔딩",
+        "happyending",
+        "미카",
+        "mika"
+      ]
+    },
+    {
+      "id": "pop004",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "I Have a Dream",
+      "subtitle": "아이 해브 어 드림",
+      "artist": "ABBA (아바)",
+      "tj": "",
+      "aliases": [
+        "아이헤브어드림",
+        "ihaveadream",
+        "아바",
+        "abba"
+      ]
+    },
+    {
+      "id": "pop005",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Stay",
+      "subtitle": "스테이",
+      "artist": "Zedd & Alessia Cara",
+      "tj": "",
+      "aliases": [
+        "스테이(제드)",
+        "스테이",
+        "stay",
+        "제드",
+        "zedd"
+      ]
+    },
+    {
+      "id": "pop006",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "All You Need Is Love",
+      "subtitle": "올 유 니드 이즈 러브",
+      "artist": "The Beatles (비틀즈)",
+      "tj": "",
+      "aliases": [
+        "올유니드이즈러브",
+        "allyouneedislove",
+        "비틀즈"
+      ]
+    },
+    {
+      "id": "pop007",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Sign of the Times",
+      "subtitle": "사인 오브 더 타임즈",
+      "artist": "Harry Styles (해리 스타일스)",
+      "tj": "",
+      "aliases": [
+        "사인오브더타임즈",
+        "signofthetimes",
+        "해리스타일스"
+      ]
+    },
+    {
+      "id": "pop008",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Modern Loneliness",
+      "subtitle": "모던 론리니스",
+      "artist": "Lauv (라우브)",
+      "tj": "",
+      "aliases": [
+        "모던론리니스",
+        "modernloneliness",
+        "라우브",
+        "lauv"
+      ]
+    },
+    {
+      "id": "pop009",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Hall of Fame",
+      "subtitle": "홀 오브 페임",
+      "artist": "The Script (feat. will.i.am)",
+      "tj": "",
+      "aliases": [
+        "홀오브페임",
+        "halloffame",
+        "더스크립트"
+      ]
+    },
+    {
+      "id": "pop010",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Pompeii",
+      "subtitle": "폼페이",
+      "artist": "Bastille (바스틸)",
+      "tj": "",
+      "aliases": [
+        "폼페이",
+        "pompeii",
+        "바스틸"
+      ]
+    },
+    {
+      "id": "pop011",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Try Everything",
+      "subtitle": "트라이 에브리띵",
+      "artist": "Shakira (주토피아 OST)",
+      "tj": "",
+      "aliases": [
+        "트라이에브리띵",
+        "tryeverything",
+        "샤키라",
+        "주토피아"
+      ]
+    },
+    {
+      "id": "pop012",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Always I Care",
+      "subtitle": "올웨이즈 아이 케어",
+      "artist": "Jeremy Zucker (제레미 주커)",
+      "tj": "",
+      "aliases": [
+        "올웨이즈아이케어",
+        "alwaysicare",
+        "제레미주커"
+      ]
+    },
+    {
+      "id": "pop013",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Titanium",
+      "subtitle": "티타늄",
+      "artist": "David Guetta feat. Sia",
+      "tj": "",
+      "aliases": [
+        "티타늄",
+        "titanium",
+        "데이비드게타",
+        "시아"
+      ]
+    },
+    {
+      "id": "pop014",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Legends Never Die",
+      "subtitle": "레전즈 네버 다이",
+      "artist": "Against The Current (LoL)",
+      "tj": "",
+      "aliases": [
+        "레전즈네버다이",
+        "legendsneverdie",
+        "롤"
+      ]
+    },
+    {
+      "id": "pop015",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Attention",
+      "subtitle": "어텐션",
+      "artist": "Charlie Puth (찰리 푸스)",
+      "tj": "",
+      "aliases": [
+        "어텐션",
+        "attention",
+        "찰리푸스"
+      ]
+    },
+    {
+      "id": "pop016",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Perfect",
+      "subtitle": "퍼펙트",
+      "artist": "One Direction (원 디렉션)",
+      "tj": "",
+      "aliases": [
+        "퍼펙트(원디렉션)",
+        "퍼펙트",
+        "perfect",
+        "원디렉션"
+      ]
+    },
+    {
+      "id": "pop017",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "See You Again",
+      "subtitle": "시 유 어겐",
+      "artist": "Wiz Khalifa feat. Charlie Puth",
+      "tj": "",
+      "aliases": [
+        "시유어겐",
+        "seeyouagain",
+        "위즈칼리파",
+        "찰리푸스"
+      ]
+    },
+    {
+      "id": "pop018",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Something Just Like This",
+      "subtitle": "썸띵 저스트 라이크 디스",
+      "artist": "The Chainsmokers & Coldplay",
+      "tj": "",
+      "aliases": [
+        "떰띵젓락디스",
+        "썸띵저스트라이크디스",
+        "somethingjustlikethis",
+        "체인스모커스",
+        "콜드플레이"
+      ]
+    },
+    {
+      "id": "pop019",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Closer",
+      "subtitle": "클로저",
+      "artist": "The Chainsmokers feat. Halsey",
+      "tj": "",
+      "aliases": [
+        "클로저",
+        "closer",
+        "체인스모커스"
+      ]
+    },
+    {
+      "id": "pop020",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "It's Beginning to Look a Lot Like Christmas",
+      "subtitle": "잇츠 비기닝 투 룩 어 랏 라이크 크리스마스",
+      "artist": "Michael Bublé (마이클 부블레)",
+      "tj": "",
+      "aliases": [
+        "잇츼기닝투룩어랏락크리스마스",
+        "itsbeginningtolookalotlikechristmas",
+        "마이클부블레"
+      ]
+    },
+    {
+      "id": "pop021",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Girls Like You",
+      "subtitle": "걸즈 라이크 유",
+      "artist": "Maroon 5 feat. Cardi B",
+      "tj": "",
+      "aliases": [
+        "걸즈라익유",
+        "girlslikeyou",
+        "마룬5",
+        "마룬파이브"
+      ]
+    },
+    {
+      "id": "pop022",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Memories",
+      "subtitle": "메모리즈",
+      "artist": "Maroon 5 (마룬 5)",
+      "tj": "",
+      "aliases": [
+        "메모리즈",
+        "memories",
+        "마룬5"
+      ]
+    },
+    {
+      "id": "pop023",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Count on Me",
+      "subtitle": "카운트 온 미",
+      "artist": "Bruno Mars (브루노 마스)",
+      "tj": "",
+      "aliases": [
+        "카운트온미",
+        "countonme",
+        "브루노마스"
+      ]
+    },
+    {
+      "id": "pop024",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "That's What I Like",
+      "subtitle": "댓츠 왓 아이 라이크",
+      "artist": "Bruno Mars (브루노 마스)",
+      "tj": "",
+      "aliases": [
+        "댓츠웟알락",
+        "thatswhatilike",
+        "브루노마스"
+      ]
+    },
+    {
+      "id": "pop025",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Just the Way You Are",
+      "subtitle": "저스트 더 웨이 유 아",
+      "artist": "Bruno Mars (브루노 마스)",
+      "tj": "",
+      "aliases": [
+        "저스트더웨이유아",
+        "justthewayyouare",
+        "브루노마스"
+      ]
+    },
+    {
+      "id": "pop026",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Happy",
+      "subtitle": "해피",
+      "artist": "Pharrell Williams (퍼렐 윌리엄스)",
+      "tj": "",
+      "aliases": [
+        "해피",
+        "happy",
+        "퍼렐윌리엄스"
+      ]
+    },
+    {
+      "id": "pop027",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Live Forever",
+      "subtitle": "리브 포에버",
+      "artist": "Oasis (오아시스)",
+      "tj": "",
+      "aliases": [
+        "리브포에버",
+        "liveforever",
+        "오아시스"
+      ]
+    },
+    {
+      "id": "pop028",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Champagne Supernova",
+      "subtitle": "샴페인 슈퍼노바",
+      "artist": "Oasis (오아시스)",
+      "tj": "",
+      "aliases": [
+        "샴페인슈퍼노바",
+        "champagnesupernova",
+        "오아시스"
+      ]
+    },
+    {
+      "id": "pop029",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "On My Own",
+      "subtitle": "온 마이 오운",
+      "artist": "Samantha Barks (레미제라블 OST)",
+      "tj": "",
+      "aliases": [
+        "온마이오운",
+        "onmyown",
+        "레미제라블"
+      ]
+    },
+    {
+      "id": "pop030",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Do You Hear the People Sing?",
+      "subtitle": "두 유 히어 더 피플 싱",
+      "artist": "Les Misérables OST (레미제라블)",
+      "tj": "",
+      "aliases": [
+        "두유히어더피플싱",
+        "doyouhearthepeoplesing",
+        "레미제라블"
+      ]
+    },
+    {
+      "id": "pop031",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Sweet Dreams (Are Made of This)",
+      "subtitle": "스위트 드림즈",
+      "artist": "Eurythmics (유리스믹스)",
+      "tj": "",
+      "aliases": [
+        "스위트드림즈",
+        "sweetdreams",
+        "유리스믹스"
+      ]
+    },
+    {
+      "id": "pop032",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "This City",
+      "subtitle": "디스 시티",
+      "artist": "Sam Fischer (샘 피셔)",
+      "tj": "",
+      "aliases": [
+        "디스시티",
+        "thiscity",
+        "샘피셔"
+      ]
+    },
+    {
+      "id": "pop033",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "City of Stars",
+      "subtitle": "시티 오브 스타즈",
+      "artist": "Ryan Gosling & Emma Stone (라라랜드 OST)",
+      "tj": "",
+      "aliases": [
+        "시티오브스타즈",
+        "cityofstars",
+        "라라랜드"
+      ]
+    },
+    {
+      "id": "pop034",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Shape of You",
+      "subtitle": "쉐입 오브 유",
+      "artist": "Ed Sheeran (에드 시런)",
+      "tj": "",
+      "aliases": [
+        "쉐입옵유",
+        "shapeofyou",
+        "에드시런"
+      ]
+    },
+    {
+      "id": "pop035",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Crazy Little Thing Called Love",
+      "subtitle": "크레이지 리틀 띵 콜드 러브",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "크레이지리를띵콜드러브",
+        "crazylittlethingcalledlove",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop036",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Killer Queen",
+      "subtitle": "킬러 퀸",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "킬러퀸",
+        "killerqueen",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop037",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Somebody to Love",
+      "subtitle": "섬바디 투 러브",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "섬바디투러브",
+        "somebodytolove",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop038",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Love of My Life",
+      "subtitle": "러브 오브 마이 라이프",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "러브오브마이라이프",
+        "loveofmylife",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop039",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "I Want to Hold Your Hand",
+      "subtitle": "아이 원트 투 홀드 유어 핸드",
+      "artist": "The Beatles (비틀즈)",
+      "tj": "",
+      "aliases": [
+        "아이워너홀드유어핸즈",
+        "iwanttoholdyourhand",
+        "비틀즈"
+      ]
+    },
+    {
+      "id": "pop040",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Yellow Submarine",
+      "subtitle": "옐로 서브마린",
+      "artist": "The Beatles (비틀즈)",
+      "tj": "",
+      "aliases": [
+        "옐로섬머린",
+        "yellowsubmarine",
+        "비틀즈"
+      ]
+    },
+    {
+      "id": "pop041",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "September",
+      "subtitle": "셉템버",
+      "artist": "Earth, Wind & Fire",
+      "tj": "",
+      "aliases": [
+        "셉템버",
+        "september",
+        "어스윈드앤파이어"
+      ]
+    },
+    {
+      "id": "pop042",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Never Enough",
+      "subtitle": "네버 이너프",
+      "artist": "Loren Allred (위대한 쇼맨 OST)",
+      "tj": "",
+      "aliases": [
+        "네버이너프",
+        "neverenough",
+        "위대한쇼맨"
+      ]
+    },
+    {
+      "id": "pop043",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Love Is an Open Door",
+      "subtitle": "러브 이즈 언 오픈 도어",
+      "artist": "Kristen Bell & Santino Fontana (겨울왕국 OST)",
+      "tj": "",
+      "aliases": [
+        "러브이즈언오픈도어",
+        "loveisanopendoor",
+        "겨울왕국"
+      ]
+    },
+    {
+      "id": "pop044",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "2002",
+      "subtitle": "",
+      "artist": "Anne-Marie (앤 마리)",
+      "tj": "",
+      "aliases": [
+        "2002",
+        "앤마리",
+        "annemarie"
+      ]
+    },
+    {
+      "id": "pop045",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "You Raise Me Up",
+      "subtitle": "유 레이즈 미 업",
+      "artist": "Josh Groban / Westlife",
+      "tj": "",
+      "aliases": [
+        "유레이즈미업",
+        "youraisemeup",
+        "조쉬그로반",
+        "웨스트라이프"
+      ]
+    },
+    {
+      "id": "pop046",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "I Want It That Way",
+      "subtitle": "아이 원트 잇 댓 웨이",
+      "artist": "Backstreet Boys (백스트리트 보이즈)",
+      "tj": "",
+      "aliases": [
+        "아이원트잇댓웨이",
+        "iwantitthatway",
+        "백스트리트보이즈"
+      ]
+    },
+    {
+      "id": "pop047",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Heal the World",
+      "subtitle": "힐 더 월드",
+      "artist": "Michael Jackson (마이클 잭슨)",
+      "tj": "",
+      "aliases": [
+        "힐더월드",
+        "healtheworld",
+        "마이클잭슨"
+      ]
+    },
+    {
+      "id": "pop048",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Lucky Strike",
+      "subtitle": "러키 스트라이크",
+      "artist": "Maroon 5 (마룬 5)",
+      "tj": "",
+      "aliases": [
+        "러키스트라이크",
+        "luckystrike",
+        "마룬5"
+      ]
+    },
+    {
+      "id": "pop049",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Animals",
+      "subtitle": "애니멀즈",
+      "artist": "Maroon 5 (마룬 5)",
+      "tj": "",
+      "aliases": [
+        "애니멀즈",
+        "animals",
+        "마룬5"
+      ]
+    },
+    {
+      "id": "pop050",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "The Lazy Song",
+      "subtitle": "더 레이지 송",
+      "artist": "Bruno Mars (브루노 마스)",
+      "tj": "",
+      "aliases": [
+        "더레이지송",
+        "thelazysong",
+        "브루노마스"
+      ]
+    },
+    {
+      "id": "pop051",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Marry You",
+      "subtitle": "메리 유",
+      "artist": "Bruno Mars (브루노 마스)",
+      "tj": "",
+      "aliases": [
+        "메리유",
+        "marryyou",
+        "브루노마스"
+      ]
+    },
+    {
+      "id": "pop052",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "7 Years",
+      "subtitle": "세븐 이어즈",
+      "artist": "Lukas Graham (루카스 그레이엄)",
+      "tj": "",
+      "aliases": [
+        "7years",
+        "세븐이어즈",
+        "루카스그레이엄"
+      ]
+    },
+    {
+      "id": "pop053",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Timebomb",
+      "subtitle": "타임봄",
+      "artist": "Walk the Moon / All Time Low",
+      "tj": "",
+      "aliases": [
+        "타임봄",
+        "timebomb"
+      ]
+    },
+    {
+      "id": "pop054",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "The Masterplan",
+      "subtitle": "더 마스터플랜",
+      "artist": "Oasis (오아시스)",
+      "tj": "",
+      "aliases": [
+        "더매스터플랜",
+        "themasterplan",
+        "오아시스"
+      ]
+    },
+    {
+      "id": "pop055",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "This Is Me",
+      "subtitle": "디스 이즈 미",
+      "artist": "Keala Settle (위대한 쇼맨 OST)",
+      "tj": "",
+      "aliases": [
+        "디스이즈미",
+        "thisisme",
+        "위대한쇼맨"
+      ]
+    },
+    {
+      "id": "pop056",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "The Great Escape",
+      "subtitle": "더 그레이트 이스케이프",
+      "artist": "Boys Like Girls",
+      "tj": "",
+      "aliases": [
+        "더그레이트이스케이프",
+        "thegreatescape",
+        "보이즈라이크걸즈"
+      ]
+    },
+    {
+      "id": "pop057",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Take Me to Church",
+      "subtitle": "테이크 미 투 처치",
+      "artist": "Hozier (호지어)",
+      "tj": "",
+      "aliases": [
+        "테익크미투처치",
+        "takemetochurch",
+        "호지어"
+      ]
+    },
+    {
+      "id": "pop058",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Take Me Home, Country Roads",
+      "subtitle": "테이크 미 홈 컨트리 로드",
+      "artist": "John Denver (존 덴버)",
+      "tj": "",
+      "aliases": [
+        "테이크미홈컨트리로드",
+        "takemehomecountryroads",
+        "존덴버",
+        "귀를기울이면"
+      ]
+    },
+    {
+      "id": "pop059",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Uptown Girl",
+      "subtitle": "업타운 걸",
+      "artist": "Billy Joel / Westlife",
+      "tj": "",
+      "aliases": [
+        "업타운걸",
+        "uptowngirl",
+        "빌리조엘",
+        "웨스트라이프"
+      ]
+    },
+    {
+      "id": "pop060",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Uptown Funk",
+      "subtitle": "업타운 펑크",
+      "artist": "Mark Ronson feat. Bruno Mars",
+      "tj": "",
+      "aliases": [
+        "업타운펑크",
+        "uptownfunk",
+        "마크론슨",
+        "브루노마스"
+      ]
+    },
+    {
+      "id": "pop061",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Happier",
+      "subtitle": "해피어",
+      "artist": "Marshmello & Bastille / Ed Sheeran",
+      "tj": "",
+      "aliases": [
+        "해피어",
+        "happier",
+        "마시멜로",
+        "에드시런"
+      ]
+    },
+    {
+      "id": "pop062",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Supermarket Flowers",
+      "subtitle": "수퍼마켓 플라워즈",
+      "artist": "Ed Sheeran (에드 시런)",
+      "tj": "",
+      "aliases": [
+        "수퍼머켓플라워스",
+        "supermarketflowers",
+        "에드시런"
+      ]
+    },
+    {
+      "id": "pop063",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Photograph",
+      "subtitle": "포토그래프",
+      "artist": "Ed Sheeran (에드 시런)",
+      "tj": "",
+      "aliases": [
+        "포토그래프",
+        "photograph",
+        "에드시런"
+      ]
+    },
+    {
+      "id": "pop064",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "I Want It All",
+      "subtitle": "아이 원트 잇 올",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "아이원트잇올",
+        "iwantitall",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop065",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Keep Yourself Alive",
+      "subtitle": "킵 유어셀프 얼라이브",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "킵유어셀프얼라이브",
+        "keepyourselfalive",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop066",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Hammer to Fall",
+      "subtitle": "해머 투 폴",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "해머투폴",
+        "hammertofall",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop067",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Good Old-Fashioned Lover Boy",
+      "subtitle": "굿 올드 패션드 러버 보이",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "굿올드패션드러버보이",
+        "goodoldfashionedloverboy",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop068",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "The Show Must Go On",
+      "subtitle": "더 쇼 머스트 고 온",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "더쇼우머스트고온",
+        "theshowmustgoon",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop069",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Too Much Love Will Kill You",
+      "subtitle": "투 머치 러브 윌 킬 유",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "투머치럽윌킬유",
+        "toomuchlovewillkillyou",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop070",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Under Pressure",
+      "subtitle": "언더 프레셔",
+      "artist": "Queen & David Bowie",
+      "tj": "",
+      "aliases": [
+        "언더프레셔",
+        "underpressure",
+        "퀸",
+        "데이빗보위"
+      ]
+    },
+    {
+      "id": "pop071",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Another One Bites the Dust",
+      "subtitle": "어나더 원 바이츠 더 더스트",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "어나더원바이츠더더스트",
+        "anotheronebitesthedust",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop072",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Radio Ga Ga",
+      "subtitle": "라디오 가 가",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "라디오가가",
+        "radiogaga",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop073",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "I Want to Break Free",
+      "subtitle": "아이 원트 투 브레이크 프리",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "아이우너투브레익프리",
+        "iwanttobreakfree",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop074",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "We Are the Champions",
+      "subtitle": "위 아 더 챔피언스",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "위어더챔피언스",
+        "wearethechampions",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop075",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "I Was Born to Love You",
+      "subtitle": "아이 워즈 본 투 러브 유",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "이워즈본투러브유",
+        "iwasborntoloveyou",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop076",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Don't Stop Me Now",
+      "subtitle": "돈 스탑 미 나우",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "돈스탑미나우",
+        "dontstopmenow",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop077",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Here Comes the Sun",
+      "subtitle": "히어 컴즈 더 썬",
+      "artist": "The Beatles (비틀즈)",
+      "tj": "",
+      "aliases": [
+        "히어컴즈더썬",
+        "herecomesthesun",
+        "비틀즈"
+      ]
+    },
+    {
+      "id": "pop078",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "I Will",
+      "subtitle": "아이 윌",
+      "artist": "The Beatles (비틀즈)",
+      "tj": "",
+      "aliases": [
+        "아이윌",
+        "iwill",
+        "비틀즈"
+      ]
+    },
+    {
+      "id": "pop079",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Imagine",
+      "subtitle": "이매진",
+      "artist": "John Lennon (존 레논)",
+      "tj": "",
+      "aliases": [
+        "이매진",
+        "imagine",
+        "존레논"
+      ]
+    },
+    {
+      "id": "pop080",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Take Me to the Beach",
+      "subtitle": "테이크 미 투 더 비치",
+      "artist": "Imagine Dragons",
+      "tj": "",
+      "aliases": [
+        "테익미투더비치",
+        "takemetothebeach",
+        "이매진드래곤스"
+      ]
+    },
+    {
+      "id": "pop081",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "I'm So Sorry",
+      "subtitle": "아임 소 쏘리",
+      "artist": "Imagine Dragons",
+      "tj": "",
+      "aliases": [
+        "암소소리",
+        "imsosorry",
+        "이매진드래곤스"
+      ]
+    },
+    {
+      "id": "pop082",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Sharks",
+      "subtitle": "샥스",
+      "artist": "Imagine Dragons",
+      "tj": "",
+      "aliases": [
+        "샥스",
+        "sharks",
+        "이매진드래곤스"
+      ]
+    },
+    {
+      "id": "pop083",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Whatever It Takes",
+      "subtitle": "왓에버 잇 테익스",
+      "artist": "Imagine Dragons",
+      "tj": "",
+      "aliases": [
+        "왓에버잇테익스",
+        "whateverittakes",
+        "이매진드래곤스"
+      ]
+    },
+    {
+      "id": "pop084",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Walking the Wire",
+      "subtitle": "워킹 더 와이어",
+      "artist": "Imagine Dragons",
+      "tj": "",
+      "aliases": [
+        "워킹더와이어",
+        "walkingthewire",
+        "이매진드래곤스"
+      ]
+    },
+    {
+      "id": "pop085",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "It's Time",
+      "subtitle": "잇츠 타임",
+      "artist": "Imagine Dragons",
+      "tj": "",
+      "aliases": [
+        "잇츠타임",
+        "itstime",
+        "이매진드래곤스"
+      ]
+    },
+    {
+      "id": "pop086",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Thunder",
+      "subtitle": "썬더",
+      "artist": "Imagine Dragons",
+      "tj": "",
+      "aliases": [
+        "썬더",
+        "thunder",
+        "이매진드래곤스"
+      ]
+    },
+    {
+      "id": "pop087",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Natural",
+      "subtitle": "내추럴",
+      "artist": "Imagine Dragons",
+      "tj": "",
+      "aliases": [
+        "내추럴",
+        "natural",
+        "이매진드래곤스"
+      ]
+    },
+    {
+      "id": "pop088",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Bad Liar",
+      "subtitle": "배드 라이어",
+      "artist": "Imagine Dragons",
+      "tj": "",
+      "aliases": [
+        "배드라이어",
+        "badliar",
+        "이매진드래곤스"
+      ]
+    },
+    {
+      "id": "pop089",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Demons",
+      "subtitle": "데몬스",
+      "artist": "Imagine Dragons",
+      "tj": "",
+      "aliases": [
+        "데몬스",
+        "demons",
+        "이매진드래곤스"
+      ]
+    },
+    {
+      "id": "pop090",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Radioactive",
+      "subtitle": "래디오액티브",
+      "artist": "Imagine Dragons",
+      "tj": "",
+      "aliases": [
+        "래디오액팁",
+        "radioactive",
+        "이매진드래곤스"
+      ]
+    },
+    {
+      "id": "pop091",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Warriors",
+      "subtitle": "워리어스",
+      "artist": "Imagine Dragons (LoL)",
+      "tj": "",
+      "aliases": [
+        "워리어스",
+        "warriors",
+        "이매진드래곤스",
+        "롤"
+      ]
+    },
+    {
+      "id": "pop092",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Englishman in New York",
+      "subtitle": "잉글리시맨 인 뉴욕",
+      "artist": "Sting (스팅)",
+      "tj": "",
+      "aliases": [
+        "잉글리시맨인뉴욕",
+        "englishmaninnewyork",
+        "스팅"
+      ]
+    },
+    {
+      "id": "pop093",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "These Are the Days of Our Lives",
+      "subtitle": "디즈 아 더 데이즈 오브 아워 라이브스",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "디즈어더데이즈오브아우어라이브스",
+        "thesearethedaysofourlives",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop094",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Counting Stars",
+      "subtitle": "카운팅 스타즈",
+      "artist": "OneRepublic (원리퍼블릭)",
+      "tj": "",
+      "aliases": [
+        "카운팅스타즈",
+        "countingstars",
+        "원리퍼블릭"
+      ]
+    },
+    {
+      "id": "pop095",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Welcome to the Black Parade",
+      "subtitle": "웰컴 투 더 블랙 퍼레이드",
+      "artist": "My Chemical Romance",
+      "tj": "",
+      "aliases": [
+        "웰컴투더블랙퍼레이드",
+        "welcometotheblackparade",
+        "마이케미컬로맨스",
+        "mcr"
+      ]
+    },
+    {
+      "id": "pop096",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "I'm Yours",
+      "subtitle": "아임 유어스",
+      "artist": "Jason Mraz (제이슨 므라즈)",
+      "tj": "",
+      "aliases": [
+        "암유어스",
+        "imyours",
+        "제이슨므라즈"
+      ]
+    },
+    {
+      "id": "pop097",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "My Love",
+      "subtitle": "마이 러브",
+      "artist": "Westlife (웨스트라이프)",
+      "tj": "",
+      "aliases": [
+        "마이러브",
+        "mylove",
+        "웨스트라이프"
+      ]
+    },
+    {
+      "id": "pop098",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Someone You Loved",
+      "subtitle": "썸원 유 러브드",
+      "artist": "Lewis Capaldi (루이스 카팔디)",
+      "tj": "",
+      "aliases": [
+        "엄원유러브드",
+        "썸원유러브드",
+        "someoneyouloved",
+        "루이스카팔디"
+      ]
+    },
+    {
+      "id": "pop099",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Let Her Go",
+      "subtitle": "렛 허 고",
+      "artist": "Passenger (패신저)",
+      "tj": "",
+      "aliases": [
+        "렛허고",
+        "lethergo",
+        "패신저"
+      ]
+    },
+    {
+      "id": "pop100",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "What Makes You Beautiful",
+      "subtitle": "왓 메이크스 유 뷰티풀",
+      "artist": "One Direction (원 디렉션)",
+      "tj": "",
+      "aliases": [
+        "웟멕유뷰티풀",
+        "whatmakesyoubeautiful",
+        "원디렉션"
+      ]
+    },
+    {
+      "id": "pop101",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Perfect",
+      "subtitle": "퍼펙트",
+      "artist": "Ed Sheeran (에드 시런)",
+      "tj": "",
+      "aliases": [
+        "퍼펙트",
+        "perfect",
+        "에드시런"
+      ]
+    },
+    {
+      "id": "pop102",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Payphone",
+      "subtitle": "페이폰",
+      "artist": "Maroon 5 feat. Wiz Khalifa",
+      "tj": "",
+      "aliases": [
+        "페이폰",
+        "payphone",
+        "마룬5"
+      ]
+    },
+    {
+      "id": "pop103",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Sugar",
+      "subtitle": "슈가",
+      "artist": "Maroon 5 (마룬 5)",
+      "tj": "",
+      "aliases": [
+        "슈가",
+        "sugar",
+        "마룬5"
+      ]
+    },
+    {
+      "id": "pop104",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Believer",
+      "subtitle": "빌리버",
+      "artist": "Imagine Dragons",
+      "tj": "",
+      "aliases": [
+        "빌리버",
+        "believer",
+        "이매진드래곤스"
+      ]
+    },
+    {
+      "id": "pop105",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Thinking Out Loud",
+      "subtitle": "띵킹 아웃 라우드",
+      "artist": "Ed Sheeran (에드 시런)",
+      "tj": "",
+      "aliases": [
+        "팅킹아웃라우드",
+        "thinkingoutloud",
+        "에드시런"
+      ]
+    },
+    {
+      "id": "pop106",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "There's Nothing Holdin' Me Back",
+      "subtitle": "데얼즈 낫띵 홀딘 미 백",
+      "artist": "Shawn Mendes (션 멘데스)",
+      "tj": "",
+      "aliases": [
+        "델스나띵홀딘미백",
+        "theresnothingholdinmeback",
+        "션멘데스"
+      ]
+    },
+    {
+      "id": "pop107",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Bad",
+      "subtitle": "배드",
+      "artist": "Michael Jackson / Christopher",
+      "tj": "",
+      "aliases": [
+        "배드",
+        "bad",
+        "마이클잭슨",
+        "크리스토퍼"
+      ]
+    },
+    {
+      "id": "pop108",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Lemon Tree",
+      "subtitle": "레몬 트리",
+      "artist": "Fools Garden (풀스 가든)",
+      "tj": "",
+      "aliases": [
+        "레몬트리",
+        "lemontree",
+        "풀스가든"
+      ]
+    },
+    {
+      "id": "pop109",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Bohemian Rhapsody",
+      "subtitle": "보헤미안 랩소디",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "보헤미안랩소디",
+        "bohemianrhapsody",
+        "퀸"
+      ]
+    },
+    {
+      "id": "pop110",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Viva La Vida",
+      "subtitle": "비바 라 비다",
+      "artist": "Coldplay (콜드플레이)",
+      "tj": "",
+      "aliases": [
+        "비바라비다",
+        "vivalavida",
+        "콜드플레이"
+      ]
+    },
+    {
+      "id": "pop111",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Lost Stars",
+      "subtitle": "로스트 스타즈",
+      "artist": "Adam Levine (비긴 어게인 OST)",
+      "tj": "",
+      "aliases": [
+        "라스트스타즈",
+        "로스트스타즈",
+        "loststars",
+        "비긴어게인",
+        "애덤리바인"
+      ]
+    },
+    {
+      "id": "pop112",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Dance Monkey",
+      "subtitle": "댄스 몽키",
+      "artist": "Tones and I (톤즈 앤 아이)",
+      "tj": "",
+      "aliases": [
+        "댄스몽키",
+        "dancemonkey",
+        "톤즈앤아이"
+      ]
+    },
+    {
+      "id": "pop113",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Let It Go",
+      "subtitle": "렛 잇 고",
+      "artist": "Idina Menzel (겨울왕국 OST)",
+      "tj": "",
+      "aliases": [
+        "렛잇고",
+        "letitgo",
+        "겨울왕국"
+      ]
+    },
+    {
+      "id": "pop114",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Rolling in the Deep",
+      "subtitle": "롤링 인 더 딥",
+      "artist": "Adele (아델)",
+      "tj": "",
+      "aliases": [
+        "롤링인더딥",
+        "rollinginthedeep",
+        "아델"
+      ]
+    },
+    {
+      "id": "pop115",
+      "tier": "보류군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Don't Look Back in Anger",
+      "subtitle": "돈 룩 백 인 앵거",
+      "artist": "Oasis (오아시스)",
+      "tj": "",
+      "aliases": [
+        "돈룩백인앵거",
+        "dontlookbackinanger",
+        "오아시스"
+      ]
+    },
+    {
+      "id": "tr01",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "오도리코",
+      "subtitle": "踊り子 / Odoriko",
+      "artist": "Vaundy",
+      "tj": "",
+      "aliases": [
+        "오도리코",
+        "odoriko",
+        "바운디",
+        "vaundy"
+      ]
+    },
+    {
+      "id": "tr02",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "아이돌",
+      "subtitle": "アイドル / 아이도루",
+      "artist": "YOASOBI (요아소비)",
+      "tj": "",
+      "aliases": [
+        "아이도루",
+        "아이돌",
+        "idol",
+        "요아소비",
+        "최애의아이"
+      ]
+    },
+    {
+      "id": "tr03",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "밤을 달리다",
+      "subtitle": "夜に駆ける",
+      "artist": "YOASOBI (요아소비)",
+      "tj": "",
+      "aliases": [
+        "밤을달리다",
+        "요아소비",
+        "요루니카케루"
+      ]
+    },
+    {
+      "id": "tr04",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "댄스홀",
+      "subtitle": "ダンスホール / Dance Hall",
+      "artist": "Mrs. GREEN APPLE",
+      "tj": "",
+      "aliases": [
+        "댄스홀",
+        "미세스그린애플"
+      ]
+    },
+    {
+      "id": "tr05",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "타상연화",
+      "subtitle": "打上花火",
+      "artist": "DAOKO × 요네즈 켄시",
+      "tj": "",
+      "aliases": [
+        "타상연화",
+        "우치아게하나비",
+        "다오코",
+        "요네즈켄시"
+      ]
+    },
+    {
+      "id": "tr06",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "신시대",
+      "subtitle": "新時代",
+      "artist": "Ado",
+      "tj": "",
+      "aliases": [
+        "신시대",
+        "아도",
+        "원피스필름레드",
+        "우타"
+      ]
+    },
+    {
+      "id": "tr07",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "쇼",
+      "subtitle": "唱 / Show",
+      "artist": "Ado",
+      "tj": "",
+      "aliases": [
+        "쇼",
+        "show",
+        "아도"
+      ]
+    },
+    {
+      "id": "tr08",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "Snow halation",
+      "subtitle": "스노하레",
+      "artist": "μ's (러브라이브!)",
+      "tj": "",
+      "aliases": [
+        "스노하레",
+        "snowhalation",
+        "뮤즈",
+        "러브라이브"
+      ]
+    },
+    {
+      "id": "tr09",
+      "tier": "육성군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "꼭두각시 피에로",
+      "subtitle": "からくりピエロ · TJ등록: 하츠네 미쿠",
+      "artist": "하츠네 미쿠 (작곡: 40mP)",
+      "tj": "",
+      "aliases": [
+        "꼭두각시삐에로",
+        "꼭두각시피에로",
+        "카라쿠리피에로",
+        "하츠네미쿠",
+        "40mp",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "tr10",
+      "tier": "육성군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Speechless",
+      "subtitle": "스피치리스",
+      "artist": "Naomi Scott (알라딘 OST)",
+      "tj": "",
+      "aliases": [
+        "스피치리스",
+        "speechless",
+        "알라딘"
+      ]
+    },
+    {
+      "id": "tr11",
+      "tier": "육성군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Call Me Maybe",
+      "subtitle": "콜 미 메이비",
+      "artist": "Carly Rae Jepsen",
+      "tj": "",
+      "aliases": [
+        "콜미메이비",
+        "callmemaybe",
+        "칼리레이젭슨"
+      ]
+    },
+    {
+      "id": "tr12",
+      "tier": "육성군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Wonderwall",
+      "subtitle": "원더월",
+      "artist": "Oasis (오아시스)",
+      "tj": "",
+      "aliases": [
+        "원더월",
+        "wonderwall",
+        "오아시스"
+      ]
+    },
+    {
+      "id": "tr13",
+      "tier": "육성군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Santa Tell Me",
+      "subtitle": "산타 텔 미",
+      "artist": "Ariana Grande",
+      "tj": "",
+      "aliases": [
+        "산타텔미",
+        "santatellme",
+        "아리아나그란데"
+      ]
+    },
+    {
+      "id": "tr14",
+      "tier": "육성군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "All I Want for Christmas Is You",
+      "subtitle": "올 아 원 포 크리스마스 이즈 유",
+      "artist": "Mariah Carey",
+      "tj": "",
+      "aliases": [
+        "올아원포크리스마스이즈유",
+        "alliwantforchristmasisyou",
+        "머라이어캐리"
+      ]
+    },
+    {
+      "id": "tr15",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "나는 반딧불",
+      "subtitle": "",
+      "artist": "황가람 (중식이)",
+      "tj": "",
+      "aliases": [
+        "나는반딧불",
+        "황가람",
+        "중식이"
+      ]
+    },
+    {
+      "id": "tr16",
+      "tier": "육성군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "STAY",
+      "subtitle": "스테이",
+      "artist": "The Kid LAROI, Justin Bieber",
+      "tj": "",
+      "aliases": [
+        "스테이(저스틴비버)",
+        "스테이",
+        "stay",
+        "저스틴비버"
+      ]
+    },
+    {
+      "id": "tr17",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "고백",
+      "subtitle": "",
+      "artist": "델리스파이스",
+      "tj": "",
+      "aliases": [
+        "고백(델리스파이스)",
+        "고백",
+        "델리스파이스"
+      ]
+    },
+    {
+      "id": "tr18",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "고민중독",
+      "subtitle": "",
+      "artist": "QWER",
+      "tj": "",
+      "aliases": [
+        "고민중독",
+        "qwer"
+      ]
+    },
+    {
+      "id": "tr19",
+      "tier": "육성군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Let It Be",
+      "subtitle": "렛 잇 비",
+      "artist": "The Beatles (비틀즈)",
+      "tj": "",
+      "aliases": [
+        "렛잇비",
+        "letitbe",
+        "비틀즈"
+      ]
+    },
+    {
+      "id": "tr20",
+      "tier": "육성군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Hey Jude",
+      "subtitle": "헤이 주드",
+      "artist": "The Beatles (비틀즈)",
+      "tj": "",
+      "aliases": [
+        "헤이주드",
+        "heyjude",
+        "비틀즈"
+      ]
+    },
+    {
+      "id": "tr21",
+      "tier": "육성군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Made in Heaven",
+      "subtitle": "메이드 인 헤븐",
+      "artist": "Queen (퀸)",
+      "tj": "",
+      "aliases": [
+        "메이드인헤븐",
+        "madeinheaven",
+        "퀸"
+      ]
+    },
+    {
+      "id": "tr22",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "담배가게 아가씨",
+      "subtitle": "",
+      "artist": "YB (윤도현밴드)",
+      "tj": "",
+      "aliases": [
+        "담배가게아가씨(윤도현밴드)",
+        "담배가게아가씨",
+        "윤도현밴드",
+        "yb"
+      ]
+    },
+    {
+      "id": "tr23",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "Easy Come, Easy Go!",
+      "subtitle": "이지 컴 이지 고",
+      "artist": "Afterglow (BanG Dream!)",
+      "tj": "",
+      "aliases": [
+        "이지컴이지고",
+        "easycomeeasygo",
+        "애프터글로우",
+        "뱅드림"
+      ]
+    },
+    {
+      "id": "tr24",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "Y.O.L.O!!!!!",
+      "subtitle": "욜로",
+      "artist": "Afterglow (BanG Dream!)",
+      "tj": "",
+      "aliases": [
+        "욜로",
+        "yolo",
+        "애프터글로우",
+        "뱅드림"
+      ]
+    },
+    {
+      "id": "tr25",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "키즈나 뮤직♪",
+      "subtitle": "キズナミュージック♪",
+      "artist": "Poppin'Party (BanG Dream!)",
+      "tj": "",
+      "aliases": [
+        "키즈나뮤직",
+        "포핀파티",
+        "뱅드림"
+      ]
+    },
+    {
+      "id": "tr26",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "티어 드롭스",
+      "subtitle": "ティアドロップス",
+      "artist": "Poppin'Party (BanG Dream!)",
+      "tj": "",
+      "aliases": [
+        "티어드롭스",
+        "teardrops",
+        "포핀파티",
+        "뱅드림"
+      ]
+    },
+    {
+      "id": "tr27",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "이니셜",
+      "subtitle": "イニシャル / Initial",
+      "artist": "Poppin'Party (BanG Dream!)",
+      "tj": "",
+      "aliases": [
+        "이니셜",
+        "initial",
+        "포핀파티",
+        "뱅드림"
+      ]
+    },
+    {
+      "id": "tr28",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "이중의 무지개 (쌍무지개)",
+      "subtitle": "二重の虹",
+      "artist": "Poppin'Party (BanG Dream!)",
+      "tj": "",
+      "aliases": [
+        "쌍무지개",
+        "이중의무지개",
+        "포핀파티",
+        "뱅드림"
+      ]
+    },
+    {
+      "id": "tr29",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "Yes! BanG_Dream!",
+      "subtitle": "예스! 뱅드림!",
+      "artist": "Poppin'Party (BanG Dream!)",
+      "tj": "",
+      "aliases": [
+        "예스뱅드림",
+        "yesbangdream",
+        "포핀파티",
+        "뱅드림"
+      ]
+    },
+    {
+      "id": "tr30",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "HAPPY HAPPY PARTY!",
+      "subtitle": "해피 해피 파티!",
+      "artist": "Poppin'Party (BanG Dream!)",
+      "tj": "",
+      "aliases": [
+        "해피해피파티",
+        "happyhappyparty",
+        "포핀파티",
+        "뱅드림"
+      ]
+    },
+    {
+      "id": "tr31",
+      "tier": "육성군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "멜랑콜릭",
+      "subtitle": "メランコリック · TJ등록: 카가미네 린",
+      "artist": "카가미네 린 (작곡: Junky)",
+      "tj": "",
+      "aliases": [
+        "멜랑콜릭",
+        "카가미네린",
+        "junky",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "tr32",
+      "tier": "육성군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "세츠나 트립",
+      "subtitle": "セツナトリップ · TJ등록: GUMI",
+      "artist": "GUMI (작곡: Last Note.)",
+      "tj": "",
+      "aliases": [
+        "세츠나트립",
+        "gumi",
+        "구미",
+        "lastnote",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "tr33",
+      "tier": "육성군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Y.M.C.A.",
+      "subtitle": "",
+      "artist": "Village People",
+      "tj": "",
+      "aliases": [
+        "ymca",
+        "와이엠씨에이",
+        "빌리지피플"
+      ]
+    },
+    {
+      "id": "tr34",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "싸구려 커피",
+      "subtitle": "",
+      "artist": "장기하와 얼굴들",
+      "tj": "",
+      "aliases": [
+        "싸구려커피",
+        "장기하와얼굴들"
+      ]
+    },
+    {
+      "id": "tr35",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "넌 내게 반했어",
+      "subtitle": "",
+      "artist": "노브레인",
+      "tj": "",
+      "aliases": [
+        "넌내게반했어",
+        "노브레인"
+      ]
+    },
+    {
+      "id": "tr36",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "물거품 자장가",
+      "subtitle": "泡沫ララバイ / 물거품 룰러바이",
+      "artist": "Ado",
+      "tj": "",
+      "aliases": [
+        "물거품룰러바이",
+        "물거품자장가",
+        "우타카타라라바이",
+        "아도",
+        "우타"
+      ]
+    },
+    {
+      "id": "tr37",
+      "tier": "육성군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Get Lucky",
+      "subtitle": "겟 러키",
+      "artist": "Daft Punk (feat. Pharrell Williams)",
+      "tj": "",
+      "aliases": [
+        "겟러키",
+        "getlucky",
+        "다프트펑크"
+      ]
+    },
+    {
+      "id": "tr38",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "너로 피어오라",
+      "subtitle": "君に咲け / 키미니 사케",
+      "artist": "KANA-BOON",
+      "tj": "",
+      "aliases": [
+        "너로피어오라",
+        "키미니사케",
+        "카나분"
+      ]
+    },
+    {
+      "id": "tr39",
+      "tier": "육성군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Man in the Mirror",
+      "subtitle": "맨 인 더 미러",
+      "artist": "Michael Jackson",
+      "tj": "",
+      "aliases": [
+        "맨인더미러",
+        "maninthemirror",
+        "마이클잭슨"
+      ]
+    },
+    {
+      "id": "tr40",
+      "tier": "육성군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Smooth Criminal",
+      "subtitle": "스무스 크리미널",
+      "artist": "Michael Jackson",
+      "tj": "",
+      "aliases": [
+        "스무스크리미널",
+        "smoothcriminal",
+        "마이클잭슨"
+      ]
+    },
+    {
+      "id": "tr41",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "고양이",
+      "subtitle": "猫 / 네코",
+      "artist": "DISH//",
+      "tj": "",
+      "aliases": [
+        "고양이",
+        "네코",
+        "dish"
+      ]
+    },
+    {
+      "id": "tr42",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "우르릉 쾅쾅쾅",
+      "subtitle": "",
+      "artist": "스텔라장",
+      "tj": "",
+      "aliases": [
+        "우르르쾅쾅쾅",
+        "우르릉쾅쾅쾅",
+        "스텔라장"
+      ]
+    },
+    {
+      "id": "tr43",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "불장난",
+      "subtitle": "PLAYING WITH FIRE",
+      "artist": "BLACKPINK (블랙핑크)",
+      "tj": "",
+      "aliases": [
+        "불장난",
+        "블랙핑크",
+        "blackpink"
+      ]
+    },
+    {
+      "id": "tr44",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "추격자",
+      "subtitle": "",
+      "artist": "인피니트 (INFINITE)",
+      "tj": "",
+      "aliases": [
+        "추격자",
+        "인피니트",
+        "infinite"
+      ]
+    },
+    {
+      "id": "tr45",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "어푸 (Ah puh)",
+      "subtitle": "",
+      "artist": "아이유 (IU)",
+      "tj": "",
+      "aliases": [
+        "어푸",
+        "ahpuh",
+        "아이유",
+        "iu"
+      ]
+    },
+    {
+      "id": "tr46",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "궤적",
+      "subtitle": "キセキ / 키세키",
+      "artist": "GReeeeN",
+      "tj": "",
+      "aliases": [
+        "궤적(키세키)",
+        "궤적",
+        "키세키",
+        "greeeen"
+      ]
+    },
+    {
+      "id": "tr47",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "사이다 (CIDER)",
+      "subtitle": "사이다뱅",
+      "artist": "BanG Dream! / CIDER",
+      "tj": "",
+      "aliases": [
+        "사이다뱅",
+        "사이다",
+        "cider"
+      ]
+    },
+    {
+      "id": "tr48",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "별자리가 될 수 있다면",
+      "subtitle": "星座になれたら",
+      "artist": "결속밴드",
+      "tj": "",
+      "aliases": [
+        "별자리가될수있다면",
+        "봇치더록",
+        "결속밴드"
+      ]
+    },
+    {
+      "id": "tr49",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "눈, 코, 입",
+      "subtitle": "",
+      "artist": "태양 (TAEYANG)",
+      "tj": "",
+      "aliases": [
+        "눈코입",
+        "태양"
+      ]
+    },
+    {
+      "id": "tr50",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "해야 (HEYA)",
+      "subtitle": "",
+      "artist": "IVE (아이브)",
+      "tj": "",
+      "aliases": [
+        "해야",
+        "heya",
+        "아이브",
+        "ive"
+      ]
+    },
+    {
+      "id": "tr51",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "J에게",
+      "subtitle": "",
+      "artist": "이선희",
+      "tj": "",
+      "aliases": [
+        "j에게",
+        "제이에게",
+        "이선희"
+      ]
+    },
+    {
+      "id": "tr52",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "This Game",
+      "subtitle": "디스 게임",
+      "artist": "스즈키 코노미 (노 게임 노 라이프)",
+      "tj": "",
+      "aliases": [
+        "디스게임",
+        "thisgame",
+        "스즈키코노미",
+        "노게임노라이프"
+      ]
+    },
+    {
+      "id": "tr53",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "only my railgun",
+      "subtitle": "온리 마이 레일건",
+      "artist": "fripSide",
+      "tj": "",
+      "aliases": [
+        "온리마레일건",
+        "온리마이레일건",
+        "onlymyrailgun",
+        "프립사이드"
+      ]
+    },
+    {
+      "id": "tr54",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "회! 설월화",
+      "subtitle": "回レ！雪月花 / 마와레! 세츠게츠카",
+      "artist": "카구야의 성",
+      "tj": "",
+      "aliases": [
+        "마와레세츠게츠카",
+        "회설월화",
+        "세츠게츠카"
+      ]
+    },
+    {
+      "id": "tr55",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "외톨이야",
+      "subtitle": "",
+      "artist": "씨엔블루 (CNBLUE)",
+      "tj": "",
+      "aliases": [
+        "외톨이야",
+        "씨엔블루",
+        "cnblue"
+      ]
+    },
+    {
+      "id": "tr56",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "FOREVER",
+      "subtitle": "포에버",
+      "artist": "BABYMONSTER / aespa",
+      "tj": "",
+      "aliases": [
+        "forever",
+        "포에버",
+        "베이비몬스터",
+        "에스파"
+      ]
+    },
+    {
+      "id": "tr57",
+      "tier": "육성군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "STAR WALKIN'",
+      "subtitle": "스타 워킹",
+      "artist": "Lil Nas X (LoL Worlds)",
+      "tj": "",
+      "aliases": [
+        "스타워킹",
+        "starwalkin",
+        "릴나스엑스"
+      ]
+    },
+    {
+      "id": "tr58",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "Paradisus-Paradoxum",
+      "subtitle": "파라디수스-파라독숨",
+      "artist": "MYTH & ROID (리제로 OST)",
+      "tj": "",
+      "aliases": [
+        "파라디수스파라독숨",
+        "paradisusparadoxum",
+        "미스앤로이드",
+        "리제로"
+      ]
+    },
+    {
+      "id": "tr59",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "오오모리 걸☆파피코",
+      "subtitle": "大盛り一丁！ガルパ☆ピコ",
+      "artist": "Poppin'Party (걸파 피코!)",
+      "tj": "",
+      "aliases": [
+        "오오모리걸파피코",
+        "걸파피코",
+        "포핀파티",
+        "뱅드림"
+      ]
+    },
+    {
+      "id": "tr60",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "백금 디스코",
+      "subtitle": "白金ディスコ / 플래티넘 디스코",
+      "artist": "아라라기 츠키히 (이구치 유카)",
+      "tj": "",
+      "aliases": [
+        "백금디스코",
+        "플래티넘디스코",
+        "모노가타리"
+      ]
+    },
+    {
+      "id": "tr61",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "START:DASH!!",
+      "subtitle": "스타트 대시",
+      "artist": "μ's (러브라이브!)",
+      "tj": "",
+      "aliases": [
+        "스타대시",
+        "스타트대시",
+        "startdash",
+        "뮤즈",
+        "러브라이브"
+      ]
+    },
+    {
+      "id": "tr62",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "마지막처럼",
+      "subtitle": "AS IF IT'S YOUR LAST",
+      "artist": "BLACKPINK (블랙핑크)",
+      "tj": "",
+      "aliases": [
+        "마지막처럼",
+        "블랙핑크",
+        "blackpink"
+      ]
+    },
+    {
+      "id": "tr63",
+      "tier": "육성군",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Celestial",
+      "subtitle": "셀레스티얼",
+      "artist": "Ed Sheeran (에드 시런)",
+      "tj": "",
+      "aliases": [
+        "셀레스티얼",
+        "celestial",
+        "에드시런"
+      ]
+    },
+    {
+      "id": "tr64",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "빙",
+      "subtitle": "BING",
+      "artist": "빙",
+      "tj": "",
+      "aliases": [
+        "빙",
+        "bing"
+      ]
+    },
+    {
+      "id": "tr65",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "빙고",
+      "subtitle": "Bingo",
+      "artist": "거북이",
+      "tj": "",
+      "aliases": [
+        "빙고",
+        "bingo",
+        "거북이"
+      ]
+    },
+    {
+      "id": "tr66",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "오리 날다",
+      "subtitle": "",
+      "artist": "체리필터",
+      "tj": "",
+      "aliases": [
+        "오리날다",
+        "체리필터"
+      ]
+    },
+    {
+      "id": "tr67",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "초침을 깨물다",
+      "subtitle": "秒針を噛む",
+      "artist": "즛토마요 (ZUTOMAYO)",
+      "tj": "",
+      "aliases": [
+        "초침을깨물다",
+        "즛토마요",
+        "zutomayo"
+      ]
+    },
+    {
+      "id": "tr68",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "치고 달려라",
+      "subtitle": "천하무적 야구단 주제가",
+      "artist": "타카피 (TACOPY)",
+      "tj": "",
+      "aliases": [
+        "치고달려라",
+        "타카피",
+        "tacopy"
+      ]
+    },
+    {
+      "id": "tr69",
+      "tier": "육성군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "낭만 고양이",
+      "subtitle": "",
+      "artist": "체리필터",
+      "tj": "",
+      "aliases": [
+        "낭만고양이",
+        "체리필터"
+      ]
+    },
+    {
+      "id": "tr70",
+      "tier": "육성군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "강풍 올백",
+      "subtitle": "強風オールバック · TJ등록: 카아이 유키",
+      "artist": "카아이 유키 (작곡: 유코피 / Yukopi)",
+      "tj": "",
+      "aliases": [
+        "강풍올백",
+        "카아이유키",
+        "유코피",
+        "yukopi",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "tr71",
+      "tier": "육성군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "KING",
+      "subtitle": "킹 · TJ등록: GUMI",
+      "artist": "GUMI (작곡: Kanaria)",
+      "tj": "",
+      "aliases": [
+        "킹",
+        "king",
+        "gumi",
+        "카나리아",
+        "kanaria",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "tr72",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "오도루 폼포코링",
+      "subtitle": "おどるポンポコリン",
+      "artist": "B.B.Queens",
+      "tj": "",
+      "aliases": [
+        "오도루",
+        "오도루폼포코링",
+        "마루코는아홉살"
+      ]
+    },
+    {
+      "id": "tr73",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "다다다다 천사",
+      "subtitle": "ダダダダ天使 / 다다다다 텐시",
+      "artist": "나나오아카리",
+      "tj": "",
+      "aliases": [
+        "다다다다텐시",
+        "다다다다천사",
+        "나나오아카리"
+      ]
+    },
+    {
+      "id": "tr74",
+      "tier": "육성군",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "그저 목소리 하나",
+      "subtitle": "ただ声一つ",
+      "artist": "로쿠데나시 (Rokudenashi)",
+      "tj": "",
+      "aliases": [
+        "그저목소리하나",
+        "타다코에히토츠",
+        "로쿠데나시"
+      ]
+    },
+    {
+      "id": "tr75",
+      "tier": "육성군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "롤링 걸",
+      "subtitle": "ローリンガール · TJ등록: 하츠네 미쿠",
+      "artist": "하츠네 미쿠 (작곡: wowaka)",
+      "tj": "",
+      "aliases": [
+        "롤링걸",
+        "rollinggirl",
+        "하츠네미쿠",
+        "와와카",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "tr76",
+      "tier": "육성군",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "flos",
+      "subtitle": "플로스 · TJ등록: 하츠네 미쿠",
+      "artist": "하츠네 미쿠 (작곡: R Sound Design)",
+      "tj": "",
+      "aliases": [
+        "flos",
+        "플로스",
+        "하츠네미쿠",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "t1_01",
+      "tier": "1군",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "브라보 마이 라이프",
+      "subtitle": "Bravo, My Life!",
+      "artist": "봄여름가을겨울",
+      "tj": "",
+      "aliases": [
+        "브라보마이라이프(1군)",
+        "브라보마이라이프",
+        "bravomylife",
+        "봄여름가을겨울"
+      ]
+    },
+    {
+      "id": "ind01",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "베텔기우스",
+      "subtitle": "ベテルギウス / Betelgeuse",
+      "artist": "유우리 (Yuuri)",
+      "tj": "",
+      "aliases": [
+        "베텔기우스",
+        "betelgeuse",
+        "유우리",
+        "yuuri"
+      ]
+    },
+    {
+      "id": "ind02",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "LADY",
+      "subtitle": "레이디",
+      "artist": "요네즈 켄시 (Kenshi Yonezu)",
+      "tj": "",
+      "aliases": [
+        "레이디",
+        "lady",
+        "요네즈켄시"
+      ]
+    },
+    {
+      "id": "ind03",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "실루엣",
+      "subtitle": "シルエット / Silhouette",
+      "artist": "KANA-BOON",
+      "tj": "",
+      "aliases": [
+        "실루엣",
+        "silhouette",
+        "카나분",
+        "나루토"
+      ]
+    },
+    {
+      "id": "ind04",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "레오",
+      "subtitle": "レオ / Leo",
+      "artist": "유우리 (Yuuri)",
+      "tj": "",
+      "aliases": [
+        "레오",
+        "leo",
+        "유우리",
+        "yuuri"
+      ]
+    },
+    {
+      "id": "ind05",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "홍련화",
+      "subtitle": "紅蓮華 / 구렌게",
+      "artist": "LiSA",
+      "tj": "",
+      "aliases": [
+        "홍련화",
+        "구렌게",
+        "lisa",
+        "리사",
+        "귀멸의칼날"
+      ]
+    },
+    {
+      "id": "ind06",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "NIGHT DANCER",
+      "subtitle": "나이트 댄서",
+      "artist": "imase",
+      "tj": "",
+      "aliases": [
+        "나이트댄서",
+        "nightdancer",
+        "이마세",
+        "imase"
+      ]
+    },
+    {
+      "id": "ind07",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "불꽃",
+      "subtitle": "炎 / 호무라",
+      "artist": "LiSA",
+      "tj": "",
+      "aliases": [
+        "불꽃",
+        "호무라",
+        "lisa",
+        "리사",
+        "귀멸의칼날",
+        "무한열차"
+      ]
+    },
+    {
+      "id": "ind08",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "Bling-Bang-Bang-Born",
+      "subtitle": "블링방방본",
+      "artist": "Creepy Nuts",
+      "tj": "",
+      "aliases": [
+        "블링방방본",
+        "blingbangbangborn",
+        "크리피넛츠",
+        "마슐"
+      ]
+    },
+    {
+      "id": "ind09",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "오버도즈",
+      "subtitle": "Overdose / 오바도즈",
+      "artist": "나토리 (natori)",
+      "tj": "",
+      "aliases": [
+        "오바도즈",
+        "오버도즈",
+        "overdose",
+        "나토리",
+        "natori"
+      ]
+    },
+    {
+      "id": "ind10",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "나는 최강",
+      "subtitle": "私は最強",
+      "artist": "Ado (우타)",
+      "tj": "",
+      "aliases": [
+        "나는최강",
+        "아도",
+        "우타",
+        "원피스필름레드"
+      ]
+    },
+    {
+      "id": "ind11",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "슈가송과 비터스텝",
+      "subtitle": "シュガーソングとビターステップ",
+      "artist": "UNISON SQUARE GARDEN",
+      "tj": "",
+      "aliases": [
+        "슈가송과비터스텝",
+        "슈비터",
+        "혈계전선",
+        "유니즌스퀘어가든"
+      ]
+    },
+    {
+      "id": "ind12",
+      "tier": "독립리그",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "혼돈부기",
+      "subtitle": "混沌ブギ · TJ등록: 하츠네 미쿠",
+      "artist": "하츠네 미쿠 (작곡: jon-YAKITORY)",
+      "tj": "",
+      "aliases": [
+        "혼돈부기",
+        "콘톤부기",
+        "하츠네미쿠",
+        "존야키토리",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "ind13",
+      "tier": "독립리그",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "망상감상대상연맹",
+      "subtitle": "妄想感傷代償連盟 · TJ등록: 하츠네 미쿠",
+      "artist": "하츠네 미쿠 (작곡: DECO27)",
+      "tj": "",
+      "aliases": [
+        "망상감상대상연맹",
+        "망감대연",
+        "하츠네미쿠",
+        "데코니나",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "ind14",
+      "tier": "독립리그",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "이얼 팬클럽",
+      "subtitle": "いーあるふぁんくらぶ · TJ등록: GUMI·카가미네 린",
+      "artist": "GUMI·카가미네 린 (작곡: 미키토P)",
+      "tj": "",
+      "aliases": [
+        "이얼팬클럽",
+        "gumi",
+        "카가미네린",
+        "미키토p",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "ind15",
+      "tier": "독립리그",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Creep",
+      "subtitle": "크립",
+      "artist": "Radiohead (라디오헤드)",
+      "tj": "",
+      "aliases": [
+        "creep",
+        "크립",
+        "라디오헤드",
+        "radiohead"
+      ]
+    },
+    {
+      "id": "ind16",
+      "tier": "독립리그",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Rewrite the Stars",
+      "subtitle": "리라잇 더 스타즈",
+      "artist": "Zac Efron & Zendaya (위대한 쇼맨)",
+      "tj": "",
+      "aliases": [
+        "리라잇더스타즈",
+        "rewritethestars",
+        "위대한쇼맨"
+      ]
+    },
+    {
+      "id": "ind17",
+      "tier": "독립리그",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Hello",
+      "subtitle": "헬로",
+      "artist": "Adele (아델)",
+      "tj": "",
+      "aliases": [
+        "헬로",
+        "hello",
+        "아델",
+        "adele"
+      ]
+    },
+    {
+      "id": "ind18",
+      "tier": "독립리그",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Chandelier",
+      "subtitle": "샹들리에 / 샹델리어",
+      "artist": "Sia (시아)",
+      "tj": "",
+      "aliases": [
+        "샹델리어",
+        "샹들리에",
+        "chandelier",
+        "시아",
+        "sia"
+      ]
+    },
+    {
+      "id": "ind19",
+      "tier": "독립리그",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Can't Take My Eyes Off You",
+      "subtitle": "캔텍마아이즈오프유",
+      "artist": "Frankie Valli / Morten Harket",
+      "tj": "",
+      "aliases": [
+        "캔텍마아이즈오프유",
+        "canttakemyeyesoffyou"
+      ]
+    },
+    {
+      "id": "ind20",
+      "tier": "독립리그",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "Into the Unknown",
+      "subtitle": "인투 디 언노운",
+      "artist": "Idina Menzel (겨울왕국 2 OST)",
+      "tj": "",
+      "aliases": [
+        "인투디언노운",
+        "intotheunknown",
+        "겨울왕국2"
+      ]
+    },
+    {
+      "id": "ind21",
+      "tier": "독립리그",
+      "genre": "POP",
+      "category": "repertoire",
+      "title": "The Phantom of the Opera",
+      "subtitle": "팬텀 오브 디 오페라 (오페라의 유령)",
+      "artist": "Sarah Brightman & Antonio Banderas",
+      "tj": "",
+      "aliases": [
+        "팬텀오브디오페라",
+        "오페라의유령",
+        "thephantomoftheopera"
+      ]
+    },
+    {
+      "id": "ind22",
+      "tier": "독립리그",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "애상",
+      "subtitle": "",
+      "artist": "쿨 (COOL)",
+      "tj": "",
+      "aliases": [
+        "애상",
+        "쿨",
+        "cool"
+      ]
+    },
+    {
+      "id": "ind23",
+      "tier": "독립리그",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "기억을 걷는 시간",
+      "subtitle": "",
+      "artist": "넬 (NELL)",
+      "tj": "",
+      "aliases": [
+        "기억을걷는시간",
+        "기걷시",
+        "넬",
+        "nell"
+      ]
+    },
+    {
+      "id": "ind24",
+      "tier": "독립리그",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "좋지 아니한가",
+      "subtitle": "",
+      "artist": "크라잉넛 (Crying Nut)",
+      "tj": "",
+      "aliases": [
+        "좋지아니한가",
+        "크라잉넛"
+      ]
+    },
+    {
+      "id": "ind25",
+      "tier": "독립리그",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "밤이 깊었네",
+      "subtitle": "",
+      "artist": "크라잉넛 (Crying Nut)",
+      "tj": "",
+      "aliases": [
+        "밤이깊었네",
+        "크라잉넛"
+      ]
+    },
+    {
+      "id": "ind26",
+      "tier": "독립리그",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "룩셈부르크",
+      "subtitle": "",
+      "artist": "크라잉넛 (Crying Nut)",
+      "tj": "",
+      "aliases": [
+        "룩셈부르크",
+        "크라잉넛"
+      ]
+    },
+    {
+      "id": "ind27",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "그 밴드",
+      "subtitle": "あのバンド / 아노 밴드",
+      "artist": "결속밴드",
+      "tj": "",
+      "aliases": [
+        "아노밴드",
+        "그밴드",
+        "봇치더록",
+        "결속밴드"
+      ]
+    },
+    {
+      "id": "ind28",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "그것은 우리들의 기적",
+      "subtitle": "それは僕たちの奇跡 / 소레와 보쿠타치노 키세키",
+      "artist": "μ's (러브라이브!)",
+      "tj": "",
+      "aliases": [
+        "소레와보쿠타치노키세키",
+        "그것은우리들의기적",
+        "뮤즈",
+        "러브라이브"
+      ]
+    },
+    {
+      "id": "ind29",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "나아가자→투모로우",
+      "subtitle": "ススメ→トゥモロウ / 스스메 투모로우",
+      "artist": "μ's (러브라이브!)",
+      "tj": "",
+      "aliases": [
+        "스스메투모로우",
+        "나아가자투모로우",
+        "뮤즈",
+        "러브라이브"
+      ]
+    },
+    {
+      "id": "ind30",
+      "tier": "독립리그",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "댄스 로봇 댄스",
+      "subtitle": "ダンスロボットダンス · TJ등록: 하츠네 미쿠",
+      "artist": "하츠네 미쿠 (작곡: 나유탄 성인)",
+      "tj": "",
+      "aliases": [
+        "댄스로봇토댄스",
+        "댄스로봇댄스",
+        "하츠네미쿠",
+        "나유탄성인",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "ind31",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "B.O.F",
+      "subtitle": "",
+      "artist": "Poppin'Party (BanG Dream!)",
+      "tj": "",
+      "aliases": [
+        "bof",
+        "포핀파티",
+        "뱅드림"
+      ]
+    },
+    {
+      "id": "ind32",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "약속",
+      "subtitle": "約束 / 야쿠소쿠",
+      "artist": "Roselia (BanG Dream!)",
+      "tj": "",
+      "aliases": [
+        "야쿠소쿠",
+        "약속",
+        "로젤리아",
+        "뱅드림"
+      ]
+    },
+    {
+      "id": "ind33",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "Dreamers Go!",
+      "subtitle": "드리머스 고!",
+      "artist": "Poppin'Party (BanG Dream!)",
+      "tj": "",
+      "aliases": [
+        "드리머스고",
+        "dreamersgo",
+        "포핀파티",
+        "뱅드림"
+      ]
+    },
+    {
+      "id": "ind34",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "쿠라쿠라",
+      "subtitle": "クラクラ / Kura Kura",
+      "artist": "Ado",
+      "tj": "",
+      "aliases": [
+        "쿠라쿠라",
+        "kurakura",
+        "아도",
+        "스파이패밀리"
+      ]
+    },
+    {
+      "id": "ind35",
+      "tier": "독립리그",
+      "genre": "한국노래A세트",
+      "category": "repertoire",
+      "title": "별일 없이 산다",
+      "subtitle": "",
+      "artist": "장기하와 얼굴들",
+      "tj": "",
+      "aliases": [
+        "별일없이산다",
+        "장기하와얼굴들"
+      ]
+    },
+    {
+      "id": "ind36",
+      "tier": "독립리그",
+      "genre": "VOCALOID",
+      "category": "repertoire",
+      "title": "멜트",
+      "subtitle": "メルト · TJ등록: 하츠네 미쿠",
+      "artist": "하츠네 미쿠 (작곡: ryo / supercell)",
+      "tj": "",
+      "aliases": [
+        "멜트",
+        "melt",
+        "하츠네미쿠",
+        "ryo",
+        "보컬로이드"
+      ]
+    },
+    {
+      "id": "ind37",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "연애 서큘레이션",
+      "subtitle": "恋愛サーキュレーション",
+      "artist": "하나자와 카나 (바케모노가타리)",
+      "tj": "",
+      "aliases": [
+        "연애서큘레이션",
+        "하나자와카나",
+        "모노가타리"
+      ]
+    },
+    {
+      "id": "ind38",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "푹신푹신 타임",
+      "subtitle": "ふわふわ時間 / 후와후와 타임",
+      "artist": "방과 후 티타임 (케이온!)",
+      "tj": "",
+      "aliases": [
+        "후와후와타이무",
+        "후와후와타임",
+        "푹신푹신타임",
+        "케이온"
+      ]
+    },
+    {
+      "id": "ind39",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "천사를 만났어!",
+      "subtitle": "天使にふれたよ! / 텐시니 후레타요",
+      "artist": "방과 후 티타임 (케이온!)",
+      "tj": "",
+      "aliases": [
+        "천사를만났어",
+        "텐시니후레타요",
+        "케이온"
+      ]
+    },
+    {
+      "id": "ind40",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "귀여워지고 싶어",
+      "subtitle": "可愛くなりたい / 카와이쿠 나리타이",
+      "artist": "HoneyWorks (나루미 세나)",
+      "tj": "",
+      "aliases": [
+        "카와이쿠나리타이",
+        "귀여워지고싶어",
+        "허니웍스"
+      ]
+    },
+    {
+      "id": "ind41",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "나의 아이돌 선언",
+      "subtitle": "私、アイドル宣言 / 와타시 아이도루 선언",
+      "artist": "HoneyWorks (mona)",
+      "tj": "",
+      "aliases": [
+        "와타시아이도루선언",
+        "나의아이돌선언",
+        "허니웍스",
+        "모나"
+      ]
+    },
+    {
+      "id": "ind42",
+      "tier": "독립리그",
+      "genre": "JPOP",
+      "category": "repertoire",
+      "title": "금요일의 아침인사",
+      "subtitle": "金曜日のおはよう",
+      "artist": "HoneyWorks",
+      "tj": "",
+      "aliases": [
+        "금요일의아침인사",
+        "금아인",
+        "허니웍스"
+      ]
+    }
+  ]
+}
